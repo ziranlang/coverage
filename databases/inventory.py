@@ -34,7 +34,7 @@ HEADERS = {'sqlite-c': 'sqlite3.h', 'postgresql': 'libpq-fe.h',
 # Further headers that declare functions of a library.
 MORE_HEADERS = {'mysql': ('mysql/client_plugin.h',)}
 FIXTURES = {
-    'sqlite-c': ('sqlite', ['portable', 'str', 'statement', 'functions', 'hooks', 'engine', 'vfs', 'vtab', 'session',
+    'sqlite-c': ('sqlite', ['portable', 'str', 'statement', 'rows', 'functions', 'hooks', 'engine', 'vfs', 'vtab', 'session',
                             'extension', 'debug', 'directories']),
     'postgresql': ('libpq', ['client', 'results', 'conninfo', 'encoding', 'print', 'connection', 'queries', 'streams',
                              'objects']),

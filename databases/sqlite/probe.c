@@ -63,6 +63,50 @@ static void check_statement(void) {
   assert(statement(ZSQL_CLOSE, connection, 0, none).number == SQLITE_OK);
 }
 
+/* A statement whose operation and index come as one number. */
+static void check_call(void) {
+  ZxValue none = zx_void(), connection;
+  assert(open_name(":memory:", &connection) == SQLITE_OK);
+  const char *sql = "SELECT ?1 * 2";
+  ZxValue reply =
+      statement(ZSQL_PREPARE, connection, 0, zx_byte_string(r, sql, strlen(sql)));
+  ZxValue stmt = zx_get(r, reply, zx_number(1));
+  ZxValue bind[] = {zx_number(ZSQL_DOUBLE * 4294967296.0 + 1), stmt, zx_number(21.25)};
+  assert(native_call("sqlite.call", bind, 3).number == SQLITE_OK);
+  ZxValue step[] = {zx_number(ZSQL_STEP * 4294967296.0), stmt, none};
+  assert(native_call("sqlite.call", step, 3).number == SQLITE_ROW);
+  ZxValue get[] = {zx_number(ZSQL_GET_DOUBLE * 4294967296.0), stmt, none};
+  assert(native_call("sqlite.call", get, 3).number == 42.5);
+}
+
+/* A statement that brings a whole row with the call that runs it. */
+static void check_rows(void) {
+  ZxValue connection;
+  assert(open_name(":memory:", &connection) == SQLITE_OK);
+  const char *sql = "SELECT 42, 'row'";
+  ZxValue reply =
+      statement(ZSQL_PREPARE, connection, 0, zx_byte_string(r, sql, strlen(sql)));
+  uint32_t handle = zx_memory_alloc(&r->memory, 8);
+  uint32_t at = zx_memory_alloc(&r->memory, sizeof(ZsqlStep));
+  memset(r->memory.base + handle, 0, 8);
+  zx_memory_store_value(&r->memory, handle, zx_get(r, reply, zx_number(1)));
+  ZsqlStep step = {.handle = handle, .flags = ZSQL_STEP_RUN};
+  memcpy(r->memory.base + at, &step, sizeof step);
+  ZxValue address = zx_number(at);
+  native_call("sqlite.rows", &address, 1);
+  memcpy(&step, r->memory.base + at, sizeof step);
+  assert(step.status == SQLITE_ROW && step.row.count == 2);
+  ZsqlCell cells[2];
+  memcpy(cells, r->memory.base + step.row.cells, sizeof cells);
+  assert(cells[0].type == SQLITE_INTEGER && cells[0].value == 42);
+  assert(cells[1].type == SQLITE_TEXT && cells[1].size == 3);
+  step.flags = ZSQL_STEP_RUN;
+  memcpy(r->memory.base + at, &step, sizeof step);
+  native_call("sqlite.rows", &address, 1);
+  memcpy(&step, r->memory.base + at, sizeof step);
+  assert(step.status == SQLITE_DONE && step.row.count == 0);
+}
+
 static ZxValue method(const char *name) {
   return zx_method(r, db, text(name), NULL, 0);
 }
@@ -132,6 +176,10 @@ int main(int argc, char **argv) {
     check_statement();
   } else if (!strcmp(test, "engine")) {
     check_engine();
+  } else if (!strcmp(test, "call")) {
+    check_call();
+  } else if (!strcmp(test, "rows")) {
+    check_rows();
   } else if (!strcmp(test, "error")) {
     db = native_call("sqlite.openAt", args, 2);
     char *error = zx_to_utf8(r, method("error"));

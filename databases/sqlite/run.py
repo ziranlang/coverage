@@ -109,13 +109,19 @@ def api():
                   run='Bind an update and verify two changes and their sum',
                   exec='Create and populate a table in one call, then count rows')
     adapter = (MODULE / 'database.c').read_text()
-    assert set(exports) | {'statement', 'engine'} == set(re.findall(r'zx_register_native\(r, "sqlite\.(\w+)"', adapter))
+    assert set(exports) | {'statement', 'call', 'rows', 'engine'} == set(re.findall(r'zx_register_native\(r, "sqlite\.(\w+)"', adapter))
     assert set(methods) == set(re.findall(r'bind\(r, methods, "(\w+)"', adapter))
     assert set(checks) == set(exports + methods), 'Missing behavioral probe'
     feature(API, 'Statements for C programs',
             'https://git.waozi.xyz/ziran/sqlite/src/branch/master/statement_provider.h',
             ('', 'Open memory database, prepare SELECT ?1 * 2, bind 21.25, read 42.5, finalize and close', '', ''),
             'statement')
+    feature(API, 'Short calls for C programs',
+            'https://git.waozi.xyz/ziran/sqlite/src/branch/master/statement_provider.h',
+            ('', 'Bind 21.25 to SELECT ?1 * 2 and read 42.5, with operation and index in one number', '', ''), 'call')
+    feature(API, 'Whole rows for C programs',
+            'https://git.waozi.xyz/ziran/sqlite/src/branch/master/row_provider.h',
+            ('', 'Run SELECT 42, \'row\' and read both values of the row from one call, then the end', '', ''), 'rows')
     feature(API, 'Connections for C programs',
             'https://git.waozi.xyz/ziran/sqlite/src/branch/master/engine_ops.h',
             ('', 'Open a memory database, refuse a relative path and a missing folder, close', '', ''), 'engine')
