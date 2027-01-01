@@ -49,3 +49,12 @@ export function commands(root: string, env: NodeJS.ProcessEnv, sourceRoot = root
   }
   return { command, requireCommand };
 }
+
+// The adapter can select the C web engine even for a page fixture. Only
+// the frozen page worker accepts a private Playwright endpoint on stdin.
+export function pageCommand(args: string[], worker: string, endpoint?: string) {
+  if (endpoint && args.find((arg) => !arg.startsWith("-")) === worker) {
+    return { args: [...args, "--profile-browser"], input: endpoint };
+  }
+  return { args, input: undefined };
+}

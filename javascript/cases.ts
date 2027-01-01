@@ -7,7 +7,7 @@ import { nativeLinker } from "../native.ts";
 import { runtimeAdapter } from "../conformance/adapter.ts";
 import { resolutionCase } from "./resolve.ts";
 import { parseCase } from "./syntax.ts";
-import { commands } from "./commands.ts";
+import { commands, pageCommand } from "./commands.ts";
 
 const {
   root,
@@ -66,7 +66,13 @@ const compare = runtimeAdapter({
   corpus: { harness },
   build,
   command,
-  requireCommand,
+  requireCommand(file, args, input, timeout) {
+    if (file === process.execPath && input === undefined) {
+      const request = pageCommand(args, libraryWorker, workerData.browserEndpoint);
+      return requireCommand(file, request.args, request.input, timeout);
+    }
+    return requireCommand(file, args, input, timeout);
+  },
   detail
 });
 for (const item of cases) {

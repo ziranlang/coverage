@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { pageCommand } from "./commands.ts";
 import { prepareLibrary } from "./library.ts";
 import { Probes } from "../typescript/probes.ts";
 import { decode } from "../../../src/zx/format.ts";
@@ -63,7 +64,7 @@ test("large page images report the count from a delayed Test262 completion", () 
   }
 });
 
-test("isolated Test262 pages expose shared memory and reject blocking waits", () => {
+test("isolated Test262 pages expose shared memory and reject blocking waits", async () => {
   const root = path.resolve(import.meta.dirname, "../../..");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "test262-window-"));
   const env = { ...process.env, ZIRAN_ROOT: root };
@@ -88,12 +89,29 @@ test("isolated Test262 pages expose shared memory and reject blocking waits", ()
       ["source", file, "-o", image],
       { cwd: root, env }
     );
-    const result = execFileSync(
-      process.execPath,
-      [worker, image, "--test262-sync", "--test262-isolated"],
-      { cwd: root, env, encoding: "utf8", timeout: 30000 }
-    );
-    assert.equal(result, "1\n");
+    await withProfileBrowser(env, async (endpoint) => {
+      const prefix = "--max-old-space-size=192";
+      const other = [prefix, "engine.mjs", image];
+      assert.deepEqual(pageCommand(other, worker, endpoint), {
+        args: other,
+        input: undefined
+      });
+      for (let i = 0; i < 2; i++) {
+        const request = pageCommand(
+          [prefix, worker, image, "--test262-sync", "--test262-isolated"],
+          worker,
+          endpoint
+        );
+        const run = promisify(execFile)(process.execPath, request.args, {
+          cwd: root,
+          env: { ...env, CHROMIUM: path.join(dir, "unexpected-launch") },
+          encoding: "utf8",
+          timeout: 30000
+        });
+        run.child.stdin!.end(request.input);
+        assert.equal((await run).stdout, "1\n");
+      }
+    });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

@@ -1,3 +1,4 @@
+import { withProfileBrowser } from "../typescript/profiles.ts";
 import { caseQueue } from "../worker-budget.ts";
 import fs from "node:fs";
 import path from "node:path";
@@ -407,79 +408,85 @@ export async function javascript(
     ? fs.mkdtempSync(path.join(fs.realpathSync.native(memory), "ziran-cases-"))
     : scratch;
   const queue = caseQueue(count, false);
-  const runs = Array.from(
-    { length: count },
-    (_, index) =>
-      new Promise<void>((resolve, reject) => {
-        const directory = fs.mkdtempSync(path.join(cases, `cases-${index}-`));
-        const task = new Worker(new URL("./cases.ts", import.meta.url), {
-          env: executionEnv,
-          workerData: {
-            root,
-            sourceRoot: imports.sdk,
-            reader,
-            scratch,
-            directory,
-            compiler,
-            runner,
-            worker,
-            libraryWorker,
-            engine,
-            references,
-            prepareServices: time.register,
-            includeDirectory: path.join(frozenRoot, "src"),
-            harness: corpus.harness,
-            cases: corpus.cases.filter((_: unknown, i: number) => i % count === index)
-          }
-        });
-        workers.push(task);
-        queue.enqueue(task);
-        let next = index;
-        task.on("message", (result: Result) => {
-          if (result.id !== corpus.cases[next]?.id) {
-            reject(Error(`Unexpected JavaScript result: ${result.id}`));
-            return;
-          }
-          const checkpoint = ++completed % 250 === 0 || completed === results.length;
-          try {
-            log?.record(next, result);
-            if (checkpoint) {
-              checkInputs();
-            }
-            if (!loaded && started.add(index).size === count) {
-              checkInputs();
-              loaded = true;
-            }
-          } catch (error) {
-            reject(error);
-            return;
-          }
-          results[next] = { ...result, feature: result.id };
-          next += count;
-          queue.completed();
-          if (next < results.length) {
-            queue.enqueue(task);
-          }
-          failed += Number(result.status === "fail");
-          unresolved += Number(result.status === "unresolved");
+  const startWorker = (browserEndpoint?: string) => (_: unknown, index: number) =>
+    new Promise<void>((resolve, reject) => {
+      const directory = fs.mkdtempSync(path.join(cases, `cases-${index}-`));
+      const task = new Worker(new URL("./cases.ts", import.meta.url), {
+        env: executionEnv,
+        workerData: {
+          root,
+          sourceRoot: imports.sdk,
+          reader,
+          scratch,
+          directory,
+          compiler,
+          runner,
+          worker,
+          libraryWorker,
+          browserEndpoint,
+          engine,
+          references,
+          prepareServices: time.register,
+          includeDirectory: path.join(frozenRoot, "src"),
+          harness: corpus.harness,
+          cases: corpus.cases.filter((_: unknown, i: number) => i % count === index)
+        }
+      });
+      workers.push(task);
+      queue.enqueue(task);
+      let next = index;
+      task.on("message", (result: Result) => {
+        if (result.id !== corpus.cases[next]?.id) {
+          reject(Error(`Unexpected JavaScript result: ${result.id}`));
+          return;
+        }
+        const checkpoint = ++completed % 250 === 0 || completed === results.length;
+        try {
+          log?.record(next, result);
           if (checkpoint) {
-            process.stderr.write(
-              `Test262 ${completed}/${results.length} (${failed} failed, ${unresolved} unresolved)\n`
-            );
+            checkInputs();
           }
-        });
-        task.once("error", reject);
-        task.once("exit", (code) => {
-          if (code !== 0 || next < results.length) {
-            reject(Error(`JavaScript worker ${index} exited early (${code})`));
-          } else {
-            resolve();
+          if (!loaded && started.add(index).size === count) {
+            checkInputs();
+            loaded = true;
           }
-        });
-      })
-  );
+        } catch (error) {
+          reject(error);
+          return;
+        }
+        results[next] = { ...result, feature: result.id };
+        next += count;
+        queue.completed();
+        if (next < results.length) {
+          queue.enqueue(task);
+        }
+        failed += Number(result.status === "fail");
+        unresolved += Number(result.status === "unresolved");
+        if (checkpoint) {
+          process.stderr.write(
+            `Test262 ${completed}/${results.length} (${failed} failed, ${unresolved} unresolved)\n`
+          );
+        }
+      });
+      task.once("error", reject);
+      task.once("exit", (code) => {
+        if (code !== 0 || next < results.length) {
+          reject(Error(`JavaScript worker ${index} exited early (${code})`));
+        } else {
+          resolve();
+        }
+      });
+    });
+  const runCases = (endpoint?: string) =>
+    Promise.all(Array.from({ length: count }, startWorker(endpoint)));
   try {
-    await Promise.all(runs);
+    // Only Window and dedicated agent fixtures need the page host. Keep the
+    // reference oracle and device-specific API profiles in separate processes.
+    if (documents.length || corpus.cases.some((item: ScriptCase) => item.workerAgent)) {
+      await withProfileBrowser(executionEnv, runCases);
+    } else {
+      await runCases();
+    }
   } finally {
     queue.close();
     try {
