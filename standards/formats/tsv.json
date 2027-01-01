@@ -1,0 +1,123 @@
+[
+  {
+    "id": "header-and-records",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "parse",
+    "input": "Name\tAge\nPaul\t23\nBessy\t5\n",
+    "expected": [
+      [
+        "Name",
+        "Age"
+      ],
+      [
+        "Paul",
+        "23"
+      ],
+      [
+        "Bessy",
+        "5"
+      ]
+    ]
+  },
+  {
+    "id": "spaces-in-fields",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "parse",
+    "input": "First name\tHome\nPaul Smith\tBig Farm Way\n",
+    "expected": [
+      [
+        "First name",
+        "Home"
+      ],
+      [
+        "Paul Smith",
+        "Big Farm Way"
+      ]
+    ]
+  },
+  {
+    "id": "literal-quotes",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "parse",
+    "input": "Name\tText\nPaul\t\"hello\"\n",
+    "expected": [
+      [
+        "Name",
+        "Text"
+      ],
+      [
+        "Paul",
+        "\"hello\""
+      ]
+    ]
+  },
+  {
+    "id": "doubled-quotes-are-literal",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "parse",
+    "input": "Name\tText\nPaul\t\"a\"\"b\"\n",
+    "expected": [
+      [
+        "Name",
+        "Text"
+      ],
+      [
+        "Paul",
+        "\"a\"\"b\""
+      ]
+    ]
+  },
+  {
+    "id": "quoted-tab-is-not-escape",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "reject",
+    "input": "Name\tText\nPaul\t\"a\tb\"\n",
+    "expected": "reject"
+  },
+  {
+    "id": "unequal-field-count",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "reject",
+    "input": "Name\tAge\nPaul\t23\textra\n",
+    "expected": "reject"
+  },
+  {
+    "id": "empty-field-outside-bnf",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "reject",
+    "input": "Name\tAge\nPaul\t\n",
+    "expected": "reject"
+  },
+  {
+    "id": "generate-record-lines",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "format",
+    "input": [
+      [
+        "Name",
+        "Age"
+      ],
+      [
+        "Paul",
+        "23"
+      ]
+    ],
+    "expected": "Name\tAge\nPaul\t23\n"
+  },
+  {
+    "id": "generate-literal-quotes",
+    "category": "IANA TSV selected record and field behavior",
+    "operation": "format",
+    "input": [
+      [
+        "Name",
+        "Text"
+      ],
+      [
+        "Paul",
+        "\"hello\""
+      ]
+    ],
+    "expected": "Name\tText\nPaul\t\"hello\"\n"
+  }
+]

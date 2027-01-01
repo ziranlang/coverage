@@ -1,0 +1,400 @@
+== wildcard
+--
+System.out.println(new Vector2(1,2).len());
+== extendsActor
+class Hero extends Actor { int steps; Hero(String name) { setName(name); setBounds(1,2,30,40); } @Override public void act(float d) { super.act(d); steps++; } }
+--
+Hero h=new Hero("hero"); h.act(0.5f); h.act(0.5f); System.out.println(h.getName()+" "+h.steps+" "+h.getWidth());
+== extendsAction
+class Count extends Action { int left=2; @Override public boolean act(float d) { left--; return left==0; } }
+--
+Actor a=new Actor(); a.addAction(new Count()); a.act(1); System.out.println(a.getActions().size); a.act(1); System.out.println(a.getActions().size);
+== extendsAdapter
+class Keys extends InputAdapter { int last; @Override public boolean keyDown(int k) { last=k; return true; } }
+--
+Keys k=new Keys(); InputMultiplexer m=new InputMultiplexer(); m.addProcessor(k); System.out.println(m.keyDown(7)+" "+k.last+" "+m.keyUp(3));
+== implementsProcessor
+class Keys implements InputProcessor { int last; public boolean keyDown(int k) { last=k; return true; } public boolean keyUp(int k){return false;} public boolean keyTyped(char c){return false;} public boolean touchDown(int x,int y,int p,int b){return false;} public boolean touchUp(int x,int y,int p,int b){return false;} public boolean touchCancelled(int x,int y,int p,int b){return false;} public boolean touchDragged(int x,int y,int p){return false;} public boolean mouseMoved(int x,int y){return false;} public boolean scrolled(float x,float y){return false;} }
+--
+Keys k=new Keys(); InputMultiplexer m=new InputMultiplexer(k); System.out.println(m.keyDown(7)+" "+k.last+" "+m.keyUp(3));
+== anonymousAdapter
+--
+InputMultiplexer m=new InputMultiplexer(); m.addProcessor(new InputAdapter() { @Override public boolean keyUp(int k) { log+="up"+k; return true; } }); System.out.println(m.keyUp(4)+log);
+== anonymousClick
+--
+Actor a=new Actor(); a.setSize(20,20); ClickListener c=new ClickListener() { @Override public void clicked(InputEvent e,float x,float y) { log+="clicked"+(int)x; } }; a.addListener(c); c.clicked(null,3,4); System.out.println(a.getListeners().size+log);
+== anonymousPool
+class Item implements Pool.Poolable { int value=5; public void reset() { value=0; } }
+--
+Pool<Item> p=new Pool<Item>() { @Override protected Item newObject() { return new Item(); } }; Item i=p.obtain(); p.free(i); System.out.println(i.value+" "+p.getFree());
+== comparatorLambda
+--
+Array<String> a=new Array<>(); a.add("b"); a.add("a"); a.add("c"); a.sort((x,y)->y.compareTo(x)); System.out.println(a);
+== comparatorAnon
+--
+Array<String> a=new Array<>(); a.add("b"); a.add("a"); a.add("c"); a.sort(new Comparator<String>() { public int compare(String x,String y) { return y.compareTo(x); } }); System.out.println(a);
+== forEachArray
+--
+Array<Vector2> a=new Array<>(); a.add(new Vector2(1,2)); a.add(new Vector2(3,4)); for (Vector2 v : a) System.out.println(v.x+v.y);
+== forEachMap
+--
+ObjectMap<String,Integer> m=new ObjectMap<>(); m.put("a",3); for (ObjectMap.Entry<String,Integer> e : m) System.out.println(e.key+e.value); for (ObjectMap.Entry<String,Integer> e : m.entries()) System.out.println(e.key+e.value);
+== runnableAction
+--
+Actor a=new Actor(); a.addAction(Actions.sequence(Actions.moveBy(5,0,1),Actions.run(()->log+="done;"))); a.act(1); a.act(1); System.out.println(a.getX()+" "+log);
+== groupOverride
+--
+Group g=new Group() { @Override public void addActor(Actor a) { log+="add "+a.getName(); super.addActor(a); } }; Actor a=new Actor(); a.setName("x"); g.addActor(a); System.out.println(g.getChildren().size+" "+(a.getParent()==g)+log);
+== applicationAdapter
+class Game1 extends ApplicationAdapter { int frames; @Override public void render() { frames++; } }
+--
+ApplicationListener l=new Game1(); l.create(); l.render(); l.render(); l.pause(); System.out.println(((Game1)l).frames);
+== gameScreen
+class S implements Screen { String n; S(String n){this.n=n;} public void show(){Main.log+=n+"show;";} public void render(float d){Main.log+=n+"render;";} public void resize(int w,int h){Main.log+=n+w+"x"+h+";";} public void pause(){} public void resume(){} public void hide(){Main.log+=n+"hide;";} public void dispose(){} }
+--
+Screen a=new S("a"); a.show(); a.render(1); a.resize(3,4); a.hide(); System.out.println(log);
+== screenAdapter
+class S extends ScreenAdapter { @Override public void show(){Main.log+="show;";} }
+--
+Screen a=new S(); a.show(); a.render(1); System.out.println(log);
+== disposable
+class R implements Disposable { public void dispose() { Main.log+="gone"; } }
+--
+Disposable d=new R(); d.dispose(); System.out.println(log);
+== innerStatic
+--
+Input.Keys k=null; System.out.println(Input.Keys.A+" "+Input.Keys.toString(Input.Keys.SPACE)+" "+Align.center);
+== mathUtils
+--
+System.out.println(MathUtils.clamp(5,1,3)+" "+MathUtils.sinDeg(30)+" "+Interpolation.fade.apply(0.25f));
+== eventListenerLambda
+--
+Actor a=new Actor(); a.addListener(e -> { log+="event"; return true; }); Event e=new Event(); a.fire(e); System.out.println(log+a.getListeners().size);
+== timerTask
+--
+Gdx.app = null; Timer.Task k = null; System.out.println(k == null);
+== colorCopy
+--
+Color c=new Color(Color.RED); c.lerp(Color.BLUE,0.5f); System.out.println(c+" "+c.toIntBits());
+== intersect
+--
+Rectangle r=new Rectangle(0,0,10,10); System.out.println(r.overlaps(new Rectangle(5,5,2,2))+" "+Intersector.overlaps(new Circle(0,0,3),r)+" "+r);
+== json
+--
+JsonValue v=new JsonReader().parse("{a:1,b:[2,3],c:{d:'x'}}"); System.out.println(v.getInt("a")+" "+v.get("b").getInt(1)+" "+v.get("c").getString("d"));
+== jsonObject
+class P { public int a=3; public String b="x"; public Vector2 v=new Vector2(1,2); }
+--
+Json j=new Json(); System.out.println(j.toJson(new P())); P p=j.fromJson(P.class,"{a:9,b:hey,v:{x:4,y:5}}"); System.out.println(p.a+p.b+p.v);
+== jsonSerializable
+class P implements Json.Serializable { int a=3; public void write(Json j){ j.writeValue("a",a+1); } public void read(Json j,JsonValue v){ a=v.getInt("a"); } }
+--
+Json j=new Json(); String s=j.toJson(new P()); System.out.println(s); P p=j.fromJson(P.class,"{a:9}"); System.out.println(p.a);
+== intDivision
+--
+Array<String> a=new Array<>(); a.add("b"); a.add("a"); a.add("c"); System.out.println(a.size/2); int n=a.size/2; System.out.println(n); System.out.println("half "+a.size/2);
+== intOverflow
+--
+RandomXS128 r=new RandomXS128(5); int h=new GridPoint2(70000,70000).hashCode(); System.out.println(h*h); System.out.println("x"+new Vector2(3,4).len()+"/"+new Vector2(1,3).len());
+== floatText
+--
+Vector2 v=new Vector2(0.1f,0.2f); System.out.println(v.x+v.y); System.out.println("x="+v.x); float f=v.len()/3; System.out.println(f);
+== jsonNested
+class Item { public String name; public int count; public float weight = 1.5f; }
+class Save { public int level = 1; public Array<Item> items = new Array<Item>(); public Item best; public ObjectMap<String,Item> byName = new ObjectMap<String,Item>(); public int[] marks; public String[] tags; public boolean done; public Color tint = new Color(1,0,0,1); }
+--
+Save s=new Save(); s.level=3; Item a=new Item(); a.name="sword"; a.count=2; s.items.add(a); s.best=a; s.byName.put("k",a); s.marks=new int[]{1,2}; s.tags=new String[]{"p","q"}; s.done=true; Json j=new Json(); String t=j.toJson(s); System.out.println(t); Save r=j.fromJson(Save.class,t); System.out.println(r.level+r.items.first().name+r.items.size+r.best.count+r.byName.get("k").name+r.marks[1]+r.tags[0]+r.done); System.out.println(r.items.get(0).weight); System.out.println(j.prettyPrint(r));
+== jsonHidden
+class Tag extends Vector2 { public float x = 9; public int z2 = 4; public String note = "n"; }
+class Plain { public int size = 3; public int size() { return size; } }
+--
+Json json=new Json(); json.setOutputType(JsonWriter.OutputType.json); Plain p=new Plain(); p.size=8; String t=json.toJson(p); System.out.println(t); System.out.println(json.fromJson(Plain.class, t).size());
+Tag g=new Tag(); g.z2=6; g.note="k"; String s=json.toJson(g); Tag h=json.fromJson(Tag.class, s); System.out.println(h.z2+h.note+" "+h.x);
+== floatCompound
+--
+public static void main(String[] args) {
+float f=0; for(int i=0;i<10;i++) f += 0.1f; System.out.println(f); f*=3; System.out.println(f); f-=1; System.out.println("f="+f);
+}
+== floatPrint
+--
+public static void main(String[] args) {
+float a=1/3f; System.out.println(a); System.out.println("a "+a); float b=5; System.out.println(b); System.out.println(b+"|"+a); double d=1/3.0; System.out.println(d); System.out.println("d"+d+1);
+}
+== intCompound
+--
+public static void main(String[] args) {
+int i=7; i/=2; System.out.println(i); i+=2.7f; System.out.println(i); i*=1.5; System.out.println(i); i=i*100000*100000; System.out.println(i); int k=5; k<<=3; k^=7; System.out.println(k+" "+(k>>>1)); byte b=(byte)200; b+=100; System.out.println(b);
+}
+== inherit
+--
+static class A { protected int n=3; static int count=4; void hi(){log+="hi";} int twice(){return n*2;} }
+static class B extends A { int go(){ hi(); n=n+1; n/=2; count++; return twice()/3+n; } }
+public static void main(String[] args) {
+B b=new B(); System.out.println(b.go()+log+" "+A.count+" "+b.n/2);
+}
+== inherit3
+--
+static abstract class A { protected float v=1; abstract void step(float dt); void run(){ for(int i=0;i<3;i++) step(0.1f); } }
+static class B extends A { void step(float dt){ v+=dt*3; } }
+static class C extends B { void step(float dt){ super.step(dt); v*=2; } }
+public static void main(String[] args) {
+C c=new C(); c.run(); System.out.println(c.v);
+}
+== anonOuter
+--
+static int total=0; int inst=5;
+interface Cb { int call(int x); }
+Cb make(final int k){ return new Cb(){ public int call(int x){ total+=x; inst++; return x*k+inst; } }; }
+public static void main(String[] args) {
+Main m=new Main(); Cb c=m.make(3); System.out.println(c.call(2)+" "+c.call(3)+" "+total+" "+m.inst);
+}
+== inner
+--
+class In { int w=2; int sum(){ return w+base; } void bump(){ base++; helper(); } }
+int base=10; void helper(){ base*=2; }
+public static void main(String[] args) {
+Main m=new Main(); In in=m.new In(); in.bump(); System.out.println(in.sum());
+}
+== lambdaField
+--
+interface Op { int ap(int a,int b); }
+Op op; int seed=3; 
+Main(){ op=(a,b)->a*b+seed; }
+public static void main(String[] args) {
+Main m=new Main(); m.seed=4; System.out.println(m.op.ap(3,4));
+}
+== enumValues
+--
+enum Dir { LEFT(-1), RIGHT(1); final int dx; Dir(int d){dx=d;} Dir flip(){ return this==LEFT?RIGHT:LEFT; } }
+public static void main(String[] args) {
+for (Dir d: Dir.values()) System.out.println(d+" "+d.dx+" "+d.ordinal()+" "+d.flip().name()); switch(Dir.LEFT){ case LEFT: System.out.println("L"); break; default: System.out.println("D"); }
+}
+== arrays
+--
+public static void main(String[] args) {
+int[][] g=new int[3][4]; g[1][2]=5; g[1][2]+=3; int s=0; for(int[] r:g) for(int v:r) s+=v; System.out.println(s+" "+g.length+" "+g[0].length); float[] f={1,2.5f}; f[0]/=3; System.out.println(f[0]);
+}
+== collections
+--
+public static void main(String[] args) {
+java.util.ArrayList<Integer> l=new java.util.ArrayList<>(); l.add(3); l.add(1); java.util.Collections.sort(l); System.out.println(l+" "+l.get(0)/2); java.util.HashMap<String,Integer> m=new java.util.HashMap<>(); m.put("a",1); m.put("a",m.get("a")+1); System.out.println(m.get("a")); for (java.util.Map.Entry<String,Integer> e:m.entrySet()) System.out.println(e.getKey()+e.getValue());
+}
+== string
+--
+public static void main(String[] args) {
+String s="Score: "; int n=3; s+=n; s+=1.5f; s+='c'; System.out.println(s+s.length()+s.substring(2)+s.indexOf("r")); System.out.println(String.format("%02d %.2f %s",5,1.234f,"x")); StringBuilder b=new StringBuilder(); b.append(1).append(' ').append(2f); System.out.println(b.toString());
+}
+== math
+--
+public static void main(String[] args) {
+System.out.println(Math.max(3,4)/3); System.out.println((float)Math.sin(1)); System.out.println(Math.abs(-3)+Math.round(2.5f)+(int)Math.floor(2.7)); long t=5L; t*=1000; System.out.println(t); System.out.println(7%4-7/2); System.out.println(1.0f*3/2);
+}
+== fieldInit
+--
+int a=3; float b=a/2; String s="x"+b; static final float STEP=1/60f; static final int N=(int)(1/STEP);
+public static void main(String[] args) {
+Main m=new Main(); System.out.println(m.s+" "+STEP+" "+N);
+}
+== ternary
+--
+public static void main(String[] args) {
+int i=3; float f=i>2?1:0.5f; System.out.println(f); System.out.println(i>2?1:0.5f); char c='a'; c++; System.out.println(c); System.out.println((char)(c+1)); System.out.println(c+1); int z=c; System.out.println(z);
+}
+== nullReturn
+--
+static Vector2 find(boolean b){ return b ? new Vector2(1,2) : null; } static String nm(String s){ return s; } static int len(int[] a){ return a==null?-1:a.length; }
+public static void main(String[] args) {
+System.out.println(find(false)==null); System.out.println(nm(null)==null); System.out.println(len(null)+" "+len(new int[3])); Vector2 v=find(true); System.out.println(v.x);
+}
+== nullMore
+class N { N next; Vector2 v; N(N n){ next=n; } N get(){ return null; } Vector2 pick(int i){ if(i==0) return null; return v; } }
+--
+N a=new N(null); N b=new N(a); b.v=new Vector2(3,4); System.out.println((a.next==null)+" "+(b.next==a)+" "+(b.get()==null)+" "+b.pick(1)+" "+(b.pick(0)==null)); b.next=null; String s=null; System.out.println(s+" "+b.next); Object[] os=new Object[2]; System.out.println(os[0]==null); N[] ns={a,null,b}; int c=0; for(N n:ns) if(n!=null) c++; System.out.println(c);
+== nullActor
+--
+Group g=new Group(); Actor a=new Actor(); g.addActor(a); System.out.println(a.getParent()==g); a.remove(); System.out.println(a.getParent()==null); Actor f=g.findActor("x"); System.out.println(f==null); a.setName(null); System.out.println(a.getName());
+== list
+--
+ArrayList<Integer> l=new ArrayList<>(); l.add(3); l.add(1); System.out.println(l.size()+" "+l.get(0)/2+" "+l); for (int i : l) System.out.println(i); for (int i=0;i<l.size();i++) System.out.println(l.get(i)*2);
+== listClass
+class E1 { int hp=5; void hit(){ hp--; } }
+--
+ArrayList<E1> l=new ArrayList<E1>(); l.add(new E1()); l.add(new E1()); for (E1 e : l) e.hit(); System.out.println(l.get(0).hp+l.size()); l.remove(0); System.out.println(l.size()+" "+l.isEmpty()+" "+l.contains(null));
+== listVector
+import java.util.List;
+import java.util.ArrayList;
+
+--
+List<Vector2> l=new ArrayList<Vector2>(); l.add(new Vector2(1,2)); for (Vector2 v : l) { v.x+=1; System.out.println(v); } l.clear(); System.out.println(l.size());
+== map
+--
+HashMap<String,Integer> m=new HashMap<>(); m.put("a",1); m.put("a",m.get("a")+1); System.out.println(m.get("a")+" "+m.containsKey("b")+" "+m.size()+" "+(m.get("zz")==null));
+== mapIter
+--
+Map<String,Integer> m=new HashMap<String,Integer>(); m.put("a",1); m.put("b",2); int t=0; for (Map.Entry<String,Integer> e : m.entrySet()) { t+=e.getValue(); System.out.println(e.getKey()); } for (String k : m.keySet()) System.out.println(k); for (int v : m.values()) t+=v; System.out.println(t);
+== iter
+class B2 { boolean dead; B2(boolean d){ dead=d; } }
+--
+ArrayList<B2> l=new ArrayList<>(); l.add(new B2(true)); l.add(new B2(false)); Iterator<B2> it=l.iterator(); while (it.hasNext()) { B2 b=it.next(); if (b.dead) it.remove(); } System.out.println(l.size());
+== random
+--
+Random r=new Random(42); System.out.println(r.nextInt(100)+" "+r.nextInt(100)+" "+r.nextFloat()+" "+r.nextBoolean());
+== sort
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Arrays;
+
+--
+ArrayList<Integer> l=new ArrayList<>(); l.add(3); l.add(1); l.add(2); Collections.sort(l); System.out.println(l); int[] a={3,1,2}; Arrays.sort(a); System.out.println(a[0]+Arrays.toString(a));
+== format
+--
+System.out.println(String.format("%02d", 5)); System.out.println(String.format("%.2f %s",1.234f,"x")); System.out.println(String.format("Time: %d:%02d",3,7)); System.out.println(String.valueOf(3.5f)+Integer.parseInt("12")+Float.parseFloat("1.5"));
+== list2
+--
+ArrayList<String> l=new ArrayList<>(); l.add("b"); l.add("a"); System.out.println(l.size()+" "+l.get(0)+" "+l); for (String s : l) System.out.println(s.length()); l.remove("b"); System.out.println(l.contains("a")+" "+l.isEmpty());
+== list3
+--
+ArrayList<String> l=new ArrayList<String>(); l.add("b"); for (int i=0;i<l.size();i++) System.out.println(l.get(i).toUpperCase());
+== map2
+--
+HashMap<String,String> m=new HashMap<String,String>(); m.put("a","x"); m.put("b","y"); for (String k : m.keySet()) System.out.println(k+m.get(k)); for (Map.Entry<String,String> e : m.entrySet()) System.out.println(e.getKey()+e.getValue().length());
+== set
+--
+HashSet<String> m=new HashSet<String>(); m.add("x"); m.add("x"); System.out.println(m.size()+" "+m.contains("x")); Iterator<String> it=m.iterator(); while(it.hasNext()) System.out.println(it.next());
+== ctors
+abstract class Base { protected float x, y; Base(float x, float y) { this.x = x; this.y = y; } Base() { this(1, 2); } abstract float area(); }
+class Box extends Base { float w; Box(float x, float y, float w) { super(x, y); this.w = w; } Box(float w) { this(5, 6, w); } float area() { return w * w; } }
+class Dot extends Base { String n; Dot() { n = "dot"; } Dot(String n) { super(7, 8); this.n = n; } float area() { return 0; } }
+--
+Box a=new Box(1,2,3), b=new Box(4); System.out.println(a.x+a.y+a.w+" "+b.x+" "+b.area()); Dot d=new Dot(); System.out.println(d.n+d.x); d=new Dot("q"); System.out.println(d.n+d.x+d.y);
+== ctorTypes
+class V { int k; V(int a) { k = a; } V(String s) { k = s.length(); } V(V o) { k = o.k + 1; } }
+--
+System.out.println(new V(3).k+" "+new V("four").k+" "+new V(new V(7)).k);
+== overload
+class O { String f(int a){ return "i"+a; } String f(float a){ return "f"+a; } String f(String a){ return "s"+a; } String f(int a,int b){ return "ii"; } String f(Object o){ return "o"; } }
+--
+O o=new O(); System.out.println(o.f(1)+o.f(1f)+o.f("x")+o.f(1,2)+o.f(new int[0]));
+== fieldMethod
+class S { private boolean paused = true; private int size = 3; boolean paused() { return paused; } int size() { return size; } }
+--
+S s=new S(); System.out.println(s.paused()+" "+s.size());
+== labels
+--
+int n=0; outer: for (int i=0;i<5;i++) { for (int k=0;k<5;k++) { if (k==3) continue outer; if (i==3) break outer; n++; } } System.out.println(n); int w=5; do { w--; } while (w>2); System.out.println(w); while (true) { if (++w>9) break; } System.out.println(w);
+== generic
+class Pair<A,B> { final A a; final B b; Pair(A a,B b){ this.a=a; this.b=b; } A first(){ return a; } <C> Pair<A,C> with(C c){ return new Pair<A,C>(a,c); } static <T> T pick(T x, T y, boolean f){ return f?x:y; } }
+--
+Pair<String,Integer> p=new Pair<String,Integer>("k",5); System.out.println(p.first().length()+p.b/2); System.out.println(p.with(2.5f).b); System.out.println(Pair.pick("x","yy",false).length());
+== interfaceDefault
+interface Shape { float area(); default String info(){ return "area "+area(); } static Shape unit(){ return new Sq(1); } int SIDES=4; }
+class Sq implements Shape { float s; Sq(float s){ this.s=s; } public float area(){ return s*s; } @Override public String toString(){ return "Sq"+s; } }
+--
+Shape s=Shape.unit(); System.out.println(s.info()+" "+s+" "+Shape.SIDES); Shape l=()->2.5f; System.out.println(l.info());
+== enumSwitch
+enum State { MENU("m"), PLAY("p") { @Override int next(){ return 9; } }; final String k; State(String k){ this.k=k; } int next(){ return ordinal()+1; } static State of(String k){ for (State s: values()) if (s.k.equals(k)) return s; return null; } }
+--
+State s=State.of("p"); System.out.println(s+s.k+s.next()+State.MENU.next()+State.valueOf("MENU").k+State.values().length); switch(s){ case MENU: System.out.println("a"); break; default: System.out.println("b"); }
+== exceptions
+class GameError extends RuntimeException { int code; GameError(String m,int c){ super(m); code=c; } }
+--
+try { throw new GameError("bad",7); } catch (GameError e) { System.out.println(e.getMessage()+e.code); } finally { System.out.println("fin"); } try { int[] a=new int[2]; a[2]=1; } catch (ArrayIndexOutOfBoundsException e) { System.out.println("oob"); } try { Object o="s"; Integer i=(Integer)o; } catch (ClassCastException e) { System.out.println("cce"); } try { Vector2 v=null; v.len(); } catch (NullPointerException e) { System.out.println("npe"); }
+== instance
+class A1 {} class B1 extends A1 { int q=4; }
+--
+A1 a=new B1(); if (a instanceof B1) System.out.println(((B1)a).q); if (a instanceof B1 b) System.out.println(b.q+1); Object o=new Vector2(1,2); System.out.println(o instanceof Vector2); System.out.println(o.equals(new Vector2(1,2))); A1[] as={a,new A1()}; System.out.println(as.length);
+== bits
+--
+int f=0; f|=4; f|=1<<3; f&=~4; System.out.println(f+" "+(f^3)+" "+(-17>>2)+" "+(-17>>>28)+" "+(7&3)); long t=1L<<40; System.out.println(t+" "+(int)t+" "+(byte)200+" "+(char)('a'+1)+" "+(short)70000); System.out.println(5/2+" "+-5/2+" "+-5%3+" "+5.5f%2+" "+1e10f+" "+100f*3);
+== strings
+--
+String s="Hello World"; System.out.println(s.substring(0,5)+s.toLowerCase()+s.replace('o','0')+s.charAt(1)+s.contains("World")+s.split(" ").length+s.trim()+s.startsWith("He")+s.equals("x")+s.equalsIgnoreCase("hello world")+s.isEmpty()+s.hashCode()); char c=s.charAt(0); c++; System.out.println(c); System.out.println(c+1); System.out.println(""+c+1+'x'+null); StringBuilder b=new StringBuilder("ab"); b.append(1.5f).append(true).insert(0,"z").reverse(); System.out.println(b+""+b.length());
+== mathFns
+--
+System.out.println(Math.max(1,2.5f)+" "+Math.min(3,4)+" "+Math.abs(-3)+" "+Math.round(2.5f)+" "+Math.floor(-1.5)+" "+(int)Math.signum(-4f)+" "+Math.sqrt(2)+" "+(float)Math.sin(1)+" "+Math.PI+" "+Math.pow(2,10)+" "+Integer.MAX_VALUE+" "+Float.MAX_VALUE+" "+Math.toDegrees(Math.PI)+" "+Integer.toHexString(255)+" "+Math.hypot(3,4)+" "+Math.ceil(1.2));
+== ctorInner
+class Big { int base = 10; class In { int v; In(int a) { v = a + base; } In(String s) { this(s.length()); v *= 2; } In(int a, int... more) { this(a); v += more.length; } } class In2 extends In { int w = base; In2() { super("abc"); w += v; } In2(int k) { super(k, 1, 2); w -= v; } } }
+class Lbl extends Actor { String t; Lbl() { this("none"); } Lbl(String t) { super(); this.t = t; setSize(t.length(), 2); } }
+--
+Big b=new Big(); Big.In a=b.new In(1), c=b.new In("four"); System.out.println(a.v+" "+c.v+" "+b.new In2().w+" "+b.new In2(5).w); System.out.println(new Lbl().getWidth()+new Lbl("ab").t);
+== hideField
+class Who extends Actor { float x = 5; String name = "me"; float width = 3; Color color = Color.RED; boolean visible = false; int stage = 4; float sum() { return x + width + getX() + getWidth() + stage; } }
+class Spr extends Sprite { float x = 5; float[] vertices = {1, 2}; int u = 3; Spr() { super(); } }
+--
+Who w=new Who(); w.setPosition(1,2); w.setSize(7,7); w.setName("other"); System.out.println(w.x+" "+w.getX()+" "+w.name+" "+w.getName()+" "+w.width+" "+w.getWidth()+" "+w.sum()+" "+w.isVisible()+" "+w.color+" "+w.getColor()+" "+(w.getStage()==null));
+Spr s=new Spr(); s.setPosition(3,4); System.out.println(s.x+" "+s.getX()+" "+s.vertices.length+" "+s.getVertices().length+" "+s.u+" "+s.getU());
+== defaults
+interface Op<T> { T run(T a); default Op<T> twice(){ return a -> run(run(a)); } default T both(T a, T b){ return run(run(b)); } private int hid(){ return 3; } default int three(){ return hid(); } }
+interface Named { String name(); default String hello(){ return "hi "+name()+describe(1); } default String describe(int n){ return "n"+n; } default String describe(String s){ return "s"+s; } }
+interface Loud extends Named { @Override default String hello(){ return Named.super.hello()+"!"; } }
+class Cat implements Named, Loud { public String name(){ return "cat"; } }
+class Lion extends Cat { @Override public String hello(){ return "roar "+super.hello()+describe("x"); } }
+abstract class Base implements Named { public String describe(int n){ return "base"+n; } }
+class Dog extends Base implements Named { public String name(){ return "dog"; } }
+enum E implements Named { A, B }
+--
+Op<Integer> inc=a->a+1; System.out.println(inc.twice().run(5)+" "+inc.both(1,2)+" "+inc.three());
+System.out.println(new Cat().hello()+" "+new Lion().hello()+" "+new Dog().hello()+" "+E.B.hello());
+Named n=()->"lam"; System.out.println(n.hello()+n.describe("q")); Named an=new Named(){ public String name(){ return "anon"; } }; System.out.println(an.hello());
+== slots
+abstract class A { void f(int a){ System.out.println("A.f int"); } void f(String a){ System.out.println("A.f str"); } void g(int a){ System.out.println("A.g"); } private void init(){ System.out.println("A.init"); } private int k(){ return 1; } A(){ init(); } int sum(){ return k(); } boolean same(A o){ return o==this; } }
+class B extends A { void f(int a){ super.f(a); System.out.println("B.f int"); } void g(String s){ System.out.println("B.g "+s); } void g(int a, int b){ System.out.println("B.g2"); } void init(){ System.out.println("B.init"); } int k(){ return 2; } boolean same(B o){ return false; } B(){ init(); } }
+class C extends B { void f(String s){ System.out.println("C.f "+s); } void g(int a){ System.out.println("C.g"); } }
+class Act extends Actor { int n=0; public void act(){ n+=10; } public void act(float d){ super.act(d); n++; } public boolean remove(int k){ return k>1; } public void setPosition(float x, float y){ super.setPosition(x+1,y); } }
+--
+C c=new C(); B b=c; A a=c; a.f(1); a.f("x"); a.g(1); b.g("s"); b.g(1,2); System.out.println(a.sum()+" "+b.k()+" "+b.same(c)+" "+a.same(c));
+Act q=new Act(); Group g=new Group(); g.addActor(q); g.act(0.1f); q.act(); q.setPosition(3,4); System.out.println(q.n+" "+q.remove(2)+" "+q.getX()+" "+q.remove()+" "+g.getChildren().size);
+== virtualInit
+class A { A(){ init(); } void init(){ System.out.println("A.init"); } } class B extends A { B(){ init(); } void init(){ System.out.println("B.init"); } } class C extends B { int k=3; void init(){ System.out.println("C.init"+k); } }
+--
+new C(); new A();
+== longValues
+--
+long t=1704067199123L; long s=t/1000; System.out.println(s+" "+(s%60)+" "+(s/60%60)+" "+t/1000f+" "+(int)(t%1000)+" "+(t&255)+" "+(5L|8)+" "+~7L+" "+(7L>>1)+" "+(-8L>>>60)+" "+(1L<<3)*2+" "+(-7L/2)+" "+(-7L%3)+" "+3*4L); long m=0; for (int i=0;i<40;i+=13) m|=1L<<i; System.out.println(m+" "+((m>>13)&1)); long a=5; a*=3; a-=1; a/=4; a<<=2; a|=1; a++; System.out.println(a); long start=System.nanoTime(); System.out.println(TimeUtils.timeSinceNanos(start)<2000000000L); System.out.println(Long.MAX_VALUE>5); try { System.out.println(5L/0); } catch (ArithmeticException e) { System.out.println("div"); }
+== array
+--
+Array<Integer> a=new Array<>(); a.add(5); a.add(300); int s=0; for (int x: a) s+=x; for (Integer x: a) s+=x; System.out.println(s+" "+(a.get(0)+1)+" "+a.get(1)*2+" "+a.contains(300,false)+" "+a.indexOf(5,false)); Integer f=a.first(); f++; f+=2; System.out.println(f+" "+a.first()); int[] k={1,2,3,4,5,6}; System.out.println(k[a.get(0)]);
+== map3
+--
+ObjectMap<String,Integer> m=new ObjectMap<>(); m.put("a",1); m.put("a",m.get("a")+1); Integer q=m.get("zz"); System.out.println(m.get("a")+" "+(q==null)+" "+m.get("b",7)); ObjectMap<String,Float> f=new ObjectMap<>(); f.put("x",1f); f.put("y",2.5f); float t=0; for (ObjectMap.Entry<String,Float> e: f) t+=e.value; System.out.println(t+" "+f.get("x")); ObjectMap<Integer,String> g=new ObjectMap<>(); g.put(3,"three"); System.out.println(g.get(3)+g.containsKey(4));
+== locals
+class Box<T> { T v; Box(T v){ this.v=v; } T get(){ return v; } void set(T n){ v=n; } <R> Box<R> as(R r){ return new Box<>(r); } }
+--
+Integer a=5, b=7; int c=a+b; Integer d=null; Float f=1f; float g=f*2; Boolean t=true; Character ch='x'; Long l=5L; Double w=2.0; System.out.println(a+" "+c+" "+d+" "+f+" "+g+" "+t+" "+ch+" "+l+" "+w+" "+(a<b)+" "+a.equals(5)+" "+a.compareTo(b)+" "+(d==null)); if (t) System.out.println("t"); Box<Integer> x=new Box<>(4); x.set(x.get()+1); System.out.println(x.get()+" "+x.v*2+" "+x.as("s").get().length()); Box<Float> y=new Box<Float>(1f); System.out.println(y.get()+" "+y.v); try { int z=d; System.out.println(z); } catch (NullPointerException e) { System.out.println("npe"); } System.out.println(a.intValue()+f.intValue()+" "+l.longValue()+" "+w.floatValue()+" "+a.hashCode()+" "+a.toString().length());
+== lambda
+interface Op { int f(int a, int b); } interface Conv<A,B> { B to(A a); }
+--
+Op o=(a,b)->a*b; Conv<Integer,String> c=i->"n"+(i+1); Conv<String,Integer> d=s->s.length(); System.out.println(o.f(3,4)+c.to(3)+d.to("four")); int z=d.to("abc")+1; System.out.println(z);
+== pick
+class Pk { static void p(int a){ System.out.println("int"); } static void p(Object a){ System.out.println("obj"); } static int sum(Integer a, int b){ return a+b; } static Integer nul(int k){ return k>0?k:null; } static float half(float f){ return f/2; } }
+--
+Integer a=3; Pk.p(a); Pk.p(3); System.out.println(Pk.sum(4,a)+" "+Pk.nul(0)+" "+Pk.nul(4)+" "+Pk.half(a)); Integer big=1000; switch(a){ case 3: System.out.println("three"); } System.out.println(big==1000); a=null; System.out.println(a+"!");
+== statics
+--
+System.out.println(Integer.parseInt("42")+Integer.valueOf("8")+" "+Integer.MAX_VALUE+" "+Integer.MIN_VALUE+" "+Float.parseFloat("1.5")+" "+Float.MAX_VALUE+" "+Integer.toString(5)+" "+Integer.toHexString(255)+" "+Integer.toBinaryString(5)+" "+Float.compare(1f,2f)+" "+Integer.compare(3,2)+" "+Boolean.parseBoolean("true")+" "+Long.parseLong("99")+" "+Character.isDigit('4')+" "+Character.isLetter('4')+" "+Character.toUpperCase('a')+" "+Double.parseDouble("2.5")+" "+Integer.valueOf(7)+" "+String.valueOf(3.0f)+" "+Float.toString(2f)+" "+Integer.signum(-5)+" "+Integer.bitCount(7)+" "+Float.isNaN(1f)+" "+Math.max(1,2)+" "+Character.getNumericValue('7'));
+== iterators
+--
+Array<Rectangle> drops=new Array<Rectangle>(); drops.add(new Rectangle(1,2,3,4)); drops.add(new Rectangle(5,6,7,8)); for (Iterator<Rectangle> iter=drops.iterator(); iter.hasNext();) { Rectangle r=iter.next(); r.y-=3; if (r.y<0) iter.remove(); } System.out.println(drops.size); Iterator<Rectangle> two=drops.iterator(); while (two.hasNext()) System.out.println(two.next());
+== loops
+--
+Array<Vector2> a=new Array<Vector2>(); a.add(new Vector2(1,2)); a.add(new Vector2(3,4)); a.forEach(v -> v.scl(2)); a.forEach(v -> System.out.println(v)); Iterator<Vector2> it=a.iterator(); it.next(); it.forEachRemaining(v -> System.out.println("rest "+v.x)); ObjectMap<String,Integer> m=new ObjectMap<String,Integer>(); m.put("k",5); m.forEach(e -> System.out.println(e.key+"="+e.value)); Queue<String> q=new Queue<String>(); q.addLast("q"); Iterator<String> i=q.iterator(); while (i.hasNext()) System.out.println(i.next());
+== overloads
+class Hero extends Actor { @Override public void setPosition(float x, float y) { super.setPosition(x+1,y+1); } }
+class Loud extends Hero { @Override public void setPosition(float x, float y) { System.out.println("loud"); super.setPosition(x,y); } @Override public void setPosition(float x, float y, int align) { System.out.println("aligned"); super.setPosition(x,y,align); } }
+class Names extends Array<String> { @Override public void add(String s) { super.add(s.toUpperCase()); } @Override public void add(String a, String b) { super.add(a,b+"!"); } }
+class Box extends Rectangle { @Override public boolean contains(Vector2 p) { return false; } @Override public boolean contains(Rectangle r) { return true; } }
+--
+Hero h=new Hero(); h.setPosition(1,2); System.out.println(h.getX()+" "+h.getY()); Actor c=h; c.setPosition(3,4); System.out.println(c.getX()); c.setPosition(10,10,1); System.out.println(c.getX()); Loud l=new Loud(); l.setPosition(1,1); ((Actor)l).setPosition(1,1); ((Actor)l).setPosition(1,1,1); System.out.println(l.getX()); Names n=new Names(); n.add("x"); n.add("y","z"); Array<String> m=n; m.add("q"); m.add("a","b","c"); m.add("r","s"); System.out.println(n); Box b=new Box(); b.set(0,0,5,5); System.out.println(b.contains(1,1)+" "+b.contains(new Vector2(1,1))+" "+b.contains(new Rectangle(9,9,9,9))); Rectangle r=b; System.out.println(r.contains(1,1)+" "+r.contains(new Vector2(1,1))+" "+r.contains(new Rectangle(9,9,9,9))+" "+r.contains(new Circle(1,1,1)));
+== nestedEnums
+--
+com.badlogic.gdx.scenes.scene2d.utils.FocusListener.FocusEvent e=new com.badlogic.gdx.scenes.scene2d.utils.FocusListener.FocusEvent(); e.setType(com.badlogic.gdx.scenes.scene2d.utils.FocusListener.FocusEvent.Type.scroll); System.out.println(e.getType()==com.badlogic.gdx.scenes.scene2d.utils.FocusListener.FocusEvent.Type.scroll); var all=com.badlogic.gdx.scenes.scene2d.utils.FocusListener.FocusEvent.Type.values(); System.out.println(all[0].name()+all.length);
+== enumConstants
+--
+var all=com.badlogic.gdx.utils.reflect.ClassReflection.getEnumConstants(com.badlogic.gdx.Application.ApplicationType.class); System.out.println(all.length+" "+(all[0]==com.badlogic.gdx.Application.ApplicationType.Android)); all[0]=null; var fresh=com.badlogic.gdx.utils.reflect.ClassReflection.getEnumConstants(com.badlogic.gdx.Application.ApplicationType.class); System.out.println(fresh[0]==com.badlogic.gdx.Application.ApplicationType.Android);
+== singleValues
+--
+System.out.println(Array.with("p","q")+" "+Array.with("p")+" "+Array.with(new String[] {"x","y"})+" "+Array.with()); System.out.println(ObjectSet.with("s").size+" "+ObjectSet.with("s","t").size+" "+OrderedSet.with("b","a")+" "+SnapshotArray.with("k","l")+" "+IdentitySet.with("u").size); System.out.println(IntArray.with(1,2,3)+" "+IntArray.with(7)+" "+IntArray.with(new int[] {4})+" "+FloatArray.with(1.5f,2)+" "+LongArray.with(1L,2L)+" "+BooleanArray.with(true,false)+" "+CharArray.with('a','b')); System.out.println(IntSet.with(3,4,5).size+" "+LongSet.with(1L,2L).size);
+== givenTypes
+class Quiet implements Audio { public com.badlogic.gdx.audio.AudioDevice newAudioDevice(int rate, boolean mono) { return null; } public com.badlogic.gdx.audio.AudioRecorder newAudioRecorder(int rate, boolean mono) { return null; } public com.badlogic.gdx.audio.Sound newSound(com.badlogic.gdx.files.FileHandle file) { return null; } public com.badlogic.gdx.audio.Music newMusic(com.badlogic.gdx.files.FileHandle file) { return null; } public boolean switchOutputDevice(String name) { return name!=null; } public String[] getAvailableOutputDevices() { return new String[] {"one"}; } public void dispose() { } }
+--
+Audio audio=new Quiet(); System.out.println(audio.getAvailableOutputDevices()[0]+audio.switchOutputDevice("one")); com.badlogic.gdx.audio.AudioDevice device=audio.newAudioDevice(44100,true); System.out.println(device==null); com.badlogic.gdx.graphics.g3d.Material m=new com.badlogic.gdx.graphics.g3d.Material(com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute.createDiffuse(Color.RED)); m.set(new com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute(0.5f)); System.out.println(m.size()); var bones=com.badlogic.gdx.graphics.g3d.shaders.DefaultShader.Inputs.bones; String alias=bones.alias; System.out.println(alias+" "+bones.materialMask); InputEvent.Type type=InputEvent.Type.enter; System.out.println(type.ordinal()); TextField.TextFieldFilter digits=new TextField.TextFieldFilter.DigitsOnlyFilter(); System.out.println(digits.acceptChar(null,'5')+" "+digits.acceptChar(null,'x'));

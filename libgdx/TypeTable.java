@@ -1,0 +1,125 @@
+import java.lang.reflect.*;
+import java.util.*;
+import java.util.jar.JarFile;
+import java.util.stream.Collectors;
+
+/**
+ * Write the member types of a Java library for the Java frontend: every class that a
+ * program or an inherited signature can name, with its public and protected members.
+ * "~" stands for the package prefix on the second line.
+ */
+class TypeTable {
+    static String prefix;
+
+    static String name(Class<?> c) {
+        String n = c.getCanonicalName();
+        return n.startsWith(prefix) ? "~" + n.substring(prefix.length()) : n;
+    }
+
+    static String type(Type t) {
+        if (t instanceof Class<?> c)
+            return c.isArray() ? type(c.getComponentType()) + "[]"
+                               : c.isPrimitive() ? c.getName() : name(c);
+        if (t instanceof ParameterizedType p)
+            return type(p.getRawType())
+                + Arrays.stream(p.getActualTypeArguments())
+                      .map(TypeTable::type)
+                      .collect(Collectors.joining(",", "<", ">"));
+        if (t instanceof GenericArrayType a)
+            return type(a.getGenericComponentType()) + "[]";
+        if (t instanceof WildcardType w) {
+            Type[] lower = w.getLowerBounds();
+            return type(lower.length > 0 ? lower[0] : w.getUpperBounds()[0]);
+        }
+        return ((TypeVariable<?>) t).getName();
+    }
+
+    static String variables(GenericDeclaration d) {
+        return d.getTypeParameters().length == 0 ? "" : Arrays.stream(d.getTypeParameters())
+            .map(v -> v.getBounds()[0] == Object.class ? v.getName()
+                                                        : v.getName() + ":" + type(v.getBounds()[0]))
+            .collect(Collectors.joining(",", "<", ">"));
+    }
+
+    static boolean visible(int modifiers) {
+        return (modifiers & (Modifier.PUBLIC | Modifier.PROTECTED)) != 0;
+    }
+
+    static String flags(int modifiers) {
+        return (Modifier.isStatic(modifiers) ? "s" : "")
+            + (Modifier.isAbstract(modifiers) ? "a" : "");
+    }
+
+    static String parameters(Executable e) {
+        Type[] types = e.getGenericParameterTypes();
+        Class<?>[] raw = e.getParameterTypes();
+        var out = new StringJoiner(",", "(", ")");
+        for (int i = 0; i < raw.length; i++) {
+            String t = type(types.length == raw.length ? types[i] : raw[i]);
+            boolean last = e.isVarArgs() && i == raw.length - 1;
+            out.add(last ? t.substring(0, t.length() - 2) + "..." : t);
+        }
+        return out.toString();
+    }
+
+    /** Fields of one type share a row. The class itself is spelled ".". */
+    static void members(Class<?> c, String self, StringBuilder out) {
+        var fields = new TreeMap<String, TreeSet<String>>();
+        var methods = new TreeSet<String>();
+        for (Field f : c.getDeclaredFields())
+            if (visible(f.getModifiers()) && !f.isSynthetic())
+                fields
+                    .computeIfAbsent("=" + flags(f.getModifiers()) + " " + type(f.getGenericType()),
+                        k -> new TreeSet<>())
+                    .add(f.getName());
+        for (Method m : c.getDeclaredMethods())
+            if (visible(m.getModifiers()) && !m.isSynthetic() && !m.isBridge())
+                methods.add(m.getName() + parameters(m) + " " + flags(m.getModifiers())
+                    + variables(m) + " " + type(m.getGenericReturnType()));
+        for (Constructor<?> k : c.getDeclaredConstructors())
+            if (visible(k.getModifiers()) && !k.isSynthetic())
+                methods.add("new" + parameters(k) + "  void");
+        fields.forEach((type, names) -> methods.add(type + " " + String.join(" ", names)));
+        for (String row : methods) {
+            String[] parts = row.split(" ", 3);
+            if (parts[2].equals(self))
+                parts[2] = ".";
+            out.append(String.join(" ", parts)).append('\n');
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        prefix = args[1];
+        var out = new TreeMap<String, String>();
+        try (JarFile jar = new JarFile(args[0])) {
+            for (String file : jar.stream().map(e -> e.getName()).toArray(String[] ::new)) {
+                if (!file.endsWith(".class") || !file.startsWith(prefix.replace('.', '/')))
+                    continue;
+                Class<?> c =
+                    Class.forName(file.substring(0, file.length() - 6).replace('/', '.'), false,
+                        TypeTable.class.getClassLoader());
+                if (c.isSynthetic() || c.isAnonymousClass() || c.isLocalClass()
+                    || (Modifier.isPrivate(c.getModifiers()) && c.isMemberClass()))
+                    continue;
+                String self = name(c)
+                    + (c.getTypeParameters().length == 0 ? ""
+                                                         : Arrays.stream(c.getTypeParameters())
+                                                               .map(TypeVariable::getName)
+                                                               .collect(Collectors.joining(
+                                                                   ",", "<", ">")));
+                var row = new StringBuilder("@")
+                              .append(c.isInterface() ? "i" : c.isEnum() ? "e" : "c")
+                              .append(flags(c.getModifiers()))
+                              .append(" ").append(name(c)).append(variables(c)).append("|");
+                if (c.getGenericSuperclass() != null && c.getSuperclass() != Object.class)
+                    row.append(type(c.getGenericSuperclass()));
+                for (Type t : c.getGenericInterfaces())
+                    row.append("|").append(type(t));
+                row.append('\n');
+                members(c, self, row);
+                out.put(name(c), row.toString());
+            }
+        }
+        System.out.print("# " + args[2] + "\n" + prefix + "\n" + String.join("", out.values()));
+    }
+}
