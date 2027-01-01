@@ -18,7 +18,8 @@ class TypeTable {
         java.io.FilenameFilter.class, java.nio.Buffer.class, java.nio.ByteBuffer.class,
         java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
         java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class,
-        java.nio.channels.FileChannel.MapMode.class};
+        java.nio.channels.FileChannel.MapMode.class,
+        java.net.URLConnection.class, java.net.HttpURLConnection.class};
     static final Pattern CALL =
         Pattern.compile("invokevirtual.*// Method ([\\w/$.]+):");
     static final Map<String, Set<String>> calls = new HashMap<>();
@@ -127,16 +128,20 @@ class TypeTable {
         return out.toString();
     }
 
-    /** Fields of one type share a row. The class itself is spelled ".". */
+    /** Fields of one type share a row. The class itself is spelled ".". The last row has
+     *  the names of the other fields, which a method of a subclass can also have. */
     static void members(Class<?> c, String self, StringBuilder out) {
         var fields = new TreeMap<String, TreeSet<String>>();
         var methods = new TreeSet<String>();
+        var hidden = new TreeSet<String>();
         for (Field f : c.getDeclaredFields())
             if (visible(f.getModifiers()) && !f.isSynthetic())
                 fields
                     .computeIfAbsent("=" + flags(f.getModifiers()) + " " + type(f.getGenericType()),
                         k -> new TreeSet<>())
                     .add(f.getName());
+            else if (!Modifier.isStatic(f.getModifiers()) && !f.isSynthetic())
+                hidden.add(f.getName());
         for (Method m : c.getDeclaredMethods())
             if (visible(m.getModifiers()) && !m.isSynthetic() && !m.isBridge())
                 methods.add(m.getName() + parameters(m) + " " + flags(m.getModifiers())
@@ -151,6 +156,8 @@ class TypeTable {
                 parts[2] = ".";
             out.append(String.join(" ", parts)).append('\n');
         }
+        if (!hidden.isEmpty() && !Modifier.isFinal(c.getModifiers()))
+            out.append("- ").append(String.join(" ", hidden)).append('\n');
     }
 
     static String rows(Class<?> c) throws Exception {
