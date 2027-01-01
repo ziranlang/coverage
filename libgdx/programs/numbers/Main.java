@@ -1,0 +1,91 @@
+package numbers;
+import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.math.*;
+import com.badlogic.gdx.utils.*;
+import java.io.*;
+/** Methods that take an int or a float keep apart 1 and 1.0. */
+public class Main {
+  public static class Box { float a; double b; int c; float[] d; Array<Float> e = new Array<>(); Float f; Double g; double[] h; ObjectMap<String, Float> m = new ObjectMap<>(); }
+  static float five() { return 5f; }
+  public static void main(String[] args) throws Exception {
+    Color c = new Color();
+    Color.abgr8888ToColor(c, 1f);
+    System.out.println(c);
+    Color.abgr8888ToColor(c, 1);
+    System.out.println(c);
+    Color.abgr8888ToColor(c, Color.WHITE.toFloatBits());
+    System.out.println(c);
+    System.out.println(Color.toFloatBits(1, 0, 1, 1) + " " + Color.toFloatBits(1f, 0f, 1f, 1f));
+    MathUtils.random = new RandomXS128(5);
+    System.out.println(MathUtils.random(5f) + " " + MathUtils.random(1f, 6f) + " " + MathUtils.random(3) + " " + MathUtils.random(five()) + " " + MathUtils.random(0, five()) + " " + MathUtils.random(3L) + " " + MathUtils.random(0, 360f));
+    int i = 7;
+    float f = 7;
+    System.out.println(MathUtils.clamp(i, 1, 5) + " " + MathUtils.clamp(f, 1, 5) + " " + MathUtils.clamp(3.0, 1, 5));
+    CharArray b = new CharArray();
+    b.append(5f).append(' ').append(5).append(' ').append(5.0).append(' ').append(5L).append(' ').append('c').append(' ').append(f).append(2.5f).append(1e10f).append(1e10);
+    b.appendln(3f);
+    b.insert(0, 2f);
+    b.insert(0, 2);
+    b.insert(0, 'x');
+    System.out.println(b);
+    StringWriter w = new StringWriter();
+    JsonWriter j = new JsonWriter(w);
+    j.object();
+    j.set("a", 1f);
+    j.set("b", 1);
+    j.set("c", 1.0);
+    j.set("d", 1L);
+    j.set("e", 1e10f);
+    j.name("f").value(2f);
+    j.name("g").value(2);
+    j.name("h").value(2.0);
+    j.pop();
+    System.out.println(w);
+    JsonString s = new JsonString();
+    s.object();
+    s.set("a", 1f);
+    s.set("b", 1);
+    s.set("c", 1.0);
+    s.name("f").value(2f);
+    s.pop();
+    System.out.println(s);
+    System.out.println(new JsonValue(3.0) + " " + new JsonValue(3L) + " " + new JsonValue(3.0).asString() + " " + new JsonValue(2.0).type() + " " + new JsonValue(2L).type());
+    JsonValue v = new JsonValue(1L);
+    v.set(4.0, null);
+    System.out.println(v + " " + v.type());
+    v.set(4L, null);
+    System.out.println(v + " " + v.type());
+    ByteArrayOutputStream o = new ByteArrayOutputStream();
+    UBJsonWriter u = new UBJsonWriter(o);
+    u.object();
+    u.set("a", 1f);
+    u.set("b", 1);
+    u.set("c", 1.0);
+    u.set("d", (short) 1);
+    u.set("f", 1L);
+    u.set("g", 300);
+    u.set("h", 70000f);
+    u.name("i").value(4f);
+    u.pop();
+    u.close();
+    byte[] ob = o.toByteArray();
+    System.out.println(java.util.Arrays.toString(ob));
+    Json js = new Json(); System.out.println(js.toJson(5f) + js.toJson(5) + js.toJson(5.0));
+    for (JsonWriter.OutputType t : JsonWriter.OutputType.values()) { StringWriter y = new StringWriter(); JsonWriter q = new JsonWriter(y); q.setOutputType(t); q.setQuoteLongValues(true); q.array(); q.value(2f).value(2.0).value(2L).value(2).value(1e20).value(Float.NaN).value(0.1f).value(0.1); q.pop(); JsonString z = new JsonString(); z.setOutputType(t); z.array(); z.value(2f).value(2.0).value(2L).value(2).value(1e20).value(Float.NaN).value(0.1f).value(0.1).value(1e-5).value(-0.0); z.pop(); System.out.println(y + " " + z); }
+    Box x = new Box();
+    x.a = 1;
+    x.b = 2;
+    x.c = 3;
+    x.d = new float[] {1, 2.5f};
+    x.e.add(4f);
+    x.f = 6f;
+    x.g = 7.0;
+    x.h = new double[] {8};
+    x.m.put("k", 9f);
+    js.setUsePrototypes(false);
+    System.out.println(js.toJson(x));
+    System.out.println(js.prettyPrint(x).length());
+    Box r = js.fromJson(Box.class, js.toJson(x));
+    System.out.println(r.a + " " + r.b + " " + r.c + " " + r.d[0] + " " + r.f + " " + r.g + " " + r.h[0]);
+  }
+}

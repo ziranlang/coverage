@@ -3,7 +3,10 @@ package shaders;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.PerspectiveCamera;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.VertexAttributes.Usage;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.g3d.Attributes;
 import com.badlogic.gdx.graphics.g3d.Environment;
 import com.badlogic.gdx.graphics.g3d.Material;
@@ -18,6 +21,8 @@ import com.badlogic.gdx.graphics.g3d.shaders.DefaultShader;
 import com.badlogic.gdx.graphics.g3d.utils.DefaultTextureBinder;
 import com.badlogic.gdx.graphics.g3d.utils.ModelBuilder;
 import com.badlogic.gdx.graphics.g3d.utils.RenderContext;
+import com.badlogic.gdx.graphics.glutils.ShaderProgram;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 /** A shader with a uniform of its own that changes how DefaultShader binds lights. */
 public class Main {
@@ -87,5 +92,26 @@ public class Main {
       context.end();
       System.out.println(calls.log);
     }
+    regions();
+    ShapeRenderer shapes = new ShapeRenderer(5000, new ShaderProgram("vertex", "fragment"));
+    for (int i = 0; i < 2; i++) {
+      calls.log.setLength(0);
+      shapes.begin(ShapeRenderer.ShapeType.Line);
+      if (i == 0) shapes.ellipse(1, 2, 10, 6, 30f);
+      else shapes.ellipse(1, 2, 10, 6, 30);
+      shapes.end();
+      System.out.println(calls.log);
+    }
+  }
+
+  /** Four floats are texture coordinates, and four ints are pixels. */
+  static void regions() {
+    Texture texture = new Texture(new Pixmap(8, 4, Pixmap.Format.RGBA8888));
+    TextureRegion all = new TextureRegion(texture, 0f, 0f, 1f, 1f);
+    TextureRegion one = new TextureRegion(texture, 0, 0, 1, 1);
+    System.out.println(all.getRegionWidth() + " " + all.getRegionHeight() + " " + one.getRegionWidth() + " " + one.getU2());
+    all.setRegion(0, 0, 1, 2);
+    one.setRegion(0f, 0f, 1f, 1f);
+    System.out.println(all.getV2() + " " + all.getRegionHeight() + " " + one.getV2() + " " + one.getRegionWidth());
   }
 }
