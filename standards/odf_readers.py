@@ -261,7 +261,8 @@ def inputs(path):
               'modules/text/ziran_text.h', 'modules/text/regex.h']]
     for file in sorted(paths):
         relative = file.relative_to(ROOT)
-        repo = ROOT / relative.parts[0] / relative.parts[1] if relative.parts[0] == 'modules' else ROOT
+        separate = relative.parts[0] == 'modules' or relative.parts[:2] == ('tests', 'coverage')
+        repo = ROOT.joinpath(*relative.parts[:2]) if separate else ROOT
         local = str(file.relative_to(repo))
 
         def git(*args):

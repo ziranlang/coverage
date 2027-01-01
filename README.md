@@ -1,5 +1,10 @@
 # Standards coverage
 
+This repository lives at `tests/coverage` in the [Ziran SDK](https://git.waozi.xyz/ziran/ziran).
+From the SDK root, run `git submodule update --init --checkout --depth 1 -- tests/coverage`
+when you need the suites. The commands below run from that root. Commit changes
+in this repository first, then update the SDK's `tests/coverage` pin.
+
 Format behavior is separate from related API compatibility on the coverage
 overview. See [the format workflow](standards/README.md) for independent
 CommonMark/GFM, RFC 4180 CSV, IANA TSV, Gnumeric XML, ODS and XLSX fixtures.

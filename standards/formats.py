@@ -346,7 +346,7 @@ def report(name, rows, results, *, expand=True):
         local = str(relative)
         changes, registered = modified, tracked
         metadata = None
-        if relative.parts[0] == 'modules':
+        if relative.parts[0] == 'modules' or relative.parts[:2] == ('tests', 'coverage'):
             folder = ROOT / Path(*relative.parts[:2])
             if folder not in modules:
                 def git(*args):
