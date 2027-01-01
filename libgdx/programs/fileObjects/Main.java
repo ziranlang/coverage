@@ -33,12 +33,16 @@ public class Main {
     FilenameFilter sub = (d, n) -> n.equals("sub");
     System.out.println(names(dir.list(big)) + names(dir.list(sub)) + names(dir.list(".bin"))
         + top.listFiles(big).length + top.list(sub).length);
+    // A folder lists its files in no particular order.
+    List<String> seen = new ArrayList<>();
     dir.list(new FileFilter() {
       public boolean accept(File f) {
-        System.out.println(f.getClass() + " " + f.getName().length());
+        seen.add(f.getClass() + " " + f.getName().length());
         return true;
       }
     });
+    Collections.sort(seen);
+    System.out.println(seen);
     File same = dir.file();
     System.out.println(same.equals(top) + " " + same.getClass().getName() + " "
         + (same instanceof Comparable) + " " + dir.child("a.txt").file().length()
