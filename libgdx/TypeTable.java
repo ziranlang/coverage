@@ -6,9 +6,13 @@ import java.util.stream.Collectors;
 /**
  * Write the member types of a Java library for the Java frontend: every class that a
  * program or an inherited signature can name, with its public and protected members.
- * "~" stands for the package prefix on the second line.
+ * "~" stands for the package prefix on the second line. The classes of the JDK that the
+ * library makes itself follow.
  */
 class TypeTable {
+    static final Class<?>[] JDK = {java.nio.Buffer.class, java.nio.ByteBuffer.class,
+        java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
+        java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class};
     static String prefix;
 
     static String name(Class<?> c) {
@@ -88,6 +92,26 @@ class TypeTable {
         }
     }
 
+    static String rows(Class<?> c) {
+        String self = name(c)
+            + (c.getTypeParameters().length == 0 ? ""
+                                                 : Arrays.stream(c.getTypeParameters())
+                                                       .map(TypeVariable::getName)
+                                                       .collect(Collectors.joining(
+                                                           ",", "<", ">")));
+        var row = new StringBuilder("@")
+                      .append(c.isInterface() ? "i" : c.isEnum() ? "e" : "c")
+                      .append(flags(c.getModifiers()))
+                      .append(" ").append(name(c)).append(variables(c)).append("|");
+        if (c.getGenericSuperclass() != null && c.getSuperclass() != Object.class)
+            row.append(type(c.getGenericSuperclass()));
+        for (Type t : c.getGenericInterfaces())
+            row.append("|").append(type(t));
+        row.append('\n');
+        members(c, self, row);
+        return row.toString();
+    }
+
     public static void main(String[] args) throws Exception {
         prefix = args[1];
         var out = new TreeMap<String, String>();
@@ -101,25 +125,11 @@ class TypeTable {
                 if (c.isSynthetic() || c.isAnonymousClass() || c.isLocalClass()
                     || (Modifier.isPrivate(c.getModifiers()) && c.isMemberClass()))
                     continue;
-                String self = name(c)
-                    + (c.getTypeParameters().length == 0 ? ""
-                                                         : Arrays.stream(c.getTypeParameters())
-                                                               .map(TypeVariable::getName)
-                                                               .collect(Collectors.joining(
-                                                                   ",", "<", ">")));
-                var row = new StringBuilder("@")
-                              .append(c.isInterface() ? "i" : c.isEnum() ? "e" : "c")
-                              .append(flags(c.getModifiers()))
-                              .append(" ").append(name(c)).append(variables(c)).append("|");
-                if (c.getGenericSuperclass() != null && c.getSuperclass() != Object.class)
-                    row.append(type(c.getGenericSuperclass()));
-                for (Type t : c.getGenericInterfaces())
-                    row.append("|").append(type(t));
-                row.append('\n');
-                members(c, self, row);
-                out.put(name(c), row.toString());
+                out.put(name(c), rows(c));
             }
         }
+        for (Class<?> c : JDK)
+            out.put("~~" + name(c), rows(c));
         System.out.print("# " + args[2] + "\n" + prefix + "\n" + String.join("", out.values()));
     }
 }

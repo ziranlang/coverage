@@ -398,3 +398,65 @@ System.out.println(Array.with("p","q")+" "+Array.with("p")+" "+Array.with(new St
 class Quiet implements Audio { public com.badlogic.gdx.audio.AudioDevice newAudioDevice(int rate, boolean mono) { return null; } public com.badlogic.gdx.audio.AudioRecorder newAudioRecorder(int rate, boolean mono) { return null; } public com.badlogic.gdx.audio.Sound newSound(com.badlogic.gdx.files.FileHandle file) { return null; } public com.badlogic.gdx.audio.Music newMusic(com.badlogic.gdx.files.FileHandle file) { return null; } public boolean switchOutputDevice(String name) { return name!=null; } public String[] getAvailableOutputDevices() { return new String[] {"one"}; } public void dispose() { } }
 --
 Audio audio=new Quiet(); System.out.println(audio.getAvailableOutputDevices()[0]+audio.switchOutputDevice("one")); com.badlogic.gdx.audio.AudioDevice device=audio.newAudioDevice(44100,true); System.out.println(device==null); com.badlogic.gdx.graphics.g3d.Material m=new com.badlogic.gdx.graphics.g3d.Material(com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute.createDiffuse(Color.RED)); m.set(new com.badlogic.gdx.graphics.g3d.attributes.BlendingAttribute(0.5f)); System.out.println(m.size()); var bones=com.badlogic.gdx.graphics.g3d.shaders.DefaultShader.Inputs.bones; String alias=bones.alias; System.out.println(alias+" "+bones.materialMask); InputEvent.Type type=InputEvent.Type.enter; System.out.println(type.ordinal()); TextField.TextFieldFilter digits=new TextField.TextFieldFilter.DigitsOnlyFilter(); System.out.println(digits.acceptChar(null,'5')+" "+digits.acceptChar(null,'x'));
+== libraryEnums
+import com.badlogic.gdx.graphics.Texture.TextureFilter;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.math.Vector2;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.utils.Array;
+import java.util.*;
+--
+  enum Mood { GOOD, BAD }
+  static <T extends Enum<T>> T read(Class<T> type, String name) { return Enum.valueOf(type, name); }
+  static String show(Enum<?> e) { return e.name() + e.ordinal(); }
+  public static void main(String[] args) {
+    System.out.println(read(Mood.class, "BAD") + " " + read(TextureFilter.class, "Linear"));
+    System.out.println(show(Mood.BAD) + show(TextureFilter.Linear));
+    try { Enum.valueOf(Mood.class, "UGLY"); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+    try { TextureFilter.valueOf("UGLY"); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+    TextureFilter f = TextureFilter.Linear; System.out.println((f.hashCode() == TextureFilter.Linear.hashCode()) + " " + f.equals(TextureFilter.Nearest) + " " + f.compareTo(TextureFilter.Nearest));
+    Actor a = new Actor(), b = new Actor(); System.out.println((a.hashCode() == a.hashCode()) + " " + (a.hashCode() == b.hashCode()) + " " + a.equals(b) + " " + a.equals(a));
+    System.out.println(new Color(1, 0, 0, 1).hashCode() + " " + new Vector2(1, 2).hashCode() + " " + new Vector2(1, 2).equals(new Vector2(1, 2)));
+    Map<Actor, String> names = new HashMap<>(); names.put(a, "a"); names.put(b, "b"); System.out.println(names.get(a) + names.get(b));
+    Enum<?>[] all = {Mood.GOOD, f}; for (Enum<?> e : all) System.out.print(e + " "); System.out.println();
+    Enum raw = Mood.GOOD; System.out.println(raw.name() + (raw == Mood.GOOD) + f.getDeclaringClass().getSimpleName() + Mood.BAD.getDeclaringClass().getSimpleName());
+    EnumMap<Mood, Integer> m = new EnumMap<>(Mood.class); m.put(Mood.BAD, 3); System.out.println(m.get(Mood.BAD));
+  }
+== nioBuffers
+import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.graphics.glutils.*;
+import com.badlogic.gdx.utils.*;
+import com.badlogic.gdx.math.*;
+import java.nio.Buffer;
+import java.nio.CharBuffer;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
+import java.nio.IntBuffer;
+import java.nio.ShortBuffer;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.StringReader;
+import java.io.StringWriter;
+import java.util.Map;
+import java.util.Optional;
+--
+  static void fill(FloatBuffer b) { b.put(1f).put(2.5f).put(new float[] {3, 4}); }
+  public static void main(String[] args) throws Exception {
+    FloatBuffer f = BufferUtils.newFloatBuffer(8); fill(f); f.flip(); System.out.println(f.limit() + " " + f.get(1) + " " + f.remaining());
+    while (f.hasRemaining()) System.out.print(f.get() + " "); System.out.println();
+    IntBuffer i = BufferUtils.newIntBuffer(4); i.put(7); i.rewind(); System.out.println(i.get() + " " + i.position() + " " + i.capacity());
+    ShortBuffer s = BufferUtils.newShortBuffer(4); s.put((short) 5); System.out.println(s.position());
+    ByteBuffer b = BufferUtils.newByteBuffer(16); b.order(ByteOrder.nativeOrder()); b.putInt(258); b.putFloat(1.5f); b.flip(); System.out.println(b.get(0) + " " + b.get(1) + " " + b.limit() + " " + b.getFloat(4));
+    FloatBuffer view = b.asFloatBuffer(); System.out.println(view.get(1));
+    FloatBuffer h = FloatBuffer.wrap(new float[] {1, 2, 3}, 1, 2); h.put(5); System.out.println(h + " " + h.array()[1] + " " + h.hasArray() + " " + h.isDirect() + " " + h.arrayOffset());
+    ByteBuffer hb = ByteBuffer.allocate(8); hb.putFloat(2.5f).putShort((short) -2); hb.flip(); System.out.println(hb + " " + hb.getFloat() + " " + hb.getShort() + " " + hb.order() + " " + hb.array()[0] + " " + hb.hashCode() + " " + hb.compareTo(ByteBuffer.wrap(new byte[] {1})));
+    System.out.println(ByteBuffer.allocateDirect(4).order() + " " + CharBuffer.wrap("text").charAt(1) + " " + IntBuffer.allocate(2).equals(IntBuffer.wrap(new int[] {0, 0})) + " " + hb.asReadOnlyBuffer().isReadOnly());
+    java.nio.LongBuffer longs = java.nio.LongBuffer.allocate(3); longs.put(9L); System.out.println(longs.get(0) + longs.position()); Buffer any = f; any.clear(); System.out.println(any.capacity() + " " + (any instanceof FloatBuffer));
+    StringWriter w = new StringWriter(); JsonWriter jw = new JsonWriter(w); jw.object().set("a", 1).pop(); jw.close(); System.out.println(w);
+    ByteArrayOutputStream out = new ByteArrayOutputStream(); DataOutput d = new DataOutput(out); d.writeInt(300, true); d.writeString("hi"); d.close(); byte[] bytes = out.toByteArray(); System.out.println(bytes.length);
+    DataInput in = new DataInput(new ByteArrayInputStream(bytes)); System.out.println(in.readInt(true) + in.readString());
+    JsonValue v = new JsonReader().parse(new StringReader("{x:[1,2]}")); System.out.println(v.get("x").size);
+    Texture.TextureFilter tf = Texture.TextureFilter.Linear; System.out.println(tf.hashCode() == Texture.TextureFilter.Linear.hashCode()); System.out.println(Texture.TextureFilter.valueOf("Nearest").compareTo(tf) < 0); System.out.println(tf.getDeclaringClass() == Texture.TextureFilter.class);
+    System.out.println(Enum.valueOf(Texture.TextureFilter.class, "Linear") == tf);
+  }
