@@ -10,7 +10,8 @@ import java.util.stream.Collectors;
  * library makes itself follow.
  */
 class TypeTable {
-    static final Class<?>[] JDK = {java.nio.Buffer.class, java.nio.ByteBuffer.class,
+    static final Class<?>[] JDK = {java.io.File.class, java.io.FileFilter.class,
+        java.io.FilenameFilter.class, java.nio.Buffer.class, java.nio.ByteBuffer.class,
         java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
         java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class};
     static String prefix;
@@ -125,7 +126,9 @@ class TypeTable {
                 if (c.isSynthetic() || c.isAnonymousClass() || c.isLocalClass()
                     || (Modifier.isPrivate(c.getModifiers()) && c.isMemberClass()))
                     continue;
-                out.put(name(c), rows(c));
+                // A private base passes its public members on.
+                for (; c != null && c.getName().startsWith(prefix); c = c.getSuperclass())
+                    out.put(name(c), rows(c));
             }
         }
         for (Class<?> c : JDK)

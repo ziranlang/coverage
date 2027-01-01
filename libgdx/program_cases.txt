@@ -508,3 +508,226 @@ import com.badlogic.gdx.maps.objects.*;
     Stage stage = null; System.out.println(stage == null);
     Gdx.files = null;
   }
+== javaCollections
+import com.badlogic.gdx.Net;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g3d.Material;
+import com.badlogic.gdx.graphics.g3d.Attribute;
+import com.badlogic.gdx.graphics.g3d.attributes.ColorAttribute;
+import com.badlogic.gdx.graphics.g3d.attributes.FloatAttribute;
+import com.badlogic.gdx.graphics.g3d.model.Node;
+import com.badlogic.gdx.math.Intersector;
+import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.RandomXS128;
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.math.collision.BoundingBox;
+import com.badlogic.gdx.math.collision.Ray;
+import com.badlogic.gdx.net.HttpParametersUtils;
+import com.badlogic.gdx.net.HttpRequestBuilder;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.CharArray;
+import com.badlogic.gdx.utils.I18NBundle;
+import com.badlogic.gdx.utils.Predicate;
+import com.badlogic.gdx.files.FileHandle;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
+import java.util.TreeSet;
+--
+  public static void main(String[] args) {
+    Net.HttpRequest q = new Net.HttpRequest("GET"); q.setHeader("B", "2"); q.setHeader("A", "1"); q.setHeader("Content-Type", "x"); Map<String, String> h = q.getHeaders(); System.out.println(h + " " + h.size() + h.get("A") + h.containsKey("zz"));
+    Map<String, String> form = new LinkedHashMap<>(); form.put("a b", "c&d"); form.put("e", "f"); System.out.println(HttpParametersUtils.convertHttpParameters(form)); System.out.println(new HttpRequestBuilder().newRequest().method("POST").url("u").formEncodedContent(form).build().getContent());
+    List<Attribute> list = new ArrayList<>(); list.add(ColorAttribute.createDiffuse(Color.RED)); list.add(FloatAttribute.createShininess(3)); Material m = new Material(); m.set(list); System.out.println(m.size() + " " + m.has(FloatAttribute.Shininess)); m.clear(); m.set(new Array<Attribute>(new Attribute[] {list.get(0)})); System.out.println(m.size());
+    List<Vector3> points = Arrays.asList(new Vector3(1, 2, 3), new Vector3(-1, 5, 0), new Vector3(0, 0, 9)); BoundingBox box = new BoundingBox(); box.set(points); System.out.println(box); Vector3 hit = new Vector3(); System.out.println(Intersector.intersectRayTriangles(new Ray(new Vector3(0, 0, -5), new Vector3(0, 0.3f, 1)), points, hit) + " " + hit);
+    MathUtils.random.setSeed(9); Random r = MathUtils.random; System.out.println(r.nextInt(50) + " " + r.nextInt() + " " + r.nextBoolean() + " " + MathUtils.random.nextInt(9)); MathUtils.random = new RandomXS128(4); System.out.println(MathUtils.random.nextInt(1000) + " " + MathUtils.random(10));
+    CharArray c = new CharArray(); c.appendAll(points); c.appendWithSeparators(new HashSet<>(Arrays.asList("p", "q")), ", "); c.appendAll(points.iterator()); System.out.println(c);
+    Predicate.PredicateIterable<Vector3> some = new Predicate.PredicateIterable<Vector3>(points, v -> v.x >= 0); int n = 0; for (Vector3 v : some) n += v.z; for (Vector3 v : some) n += v.z; System.out.println(n);
+    Node node = new Node(); node.id = "p"; Node child = new Node(); child.id = "c"; node.addChildren(Collections.singletonList(child)); for (Node k : node.getChildren()) System.out.println(k.id); Iterable<Node> kids = node.getChildren(); System.out.println(kids.iterator().next().id);
+    FileHandle f = new FileHandle("/tmp/ziran-i18n-check.properties"); f.writeString("a=1\nbb=hello {0}\n", false); I18NBundle b = I18NBundle.createBundle(new FileHandle("/tmp/ziran-i18n-check"), new Locale("xx")); Set<String> keys = b.keys(); System.out.println(new TreeSet<>(keys) + " " + b.format("bb", "you") + " " + b.getLocale().getLanguage() + "|" + b.getLocale()); f.delete();
+    StringBuilder s = new StringBuilder("m:"); StringBuilder t = com.badlogic.gdx.graphics.glutils.GLFrameBuffer.getManagedStatus(s); System.out.println((t == s) + " " + t);
+  }
+== characterSequences
+import com.badlogic.gdx.utils.CharArray;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.utils.Align;
+import com.badlogic.gdx.graphics.Texture;
+--
+  static class Twice implements CharSequence { final String s; Twice(String s) { this.s = s + s; } public int length() { return s.length(); } public char charAt(int i) { return s.charAt(i); } public CharSequence subSequence(int a, int b) { return s.substring(a, b); } public String toString() { return s; } }
+  static BitmapFont font() { BitmapFont.BitmapFontData d = new BitmapFont.BitmapFontData(); d.lineHeight = 10; d.capHeight = 7; d.down = -10; d.imagePaths = new String[] {"x"};
+    for (char c = 'a'; c <= 'z'; c++) { BitmapFont.Glyph g = new BitmapFont.Glyph(); g.id = c; g.width = 5; g.height = 6; g.xadvance = 6; d.setGlyph(c, g); } d.spaceXadvance = 3; return new BitmapFont(d, new Array<TextureRegion>(new TextureRegion[] {new TextureRegion(new Blank(), 0, 0, 64, 64)}), false); }
+  static class Blank extends Texture { Blank() { super(); } public int getWidth() { return 64; } public int getHeight() { return 64; } }
+  public static void main(String[] args) {
+    BitmapFont f = font(); StringBuilder b = new StringBuilder("abc"); b.append(' ').append("de");
+    GlyphLayout l = new GlyphLayout(f, b); System.out.println(l.width + " " + l.height + " " + l.glyphCount); b.append("xyz"); l.setText(f, b); System.out.println(l.width);
+    l.setText(f, new Twice("ab")); System.out.println(l.width); CharSequence any = b; l.setText(f, any, 0, 3, f.getColor(), 0, Align.left, false, null); System.out.println(l.width);
+    Label.LabelStyle s = new Label.LabelStyle(f, null); Label label = new Label(b, s); b.setLength(1); System.out.println(label.getText() + " " + label.textEquals(b) + " " + label.textEquals(new Twice("q"))); label.setText(b); System.out.println(label.getText() + " " + label.textEquals(b)); label.setText(new CharArray("chars")); System.out.println(label.getText()); label.setText((CharSequence) null); System.out.println("[" + label.getText() + "]");
+    CharArray out = new CharArray(); out.append(b); out.append(any, 0, 1); out.append(new Twice("z")); System.out.println(out + " " + out.length());
+  }
+== fieldsAndMethods
+import com.badlogic.gdx.utils.*;
+import com.badlogic.gdx.assets.loaders.resolvers.*;
+import com.badlogic.gdx.graphics.*;
+import com.badlogic.gdx.math.*;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import java.io.StringWriter;
+--
+  static class Deep { JsonValue v; JsonValue v() { return v; } }
+  public static void main(String[] args) throws Exception {
+    JsonValue d = new JsonReader().parse("{a:1,b:[2,3],c:x}"), b = d.get("b");
+    System.out.println(b.child().asInt() + " " + (d.child() == d.child) + (b.child().child() == null) + b.last().asInt() + b.name() + d.name() + b.next().asString() + b.prev().asString() + (b.parent() == d) + d.size() + "," + b.size() + "," + b.child.size());
+    for (JsonValue e = d.child(); e != null; e = e.next()) System.out.print(e.name() + (e.size() + 1) + ";"); System.out.println();
+    Deep deep = new Deep(); deep.v = d; System.out.println(deep.v().child().next().size() * 2);
+    String[] patterns = {"(a)", "(b)"}; JsonMatcher m = new JsonMatcher(patterns); System.out.println(m.parseValue("{a:1,b:2,c:3}").toJson(JsonWriter.OutputType.minimal));
+    JsonString s = new JsonString(); s.object(); s.json("k", "[1,2]"); s.set("z", 1).pop(); System.out.println(s); StringWriter w = new StringWriter(); JsonWriter j = new JsonWriter(w); j.object().json("k", "{}").set("q", true).pop(); System.out.println(w);
+    VertexAttribute[] list = {VertexAttribute.Position(), VertexAttribute.ColorPacked()}; VertexAttributes all = new VertexAttributes(list); System.out.println(all.vertexSize + " " + all.size());
+    BitmapFont.Glyph g = new BitmapFont.Glyph(); g.setKerning('a', 3); byte[][] k = g.kerning; System.out.println(k.length + " " + (k[1] == null) + k[0]['a']);
+    IntSet ints = IntSet.with(4, 9); IntArray got = ints.iterator().toArray(); got.sort(); System.out.println(got); LongSet longs = LongSet.with(7L); System.out.println(longs.iterator().toArray().first());
+    Rectangle r = new com.badlogic.gdx.scenes.scene2d.ui.Table.DebugRect(); r.set(1, 2, 3, 4).setCenter(0, 0); System.out.println(r + " " + r.contains(new Vector2(0, 0)));
+  }
+== javaFiles
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g2d.PixmapPackerIO;
+import java.io.File;
+import java.io.FileFilter;
+import java.io.FilenameFilter;
+import java.io.IOException;
+import java.util.Arrays;
+--
+  static class Png implements FileFilter { public boolean accept(File f) { return f.getName().endsWith(".png"); } }
+  static class Short1 implements FilenameFilter { public boolean accept(File dir, String name) { return name.length() == 5 && dir.isDirectory(); } }
+  public static void main(String[] args) throws IOException {
+    File root = new File("/tmp/ziran-file-check"); System.out.println(root.mkdir() + " " + root.mkdir() + " " + root.exists() + " " + root.isDirectory() + root.isFile());
+    File a = new File(root, "a.png"), b = new File(root.getPath(), "bb.txt"), c = new File(root, "x/y"); System.out.println(a.createNewFile() + " " + a.createNewFile() + " " + b.createNewFile() + " " + c.mkdirs() + " " + a);
+    String[] names = root.list(); Arrays.sort(names); System.out.println(Arrays.toString(names)); System.out.println(a.list() == null);
+    FileHandle dir = new FileHandle(root); System.out.println(dir.list().length + " " + dir.list(".txt").length + " " + dir.list(new Png()).length + " " + dir.list(new Short1()).length + " " + dir.list((File f) -> f.isDirectory())[0].name() + " " + dir.list((d, n) -> n.startsWith("b"))[0]);
+    System.out.println(root.list((d, n) -> n.endsWith("g"))[0] + root.listFiles(new Png())[0].getName() + root.listFiles().length);
+    File real = dir.child("a.png").file(); System.out.println(real.equals(a) + " " + (real.hashCode() == a.hashCode()) + " " + real.compareTo(b) + " " + real.getParentFile().getName() + " " + real.getParent() + " " + real.length() + " " + real.canRead() + real.canWrite() + real.canExecute() + real.isHidden());
+    File moved = new File(root, "c.png"); System.out.println(a.renameTo(moved) + " " + a.exists() + moved.exists()); System.out.println(new File("/tmp/./x/../y//z/").getCanonicalPath() + " " + new File("/tmp/./x/../y//z/") + " " + new File("q").isAbsolute() + File.separator + File.separatorChar + File.pathSeparator);
+    System.out.println(new File((String) null, "n") + " " + new File("", "n") + " " + new File("p", "/n/") + " " + a.hashCode() + " " + new File("r").getAbsoluteFile().isAbsolute() + " " + new File("r").getParentFile());
+    try { new File(root, "no/file").createNewFile(); } catch (IOException e) { System.out.println(e.getMessage()); }
+    System.out.println(root.delete() + " " + moved.delete() + b.delete() + c.delete() + new File(root, "x").delete() + root.delete() + root.exists());
+    Object o = a; System.out.println(o instanceof File ? ((File) o).getName() : "no"); System.out.println(o.getClass().getName());
+  }
+== javaStreams
+import com.badlogic.gdx.files.FileHandle;
+import com.badlogic.gdx.graphics.g3d.Renderable;
+import com.badlogic.gdx.math.Matrix4;
+import com.badlogic.gdx.scenes.scene2d.actions.RunnableAction;
+import com.badlogic.gdx.utils.JsonReader;
+import com.badlogic.gdx.utils.JsonWriter;
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.Reader;
+import java.io.StringWriter;
+import java.io.Writer;
+--
+  public static void main(String[] args) throws IOException {
+    FileHandle f = new FileHandle("/tmp/ziran-stream-check.txt");
+    OutputStream out = f.write(false); out.write(65); out.write(new byte[] {66, 10, (byte) 200}); out.close();
+    InputStream in = f.read(); System.out.println(in.read() + " " + in.available()); byte[] rest = new byte[8]; System.out.println(in.read(rest) + " " + rest[2] + " " + in.read()); in.close();
+    Writer w = f.writer(false, "UTF-8"); w.write("one\ntwo"); w.append('é').append("!"); w.flush(); w.close();
+    BufferedReader r = f.reader(64); System.out.println(r.readLine() + "|" + r.readLine() + "|" + r.readLine()); r.close();
+    Reader plain = f.reader("UTF-8"); char[] text = new char[4]; System.out.println(plain.read(text) + " " + (int) text[3]); plain.close();
+    try (BufferedInputStream b = f.read(4)) { b.mark(8); int first = b.read(); b.reset(); System.out.println(first == b.read()); }
+    Renderable item = new Renderable(); item.bones = new Matrix4[] {new Matrix4()}; Matrix4[] bones = item.bones; System.out.println(bones.length + " " + bones[0].val.length);
+    RunnableAction run = new RunnableAction(); run.setRunnable(() -> System.out.println("ran")); Runnable task = run.getRunnable(); task.run();
+    String[] names = new JsonReader().parse("[a,null,c]").asStringArray(); System.out.println(names.length + names[0] + names[1]);
+    StringWriter target = new StringWriter(); JsonWriter json = new JsonWriter(target); System.out.println(json.getWriter() == target);
+    f.delete(); System.out.println(f.exists());
+  }
+== smallInterfaces
+import com.badlogic.gdx.utils.*;
+import com.badlogic.gdx.files.FileHandle;
+import java.io.*;
+--
+  static void close(Closeable c) throws IOException { c.close(); }
+  static void put(Appendable a) throws IOException { a.append("x").append('y'); }
+  public static void main(String[] args) throws Exception {
+    Json json = new Json(); json.addClassTag("v", com.badlogic.gdx.math.Vector2.class); System.out.println(json.getClass("v").getSimpleName() + " " + json.getClass().getSimpleName() + json.getTag(com.badlogic.gdx.math.Vector2.class));
+    StringBuilder b = new StringBuilder(); put(b); System.out.println(b); FileHandle f = new FileHandle("/tmp/ziran-io-check.txt"); f.writeString("text", false); InputStream in = f.read(); StreamUtils.closeQuietly(in); close(f.reader()); Writer w = f.writer(true); put(w); close(w); System.out.println(f.readString());
+    CharArray c = new CharArray("ab"); c.appendTo(b); System.out.println(b); CharArray r = new CharArray(); System.out.println(r.readFrom(new StringReader("hello")) + " " + r); f.delete();
+    ByteArrayOutputStream copy = new ByteArrayOutputStream(); StreamUtils.copyStream(new ByteArrayInputStream(new byte[] {1, 2, 3}), copy); System.out.println(copy.size() + " " + StreamUtils.copyStreamToString(new ByteArrayInputStream("qq".getBytes())));
+  }
+== fileFilters
+import com.badlogic.gdx.files.FileHandle;
+import java.io.File;
+--
+  public static void main(String[] a) { FileHandle d = new FileHandle("/usr"); System.out.println(d.list((File f) -> f.getName().equals("bin")).length); System.out.println(d.list(f -> f.getName().equals("bin")).length);  System.out.println(d.list((p, n) -> n.equals("bin")).length); }
+== throwableMethods
+import com.badlogic.gdx.utils.*;
+import com.badlogic.gdx.files.FileHandle;
+--
+  static class Mine extends GdxRuntimeException { Mine(String m) { super(m); } }
+  public static void main(String[] s) {
+    try { throw new GdxRuntimeException("bad", new IllegalStateException("inner")); }
+    catch (GdxRuntimeException e) { System.out.println(e.getMessage() + " " + e.getCause().getMessage() + " " + e.getLocalizedMessage() + " " + e); System.out.println(e.getSuppressed().length); e.addSuppressed(new RuntimeException("more")); System.out.println(e.getSuppressed().length + e.getSuppressed()[0].getMessage()); }
+    try { new FileHandle("/nowhere/x").readString(); } catch (GdxRuntimeException e) { System.out.println(e.getMessage()); Throwable t = e; System.out.println(t instanceof RuntimeException); }
+    try { throw new Mine("own"); } catch (RuntimeException e) { System.out.println(e.getMessage() + e.getLocalizedMessage() + (e instanceof GdxRuntimeException)); }
+    GdxRuntimeException g = new GdxRuntimeException("late"); g.initCause(new Exception("why")); System.out.println(g.getCause()); g.fillInStackTrace(); g.setStackTrace(new StackTraceElement[0]);
+    try { throw new SerializationException("ser"); } catch (SerializationException e) { e.addTrace("here"); System.out.println(e.getMessage()); }
+  }
+== iteratorFields
+import com.badlogic.gdx.utils.*;
+--
+  public static void main(String[] s) {
+    IntMap<String> a = new IntMap<>(); a.put(3, "x"); IntMap.Keys k = a.keys(); IntMap.Entries<String> e = a.entries(); IntMap.Values<String> v = a.values();
+    System.out.println(k.hasNext + " " + e.hasNext + " " + v.hasNext + " " + e.hasNext() + v.hasNext()); k.next(); e.next(); v.next(); System.out.println(k.hasNext + " " + e.hasNext + " " + v.hasNext + " " + e.hasNext() + v.hasNext());
+    LongMap<String> l = new LongMap<>(); l.put(3, "x"); LongMap.Keys lk = l.keys(); LongMap.Entries<String> le = l.entries(); System.out.println(lk.hasNext + " " + le.hasNext); lk.reset(); lk.next(); System.out.println(lk.hasNext);
+    IntFloatMap f = new IntFloatMap(); f.put(1, 2f); IntFloatMap.Entries fe = f.entries(); IntFloatMap.Values fv = f.values(); IntFloatMap.Keys fk = f.keys(); System.out.println(fe.hasNext + " " + fe.hasNext() + fv.hasNext + fv.hasNext() + fk.hasNext);
+    IntIntMap i = new IntIntMap(); i.put(1, 2); IntIntMap.Entries ie = i.entries(); IntIntMap.Keys ik = i.keys(); System.out.println(ie.hasNext + " " + ik.hasNext); while (ik.hasNext) System.out.println(ik.next());
+    ObjectIntMap<String> o = new ObjectIntMap<>(); o.put("a", 2); ObjectIntMap.Entries<String> oe = o.entries(); ObjectIntMap.Values ov = o.values(); ObjectIntMap.Keys<String> ok = o.keys(); System.out.println(oe.hasNext + " " + ov.hasNext + ok.hasNext + ok.hasNext()); oe.next(); oe.remove(); System.out.println(o.size + " " + oe.hasNext);
+    ObjectFloatMap<String> g = new ObjectFloatMap<>(); g.put("a", 2f); System.out.println(g.entries().hasNext + " " + g.values().hasNext + g.keys().hasNext); ObjectLongMap<String> h = new ObjectLongMap<>(); System.out.println(h.entries().hasNext + " " + h.values().hasNext + h.keys().hasNext);
+    ObjectMap<String, String> m = new ObjectMap<>(); m.put("q", "w"); ObjectMap.Values<String> mv = m.values(); System.out.println(mv.hasNext + mv.next() + mv.hasNext); ObjectMap.Keys<String> mk = m.keys(); mk.next(); mk.remove(); System.out.println(m.size + " " + mk.hasNext); }
+== jsonText
+import com.badlogic.gdx.utils.*;
+import java.io.*;
+--
+  static JsonWriter a(JsonWriter w, String n, String t) throws IOException { return w.json(n, t); } static JsonString b(JsonString w, String n, String t) { return w.json(n, t); }
+  static boolean c(OrderedMap.OrderedMapKeys<String> k) { return k.hasNext; }
+  public static void main(String[] s) throws Exception { StringWriter o = new StringWriter(); JsonWriter w = new JsonWriter(o); w.object(); a(w, "k", "[1,2]"); w.pop(); w.close(); System.out.println(o); JsonString j = new JsonString(); j.object(); b(j, "z", "{}"); j.pop(); System.out.println(j); OrderedMap<String, String> m = new OrderedMap<>(); System.out.println(c(new OrderedMap.OrderedMapKeys<>(m))); m.put("a", "b"); System.out.println(c(new OrderedMap.OrderedMapKeys<>(m)));
+    ObjectMap<String, Integer> q = new ObjectMap<>(); q.put("x", 4); ObjectMap.Entries<String, Integer> e = q.entries(); System.out.println(e.hasNext + " " + e.hasNext()); e.next(); System.out.println(e.hasNext + " " + e.hasNext()); }
+== bundleLocale
+import com.badlogic.gdx.utils.I18NBundle;
+import com.badlogic.gdx.files.FileHandle;
+import java.util.Locale;
+--
+  static Locale m(I18NBundle b) { return b.getLocale(); }
+  public static void main(String[] a) { FileHandle f = new FileHandle("/tmp/ziran-bundle-locale/words"); new FileHandle("/tmp/ziran-bundle-locale/words.properties").writeString("a=1", false); new FileHandle("/tmp/ziran-bundle-locale/words_de.properties").writeString("a=2", false);
+    I18NBundle b = I18NBundle.createBundle(f, new Locale("de", "AT")); System.out.println(b.get("a") + m(b) + m(b).getLanguage()); Locale l = I18NBundle.createBundle(f, Locale.ROOT).getLocale(); System.out.println("[" + l + "]" + l.equals(Locale.ROOT)); }
+== sharedRandom
+import com.badlogic.gdx.math.MathUtils;
+class Two { static String go() { MathUtils.random.setSeed(0); return "y" + MathUtils.random.nextInt(); } }
+class Three { static String go() { java.util.Random r = MathUtils.random; r.setSeed(3); return "z" + r.nextInt(5) + (r == MathUtils.random); } }
+--
+  public static void main(String[] args) { System.out.println(Two.go() + Three.go() + MathUtils.random(5)); }
+== viewportPoints
+import com.badlogic.gdx.utils.viewport.*;
+import com.badlogic.gdx.math.*;
+--
+  static Vector3 m(Viewport v, Vector3 p) { return v.project(p); } static Vector2 n(Viewport v, Vector2 p) { return v.project(p); }
+  public static void main(String[] a) { FitViewport v = new FitViewport(10, 10); System.out.println(m(v, new Vector3(1, 2, 0)) + " " + n(v, new Vector2(1, 2))); }
+== rawIterables
+import com.badlogic.gdx.utils.*;
+import java.util.Iterator;
+--
+  static CharArray a(CharArray c, Iterable p) { return c.appendAll(p); } static CharArray b(CharArray c, Iterator p) { return c.appendAll(p); }
+  public static void main(String[] s) { Array<String> v = Array.with("q", "r"); System.out.println(a(new CharArray(), v)); System.out.println(b(new CharArray(), v.iterator())); }
+== emptyTexture
+import com.badlogic.gdx.graphics.*;
+--
+  static class Mine extends Texture { int w = 7; Mine() { super(); } public int getWidth() { return w; } }
+  public static void main(String[] args) { Mine m = new Mine(); System.out.println(m.getWidth() + " " + m.glTarget + " " + m.getTextureObjectHandle()); }
