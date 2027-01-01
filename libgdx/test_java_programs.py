@@ -88,7 +88,7 @@ def main():
                 classes += folder.glob('*.java')
         (work / 'Launcher.java').write_text(LAUNCHER)
         path = os.pathsep.join(map(str, [work / 'classes', *jars]))
-        subprocess.run(['javac', '-nowarn', '-cp', path, '-d', work / 'classes', work / 'Launcher.java',
+        subprocess.run(['javac', '-nowarn', '-cp', path, '-sourcepath', PACKAGED, '-d', work / 'classes', work / 'Launcher.java',
                         *classes], check=True)
         text = subprocess.check_output(['java', f'-Djava.io.tmpdir={work}', '-cp', path, 'Launcher', *sources],
                                        text=True)

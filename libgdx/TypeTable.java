@@ -1,13 +1,17 @@
+import java.io.*;
 import java.lang.reflect.*;
 import java.util.*;
 import java.util.jar.JarFile;
+import java.util.regex.*;
+import java.util.spi.ToolProvider;
 import java.util.stream.Collectors;
 
 /**
  * Write the member types of a Java library for the Java frontend: every class that a
  * program or an inherited signature can name, with its public and protected members.
  * "~" stands for the package prefix on the second line. The classes of the JDK that the
- * library makes itself follow.
+ * library makes itself follow. A class with "l" has a constructor that calls methods of
+ * the new object which a subclass can replace.
  */
 class TypeTable {
     static final Class<?>[] JDK = {java.io.File.class, java.io.FileFilter.class,
@@ -15,7 +19,62 @@ class TypeTable {
         java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
         java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class,
         java.nio.channels.FileChannel.MapMode.class};
+    static final Pattern CALL =
+        Pattern.compile("invokevirtual.*// Method ([\\w/$.]+):");
+    static final Map<String, Set<String>> calls = new HashMap<>();
     static String prefix;
+
+    /** Find the methods that the constructors of each class call. */
+    static void constructors(String jar, List<String> classes) {
+        var code = new StringWriter();
+        var options = new ArrayList<>(List.of("-c", "-p", "-classpath", jar));
+        options.addAll(classes);
+        ToolProvider.findFirst("javap").get().run(new PrintWriter(code),
+            new PrintWriter(System.err), options.toArray(String[] ::new));
+        String type = "";
+        boolean constructor = false;
+        for (String line : code.toString().split("\n")) {
+            Matcher call = CALL.matcher(line);
+            if (line.endsWith("{") && !line.startsWith(" ")) {
+                type = Pattern.compile("(?:class|interface) ([^ <]+)")
+                           .matcher(line)
+                           .results()
+                           .findFirst()
+                           .get()
+                           .group(1);
+            } else if (line.startsWith("  ") && line.charAt(2) != ' ') {
+                constructor = line.contains(" " + type + "(");
+            } else if (constructor && call.find()) {
+                calls.computeIfAbsent(type, k -> new TreeSet<>()).add(call.group(1));
+            }
+        }
+    }
+
+    static boolean replaceable(Class<?> c, String method) {
+        for (; c != null && c != Object.class; c = c.getSuperclass())
+            for (Method m : c.getDeclaredMethods())
+                if (m.getName().equals(method) && visible(m.getModifiers())
+                    && (m.getModifiers() & (Modifier.FINAL | Modifier.STATIC)) == 0)
+                    return true;
+        return false;
+    }
+
+    static boolean callsReplaceable(Class<?> c) throws Exception {
+        if (c == null || !c.getName().startsWith(prefix)
+            || Modifier.isFinal(c.getModifiers()))
+            return false;
+        for (String call : calls.getOrDefault(c.getName(), Set.of())) {
+            int dot = call.lastIndexOf('.');
+            Class<?> owner = dot < 0
+                ? c
+                : Class.forName(call.substring(0, dot).replace('/', '.'), false,
+                      TypeTable.class.getClassLoader());
+            if (owner.isAssignableFrom(c)
+                && replaceable(owner, call.substring(dot + 1)))
+                return true;
+        }
+        return callsReplaceable(c.getSuperclass());
+    }
 
     static String name(Class<?> c) {
         String n = c.getCanonicalName();
@@ -94,7 +153,7 @@ class TypeTable {
         }
     }
 
-    static String rows(Class<?> c) {
+    static String rows(Class<?> c) throws Exception {
         String self = name(c)
             + (c.getTypeParameters().length == 0 ? ""
                                                  : Arrays.stream(c.getTypeParameters())
@@ -104,6 +163,7 @@ class TypeTable {
         var row = new StringBuilder("@")
                       .append(c.isInterface() ? "i" : c.isEnum() ? "e" : "c")
                       .append(flags(c.getModifiers()))
+                      .append(callsReplaceable(c) ? "l" : "")
                       .append(" ").append(name(c)).append(variables(c)).append("|");
         if (c.getGenericSuperclass() != null && c.getSuperclass() != Object.class)
             row.append(type(c.getGenericSuperclass()));
@@ -118,12 +178,18 @@ class TypeTable {
         prefix = args[1];
         var out = new TreeMap<String, String>();
         try (JarFile jar = new JarFile(args[0])) {
-            for (String file : jar.stream().map(e -> e.getName()).toArray(String[] ::new)) {
-                if (!file.endsWith(".class") || !file.startsWith(prefix.replace('.', '/')))
-                    continue;
+            List<String> names =
+                jar.stream()
+                    .map(e -> e.getName())
+                    .filter(f
+                        -> f.endsWith(".class")
+                            && f.startsWith(prefix.replace('.', '/')))
+                    .map(f -> f.substring(0, f.length() - 6).replace('/', '.'))
+                    .toList();
+            constructors(args[0], names);
+            for (String name : names) {
                 Class<?> c =
-                    Class.forName(file.substring(0, file.length() - 6).replace('/', '.'), false,
-                        TypeTable.class.getClassLoader());
+                    Class.forName(name, false, TypeTable.class.getClassLoader());
                 if (c.isSynthetic() || c.isAnonymousClass() || c.isLocalClass()
                     || (Modifier.isPrivate(c.getModifiers()) && c.isMemberClass()))
                     continue;

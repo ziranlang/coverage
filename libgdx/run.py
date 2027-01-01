@@ -679,6 +679,46 @@ def java_probe_methods(helpers, expressions):
     return '\n'.join(source) + '\n', [calls.get(expr, expr) for expr in expressions]
 
 
+# A ScrollPane keeps the running application. HeadlessReference starts one for the JVM.
+CLIENT_APP = {
+    'java': '''static class IdleApp implements com.badlogic.gdx.Application {
+    public com.badlogic.gdx.ApplicationListener getApplicationListener() { return null; }
+    public com.badlogic.gdx.Graphics getGraphics() { return com.badlogic.gdx.Gdx.graphics; }
+    public com.badlogic.gdx.Audio getAudio() { return com.badlogic.gdx.Gdx.audio; }
+    public com.badlogic.gdx.Input getInput() { return com.badlogic.gdx.Gdx.input; }
+    public com.badlogic.gdx.Files getFiles() { return com.badlogic.gdx.Gdx.files; }
+    public com.badlogic.gdx.Net getNet() { return com.badlogic.gdx.Gdx.net; }
+    public void log(String tag, String message) {}
+    public void log(String tag, String message, Throwable error) {}
+    public void error(String tag, String message) {}
+    public void error(String tag, String message, Throwable error) {}
+    public void debug(String tag, String message) {}
+    public void debug(String tag, String message, Throwable error) {}
+    public void setLogLevel(int level) {}
+    public int getLogLevel() { return LOG_INFO; }
+    public void setApplicationLogger(com.badlogic.gdx.ApplicationLogger logger) {}
+    public com.badlogic.gdx.ApplicationLogger getApplicationLogger() { return null; }
+    public ApplicationType getType() { return ApplicationType.HeadlessDesktop; }
+    public int getVersion() { return 0; }
+    public long getJavaHeap() { return 0; }
+    public long getNativeHeap() { return 0; }
+    public com.badlogic.gdx.Preferences getPreferences(String name) { return null; }
+    public com.badlogic.gdx.utils.Clipboard getClipboard() { return null; }
+    public void postRunnable(Runnable task) {}
+    public void exit() {}
+    public void addLifecycleListener(com.badlogic.gdx.LifecycleListener listener) {}
+    public void removeLifecycleListener(com.badlogic.gdx.LifecycleListener listener) {}
+}
+''',
+    'typescript': f'''import {{ Gdx as IdleGdx }} from "{ROOT}/modules/gdx/game.c";
+import {{ ApplicationType as IdleType }} from "{ROOT}/modules/gdx/contracts.c";
+const idle = () => {{}};
+if (!IdleGdx.app) (IdleGdx as any).app = {{ getType: () => IdleType.HeadlessDesktop, log: idle, error: idle, debug: idle,
+    postRunnable: idle, exit: idle, addLifecycleListener: idle, removeLifecycleListener: idle }};
+''',
+}
+
+
 def client_sources(directory, probes):
     device_source = device_cases.java_source()
     upstream = Path(directory) / 'Reference.java'
@@ -796,7 +836,8 @@ def client_sources(directory, probes):
                    + sorted_list_cases.java_import(Path(directory))
                    + interpolation_cases.java_imports() + contracts_cases.java_imports()
                    + records_cases.java_imports() + 'class Reference {\n')
-        java.write('public static void main(String[] args) {\n')
+        java.write(CLIENT_APP['java'] + 'public static void main(String[] args) {\n'
+                   'if (com.badlogic.gdx.Gdx.app == null) com.badlogic.gdx.Gdx.app = new IdleApp();\n')
         java.writelines(f'ProbeBlock{i}.run();\n' for i in range(len(blocks)))
         java.write('}\n}\n')
         offset = 0
@@ -866,6 +907,7 @@ def client_sources(directory, probes):
                       + f'import {{ TiledMapImageLayer, TiledMapTileMapObject, TiledMapTile }} from "{ROOT}/modules/gdx/contracts.c";\n'
                       + keys_ts + field_ts + nodes_ts + dialog_ts + app_ts + touch_ts + edit_ts + base_ts + lines_ts + batch_ts + effect_ts + supply_ts + tool_ts + parse_ts + file_ts + xml_ts + service_ts + data_ts + lzma_ts + identity_ts + mapview_ts + chars_ts + control3d_ts + channel_ts + particle3d_ts + buffer_ts + draw3d_ts + pixmap_ts + frame_ts + loaded_ts + manager_ts + model_file_ts + speck_ts + object_ts + saving_ts + skin_ts + maps_ts + device_ts + net_ts + reflect_ts + task_ts + spawn_ts + view_ts + texture_ts + shader_ts
                       + f'import {{ {", ".join(name.split(".")[-1] for name in viewport_cases.GAME + texture_cases.GAME)} }} from "{ROOT}/modules/gdx/game.c";\n'
+                      + CLIENT_APP['typescript']
                       + ''.join(source for block in blocks for source in client_helpers('typescript', block))
                       + 'export function main() {\n' + ''.join(f'print({ts_expression(expr)});\n' for _, _, expr in probes) + '}\n')
     return upstream, client
