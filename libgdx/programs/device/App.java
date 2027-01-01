@@ -12,7 +12,7 @@ import com.badlogic.gdx.Net;
 import com.badlogic.gdx.Preferences;
 import com.badlogic.gdx.utils.Clipboard;
 
-class App implements Application {
+public class App implements Application {
   @Override
   public ApplicationListener getApplicationListener() {
     return null;
