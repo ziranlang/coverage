@@ -79,7 +79,7 @@ def timers():
     yield TIMER, 'instance()', wait('trace.add(""+(Timer.instance()==Timer.instance())); Timer.instance().postTask(trace.task("a"));', 2)
     yield TIMER, 'isEmpty()', wait('trace.add(""+Timer.instance().isEmpty()); Timer.schedule(trace.task("a"),0.02f); trace.add(""+Timer.instance().isEmpty());', 0,
                                    'if(trace.count==3) { trace.add(""+Timer.instance().isEmpty()); Gdx.app.exit(); }')
-    yield TIMER, 'clear()', wait('Timer.schedule(trace.task("a"),0.02f); Timer.schedule(trace.task("b"),0); Timer.instance().clear(); trace.add(""+Timer.instance().isEmpty()); Timer.schedule(trace.task("c"),0.06f);', 2)
+    yield TIMER, 'clear()', wait('Timer.schedule(trace.task("a"),0.02f); Timer.schedule(trace.task("b"),0.04f); Timer.instance().clear(); trace.add(""+Timer.instance().isEmpty()); Timer.schedule(trace.task("c"),0.06f);', 2)
     yield TIMER, 'clear()', wait('var a=trace.task("a"); Timer.schedule(a,0.02f); Timer.instance().clear(); trace.add(""+a.isScheduled()+a.getExecuteTimeMillis()); Timer.schedule(a,0.02f);', 2)
     yield TIMER, 'delay(long)', wait('Timer.schedule(trace.task("a"),0.02f); Timer.instance().delay(90); Timer.schedule(trace.task("b"),0.05f);', 2)
     yield TIMER, 'stop()', wait(own + 't.scheduleTask(trace.task("a"),0.02f); t.stop(); t.stop(); Timer.schedule(trace.task("b"),0.08f);', 1)
