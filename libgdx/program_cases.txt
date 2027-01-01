@@ -731,3 +731,20 @@ import com.badlogic.gdx.graphics.*;
 --
   static class Mine extends Texture { int w = 7; Mine() { super(); } public int getWidth() { return w; } }
   public static void main(String[] args) { Mine m = new Mine(); System.out.println(m.getWidth() + " " + m.glTarget + " " + m.getTextureObjectHandle()); }
+== liveHeaders
+import com.badlogic.gdx.Net.HttpRequest;
+import java.util.TreeMap;
+--
+  public static void main(String[] args) {
+    HttpRequest r = new HttpRequest("GET"); Map<String, String> h = r.getHeaders();
+    h.put("X-Test", "three"); System.out.println(r.getHeaders().get("X-Test") + " " + (h == r.getHeaders()));
+    r.setHeader("Accept", "a"); System.out.println(h.get("Accept") + h.size() + h.containsKey("none") + h.get("none"));
+    System.out.println(h.put("Accept", "b") + h.remove("none") + h.putIfAbsent("New", "n") + h.getOrDefault("q", "-"));
+    for (Map.Entry<String, String> e : h.entrySet()) e.setValue(e.getValue() + "!");
+    System.out.println(new TreeMap<>(r.getHeaders()) + " " + h + " " + h.equals(r.getHeaders()));
+    Iterator<String> names = h.keySet().iterator(); names.next(); names.remove(); System.out.println(r.getHeaders().size());
+    h.keySet().remove("Accept"); System.out.println(r.getHeaders().keySet() + " " + h.values());
+    h.merge("New", "+", (a, b) -> a + b); System.out.println(r.getHeaders().get("New"));
+    r.reset(); System.out.println(h.size() + " " + h.isEmpty() + " " + h);
+    h.putAll(Map.of("k", "v")); System.out.println(r.getHeaders());
+  }
