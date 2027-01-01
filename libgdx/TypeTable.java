@@ -13,7 +13,8 @@ class TypeTable {
     static final Class<?>[] JDK = {java.io.File.class, java.io.FileFilter.class,
         java.io.FilenameFilter.class, java.nio.Buffer.class, java.nio.ByteBuffer.class,
         java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
-        java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class};
+        java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class,
+        java.nio.channels.FileChannel.MapMode.class};
     static String prefix;
 
     static String name(Class<?> c) {
@@ -133,6 +134,8 @@ class TypeTable {
         }
         for (Class<?> c : JDK)
             out.put("~~" + name(c), rows(c));
+        // Only its nested class is there.
+        out.put("~~java.nio.channels.FileChannel", "@ca java.nio.channels.FileChannel|\n");
         System.out.print("# " + args[2] + "\n" + prefix + "\n" + String.join("", out.values()));
     }
 }
