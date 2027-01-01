@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { promisify } from "node:util";
+import { withProfileBrowser } from "../typescript/profiles.ts";
+import { execFile, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -368,7 +370,7 @@ test("callable carriers expose fixed descriptors and reject false claims on back
   assert.equal(run(process.execPath, [worker, image]), expected);
 });
 
-test("secure library windows use isolated storage without enabling shared memory", (t) => {
+test("secure library windows use isolated storage without enabling shared memory", async (t) => {
   const root = path.resolve(import.meta.dirname, "../../..");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "secure-window-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -402,22 +404,35 @@ test("secure library windows use isolated storage without enabling shared memory
   );
   const worker = path.join(dir, "portable.mjs");
   freezeWorker(root, path.join(root, "tests/coverage/portable.ts"), worker, true);
-  for (const p of probes.programs) {
-    const image = path.join(dir, p.id + ".zx");
-    execFileSync(
-      path.join(root, "build/ziran-compile"),
-      ["source", path.join(library.sources, p.id + ".js"), "-o", image],
-      { cwd: root, env }
+  await withProfileBrowser(env, async (endpoint) => {
+    await Promise.all(
+      probes.programs.map(async (p) => {
+        const image = path.join(dir, p.id + ".zx");
+        execFileSync(
+          path.join(root, "build/ziran-compile"),
+          ["source", path.join(library.sources, p.id + ".js"), "-o", image],
+          { cwd: root, env }
+        );
+        const run = promisify(execFile)(
+          process.execPath,
+          [
+            worker,
+            image,
+            "--profile-browser",
+            ...(p.secureContext ? ["--secure-window"] : [])
+          ],
+          {
+            cwd: root,
+            env: { ...env, CHROMIUM: path.join(dir, "unexpected-launch") },
+            encoding: "utf8",
+            timeout: 30000
+          }
+        );
+        run.child.stdin!.end(endpoint);
+        assert.equal((await run).stdout, p.expected + "\n");
+      })
     );
-    assert.equal(
-      execFileSync(
-        process.execPath,
-        [worker, image, ...(p.secureContext ? ["--secure-window"] : [])],
-        { cwd: root, env, encoding: "utf8", timeout: 30000 }
-      ),
-      p.expected + "\n"
-    );
-  }
+  });
   probes.programs[1].browser = false;
   assert.throws(
     () =>

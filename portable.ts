@@ -36,13 +36,18 @@ if (
     process.chdir(os.tmpdir());
     env.TMPDIR = `/proc/${process.pid}/cwd`;
   }
-  const browser = await chromium.launch({
-    env,
-    executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
-    headless: true
-  });
+  // The endpoint travels over stdin, never in a command line or failure report.
+  // Closing a Playwright connection disposes only this client's contexts.
+  const browser = process.argv.includes("--profile-browser")
+    ? await chromium.connect(fs.readFileSync(0, "utf8"))
+    : await chromium.launch({
+        env,
+        executablePath: process.env.CHROMIUM ?? "/usr/bin/chromium",
+        headless: true
+      });
   try {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    const page = await context.newPage();
     if (process.argv.includes("--test262-isolated")) {
       await isolateWindow(page);
     } else if (process.argv.includes("--secure-window")) {
@@ -94,13 +99,18 @@ if (
                   children[data.id] = child;
                 } else if ("id" in data) {
                   children[data.id].postMessage(data.value);
-                } else if (data.error) reject(Error(data.error));
-                else resolve(data.output);
+                } else if (data.error) {
+                  reject(Error(data.error));
+                } else {
+                  resolve(data.output);
+                }
               };
               agent.postMessage(message);
             });
           } finally {
-            for (const child of children) child.terminate();
+            for (const child of children) {
+              child.terminate();
+            }
             agent.terminate();
             URL.revokeObjectURL(url);
           }

@@ -2,6 +2,8 @@
 // always executes the independent emitter's modules. Ziran receives the original
 // TS inputs in the TypeScript suite and emitted JS in the JavaScript suite.
 import fs from "node:fs";
+import os from "node:os";
+import { chromium } from "playwright-core";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { Probes, type Program } from "./probes.ts";
@@ -203,6 +205,37 @@ if(!adapter)throw Error('WebGPU adapter required');print(adapter.info.isFallback
   return { sources, gpuSources, gpu, expected, evidence };
 }
 
+// Keep the server on the coordinator's event loop. Workers block in spawnSync,
+// and a timed-out child must be able to disconnect without killing its peers.
+export async function withProfileBrowser<T>(
+  env: NodeJS.ProcessEnv,
+  run: (endpoint: string) => Promise<T>
+) {
+  const tmp = env.TMPDIR || os.tmpdir();
+  // Avoid Chromium's singleton socket path limit without changing the runner cwd.
+  const fd =
+    process.platform === "linux" && Buffer.byteLength(tmp) > 55
+      ? fs.openSync(tmp, "r")
+      : undefined;
+  try {
+    const server = await chromium.launchServer({
+      host: "127.0.0.1",
+      headless: true,
+      executablePath: env.CHROMIUM ?? "/usr/bin/chromium",
+      env: fd === undefined ? env : { ...env, TMPDIR: `/proc/${process.pid}/fd/${fd}` }
+    });
+    try {
+      return await run(server.wsEndpoint());
+    } finally {
+      await server.close();
+    }
+  } finally {
+    if (fd !== undefined) {
+      fs.closeSync(fd);
+    }
+  }
+}
+
 export async function runProfiles(
   artifacts: Parameters<typeof runPrograms>[0],
   env: NodeJS.ProcessEnv,
@@ -211,7 +244,7 @@ export async function runProfiles(
   include?: string
 ) {
   const results = new Map<string, Awaited<ReturnType<typeof runPrograms>>[number]>();
-  // Each portable DOM job starts a private browser, unlike a plain Node worker.
+  // Never mix ordinary Chromium and the device-specific launcher.
   for (const mode of ["node", "browser", "hardware"]) {
     const browser = mode !== "node";
     const useGPU = mode === "hardware";
@@ -243,22 +276,29 @@ export async function runProfiles(
     }
     const jobs = Number(env.ZIRAN_COVERAGE_JOBS ?? 1);
     const sources = useGPU ? library.gpuSources : library.sources;
-    const rows = await runPrograms(
-      {
-        ...artifacts,
-        profile: mode,
-        ...(include === undefined
-          ? { typescript: path.dirname(sources) }
-          : { javascript: { sources, include, browser } })
-      },
-      {
-        ...env,
-        ...(useGPU ? library.gpu : {}),
-        ZIRAN_COVERAGE_JOBS: String(browser ? Math.min(jobs, useGPU ? 2 : 6) : jobs)
-      },
-      programs,
-      library.expected
-    );
+    const profileEnv = {
+      ...env,
+      ...(useGPU ? library.gpu : {}),
+      ZIRAN_COVERAGE_JOBS: String(browser ? Math.min(jobs, useGPU ? 2 : 6) : jobs)
+    };
+    const run = (browserEndpoint?: string) =>
+      runPrograms(
+        {
+          ...artifacts,
+          profile: mode,
+          browserEndpoint,
+          ...(include === undefined
+            ? { typescript: path.dirname(sources) }
+            : { javascript: { sources, include, browser } })
+        },
+        profileEnv,
+        programs,
+        library.expected
+      );
+    const rows =
+      browser || programs.some((p) => p.securePage || p.secureContext)
+        ? await withProfileBrowser(profileEnv, run)
+        : await run();
     for (const row of rows) {
       results.set(row.id, row);
     }

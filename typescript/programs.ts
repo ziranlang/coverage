@@ -19,6 +19,7 @@ type Artifacts = {
   prepareServices?: string;
   javascript?: { sources: string; include: string; browser: boolean };
   profile?: string;
+  browserEndpoint?: string;
   typescript?: string;
   root: string;
   directory: string;
@@ -224,12 +225,13 @@ async function work() {
   function requireCommand(
     executable: string,
     args: string[],
-    env: NodeJS.ProcessEnv = process.env
+    env: NodeJS.ProcessEnv = process.env,
+    input = ""
   ) {
     const result = spawnSync(executable, args, {
       cwd: root,
       env,
-      input: "",
+      input,
       encoding: "utf8",
       timeout: 60000,
       maxBuffer: 4 * 1024 * 1024
@@ -398,12 +400,20 @@ async function work() {
         )
       );
     await observe("zx", () => direct(runner, [image]));
-    await observe("portable", () =>
-      requireCommand(process.execPath, [
-        ...webArguments(image, [worker], engine, true, secure),
-        ...(secure ? ["--secure-window"] : [])
-      ]).replace(/\n$/, "")
-    );
+    await observe("portable", () => {
+      const args = webArguments(image, [worker], engine, true, secure);
+      const endpoint = args[0] === worker ? workerData.browserEndpoint : undefined;
+      if (secure) {
+        args.push("--secure-window");
+      }
+      if (endpoint) {
+        args.push("--profile-browser");
+      }
+      return requireCommand(process.execPath, args, process.env, endpoint).replace(
+        /\n$/,
+        ""
+      );
+    });
     await observe("native", () => direct(native(image), []));
     parentPort!.postMessage({
       id,
