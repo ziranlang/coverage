@@ -14,8 +14,7 @@ import java.util.stream.Collectors;
  * the new object which a subclass can replace.
  */
 class TypeTable {
-    static final Class<?>[] JDK = {java.io.File.class, java.io.FileFilter.class,
-        java.io.FilenameFilter.class, java.nio.Buffer.class, java.nio.ByteBuffer.class,
+    static final Class<?>[] JDK = {java.nio.Buffer.class, java.nio.ByteBuffer.class,
         java.nio.CharBuffer.class, java.nio.DoubleBuffer.class, java.nio.FloatBuffer.class,
         java.nio.IntBuffer.class, java.nio.LongBuffer.class, java.nio.ShortBuffer.class,
         java.nio.channels.FileChannel.MapMode.class,

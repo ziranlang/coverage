@@ -19,7 +19,7 @@ def main():
               'java.awt.font.TextAttribute', 'java.awt.AlphaComposite', 'java.lang.constant.ConstantDescs',
               'java.text.AttributedCharacterIterator$Attribute', 'java.text.DateFormat$Field',
               'java.text.NumberFormat$Field', 'java.text.MessageFormat$Field', 'java.util.Locale',
-              'java.util.jar.Attributes$Name', 'java.util.logging.Level', 'java.net.StandardSocketOptions',
+              'java.util.logging.Level', 'java.net.StandardSocketOptions',
               'javax.management.openmbean.SimpleType', 'javax.xml.datatype.DatatypeConstants',
               'java.awt.RenderingHints', 'java.awt.im.InputSubset', 'javax.accessibility.AccessibleRole',
               'javax.accessibility.AccessibleState', 'java.awt.SystemColor', 'javax.swing.text.StyleConstants',

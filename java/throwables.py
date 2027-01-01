@@ -30,7 +30,7 @@ def inspect(data):
             name = utf8(pool, reader.u2())
             signature = utf8(pool, reader.u2())
             if methods and name in (b'getMessage', b'getLocalizedMessage', b'getCause', b'toString'):
-                return None, 0, 0
+                return base, 0, 0
             for _ in range(reader.u2()):
                 attr = utf8(pool, reader.u2())
                 length = reader.u4()
@@ -48,6 +48,27 @@ def inspect(data):
                             public |= mask
                 reader.pos = end
     return base, forwarded, public
+
+
+def error_bases(classes):
+    """What each public exception extends, by simple names as in the text of an error."""
+    order = ('java.lang.', 'java.util.', 'java.io.', 'java.nio.', 'java.net.', 'java.', 'javax.')
+
+    def chain(owner):
+        while owner in classes and owner != 'java.lang.Throwable':
+            yield owner
+            owner = classes[owner][0]
+        if owner == 'java.lang.Throwable':
+            yield owner
+
+    bases = {'ReflectionException': 'Exception'}
+    for package in order:
+        for owner in sorted(classes):
+            names = [name.rsplit('.', 1)[1] for name in chain(owner)]
+            if owner.startswith(package) and len(names) > 1 and names[-1] == 'Throwable':
+                bases.setdefault(names[0], names[1])
+    return {name: base for name, base in sorted(bases.items())
+            if base != ('Error' if name.endswith('Error') else 'RuntimeException')}
 
 
 def main():
@@ -71,6 +92,16 @@ def main():
         base, mask, _ = classes.get(owner, (None, 0, 0))
         return mask & supported(base) if mask else 0
 
+    with (ROOT / 'src/compiler/frontends/java/error_bases.h').open('w') as output:
+        print("""/* Generated from OpenJDK 21 by tests/coverage/java/throwables.py: what each exception
+ * extends, unless it is RuntimeException, or Error for a name that ends so.
+ * ReflectionException is the one of libGDX. */
+static const struct {
+  const char *name, *base;
+} error_bases[] = {""", file=output)
+        for name, base in error_bases(classes).items():
+            print(f'    {{"{name}", "{base}"}},', file=output)
+        print('};', file=output)
     header = ROOT / 'src/compiler/frontends/java/jdk_throwables.h'
     count = 0
     with header.open('w') as output, (HERE / 'throwables.tsv').open('w') as manifest:
