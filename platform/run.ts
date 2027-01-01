@@ -14,7 +14,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { runOnAndroid } from "./android.ts";
-import { buildWeb, runInBrowser } from "./browser.ts";
+import { buildWeb, launchPlatformBrowser, runInBrowser } from "./browser.ts";
 import { listen, type HarnessServer } from "./server.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
@@ -365,6 +365,7 @@ async function main(): Promise<void> {
     outcomes[program][backend] = outcome;
   };
 
+  let browser: Awaited<ReturnType<typeof launchPlatformBrowser>> | undefined;
   const execute = async (image: string, name: string) => {
     if (options.targets.has("zx")) {
       const result = await runAsync(path.join(root, "ziran"), ["run", image], {
@@ -423,7 +424,10 @@ async function main(): Promise<void> {
 
       try {
         await buildWeb(image, path.join(directory, name));
-        const result = await runInBrowser(directory, name, scratch, 150000);
+        if (!browser?.isConnected()) {
+          browser = await launchPlatformBrowser();
+        }
+        const result = await runInBrowser(directory, name, browser, 150000);
         const lines = parseLines(result.lines.join("\n"));
         const done = result.lines.includes("DONE");
         record(name, "browser", {
@@ -445,8 +449,12 @@ async function main(): Promise<void> {
   };
 
   try {
-    await execute(programs.all, "all");
-    await execute(programs.socket, "socket");
+    try {
+      await execute(programs.all, "all");
+      await execute(programs.socket, "socket");
+    } finally {
+      await browser?.close();
+    }
 
     if (options.android !== undefined) {
       const names = websocketAndroidDiagnostic

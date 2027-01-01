@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-import { chromium } from "playwright-core";
+import { chromium, type Browser } from "playwright-core";
 
 export interface BrowserRun {
   lines: string[];
@@ -88,16 +88,8 @@ function serve(
   });
 }
 
-export async function runInBrowser(
-  buildDirectory: string,
-  entry: string,
-  scratch: string,
-  timeoutMs: number
-): Promise<BrowserRun> {
-  const fileServer = await serve(buildDirectory);
-  const lines: string[] = [];
-  let failure: string | undefined;
-  const browser = await chromium.launch({
+export function launchPlatformBrowser() {
+  return chromium.launch({
     executablePath: chromiumPath(),
     headless: true,
     args: [
@@ -106,9 +98,21 @@ export async function runInBrowser(
       "--no-sandbox"
     ]
   });
+}
 
+export async function runInBrowser(
+  buildDirectory: string,
+  entry: string,
+  browser: Browser,
+  timeoutMs: number
+): Promise<BrowserRun> {
+  let fileServer: Awaited<ReturnType<typeof serve>> | undefined;
+  const lines: string[] = [];
+  let failure: string | undefined;
+  const context = await browser.newContext();
   try {
-    const page = await browser.newPage();
+    fileServer = await serve(buildDirectory);
+    const page = await context.newPage();
     page.setDefaultTimeout(timeoutMs);
     page.on("console", (message) => {
       const text = message.text();
@@ -147,8 +151,11 @@ export async function runInBrowser(
   } catch (error) {
     failure = failure ?? String(error);
   } finally {
-    await browser.close();
-    await fileServer.close();
+    try {
+      await context.close();
+    } finally {
+      await fileServer?.close();
+    }
   }
 
   return { lines, error: failure };
