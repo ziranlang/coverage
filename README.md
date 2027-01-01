@@ -477,7 +477,11 @@ seed 262. Use `-- --limit 16 --seed 262` for a short measurement, or raise the
 limit explicitly for a broader run. Use `-- --only test/built-ins/RegExp/escape/cross-realm.js`
 to rerun an eligible file outside the sample. Separate multiple IDs with commas.
 Set `ZIRAN_COVERAGE_JOBS` to run cases in
-parallel (default 1). Workers share frozen compiler and runtime artifacts and
+parallel (default 1). On Omega, Test262 and JavaScript and TypeScript profile
+workers also respect the live jobs budget. Browser profiles admit one case in
+Interactive mode, up to three in Balanced and up to six in Idle (two for GPU).
+Running cases finish before workers park. Budgets older than ten seconds expire.
+Workers share frozen compiler and runtime artifacts and
 use separate directories for generated programs. The HTML provider stays beside
 the frozen runner for scripts that access the document. For images importing
 `html.document`, including through script-level `this`, link the same provider

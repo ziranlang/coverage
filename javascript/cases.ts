@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import path from "node:path";
 import fs from "node:fs";
 import { installReader } from "../../../src/zx/reader.ts";
@@ -69,6 +70,7 @@ const compare = runtimeAdapter({
   detail
 });
 for (const item of cases) {
+  await once(parentPort!, "message");
   parentPort!.postMessage(
     item.resolution
       ? resolutionCase(item, workerData, { command, requireCommand }, detail)

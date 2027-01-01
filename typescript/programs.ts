@@ -1,3 +1,4 @@
+import { caseQueue } from "../worker-budget.ts";
 import fs from "node:fs";
 import { installReader } from "../../../src/zx/reader.ts";
 import { once } from "node:events";
@@ -53,6 +54,7 @@ export async function runPrograms(
   const count = Math.min(jobs, programs.length);
   const results: Result[] = new Array(programs.length);
   const workers: Worker[] = [];
+  const queue = caseQueue(count, Boolean(artifacts.browserEndpoint));
   let done = 0;
   try {
     await Promise.all(
@@ -93,6 +95,7 @@ export async function runPrograms(
               }
             });
             workers.push(task);
+            queue.enqueue(task);
             let next = index;
             task.on("message", (result: Result) => {
               if (
@@ -104,6 +107,10 @@ export async function runPrograms(
               }
               results[next] = result;
               next += count;
+              queue.completed();
+              if (next < programs.length) {
+                queue.enqueue(task);
+              }
               done++;
               if (
                 result.status === "fail" ||
@@ -128,6 +135,7 @@ export async function runPrograms(
     );
     return results;
   } finally {
+    queue.close();
     await Promise.all(workers.map((task) => task.terminate()));
   }
 }
@@ -343,6 +351,7 @@ async function work() {
     deviceAccess,
     marked
   } of programs) {
+    await once(parentPort!, "message");
     const secure = secureContext || securePage;
     const source = javascript
       ? path.join(javascript.sources, id + ".js")

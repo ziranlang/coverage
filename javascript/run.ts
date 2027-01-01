@@ -1,3 +1,4 @@
+import { caseQueue } from "../worker-budget.ts";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -405,6 +406,7 @@ export async function javascript(
   const cases = memory
     ? fs.mkdtempSync(path.join(fs.realpathSync.native(memory), "ziran-cases-"))
     : scratch;
+  const queue = caseQueue(count, false);
   const runs = Array.from(
     { length: count },
     (_, index) =>
@@ -431,6 +433,7 @@ export async function javascript(
           }
         });
         workers.push(task);
+        queue.enqueue(task);
         let next = index;
         task.on("message", (result: Result) => {
           if (result.id !== corpus.cases[next]?.id) {
@@ -453,6 +456,10 @@ export async function javascript(
           }
           results[next] = { ...result, feature: result.id };
           next += count;
+          queue.completed();
+          if (next < results.length) {
+            queue.enqueue(task);
+          }
           failed += Number(result.status === "fail");
           unresolved += Number(result.status === "unresolved");
           if (checkpoint) {
@@ -474,6 +481,7 @@ export async function javascript(
   try {
     await Promise.all(runs);
   } finally {
+    queue.close();
     try {
       await Promise.all(workers.map((task) => task.terminate()));
     } finally {
