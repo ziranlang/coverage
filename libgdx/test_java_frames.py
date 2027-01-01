@@ -72,6 +72,63 @@ export function main() {{
 }}
 '''
 
+# An error that nothing catches goes to the handler of the program, and ends the game.
+HANDLED = '''import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
+
+public class Handled extends ApplicationAdapter {
+  static class Loader extends Thread {
+    final int[] shared;
+
+    Loader(int[] shared) {
+      super("loader");
+      this.shared = shared;
+    }
+
+    void load() throws InterruptedException {
+      synchronized (shared) {
+        while (shared[0] == 0) {
+          shared.wait();
+        }
+      }
+      throw new IllegalStateException("loaded " + shared[0]);
+    }
+
+    @Override
+    public void run() {
+      try {
+        load();
+      } catch (InterruptedException e) {
+        System.out.println("interrupted");
+      }
+    }
+  }
+
+  final int[] shared = new int[1];
+
+  @Override
+  public void create() {
+    Thread.setDefaultUncaughtExceptionHandler(
+        (thread, error) -> System.out.println(thread.getName() + ": " + error.getMessage()));
+    new Loader(shared).start();
+  }
+
+  @Override
+  public void render() {
+    synchronized (shared) {
+      if (++shared[0] == 4) {
+        shared.notifyAll();
+      }
+    }
+    if (shared[0] == 9) {
+      Gdx.app.postRunnable(() -> {
+        throw new RuntimeException("posted");
+      });
+    }
+  }
+}
+'''
+
 with tempfile.TemporaryDirectory() as directory:
     work = Path(directory)
     (work / 'Game.java').write_text(GAME)
@@ -82,4 +139,11 @@ with tempfile.TemporaryDirectory() as directory:
     found = subprocess.run([ROOT / 'build/ziran-run', work / 'host.zx'], env=env, check=True,
                            capture_output=True, text=True, timeout=60).stdout
     assert found == 'posted main 1 3 5 worker false true\n', found
+    (work / 'Handled.java').write_text(HANDLED)
+    (work / 'host.ts').write_text(HOST.replace('Game', 'Handled').replace('game.text()', '"alive"'))
+    subprocess.run([ROOT / 'build/ziran-compile', 'build', work / 'host.ts', '-o', work / 'host.zx'],
+                   env=env, check=True, timeout=120, stdout=subprocess.DEVNULL)
+    ended = subprocess.run([ROOT / 'build/ziran-run', work / 'host.zx'], env=env,
+                           capture_output=True, text=True, timeout=60)
+    assert (ended.returncode, ended.stdout) == (1, 'loader: loaded 4\nmain: posted\n'), ended
 print('Java threads between frames OK')
