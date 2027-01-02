@@ -19,11 +19,19 @@ try {
   let expected: string[] = [];
   const results = grammar("kotlin", root, scratch, process.env, (dir) => {
     const delimiter = "|END-OF-KOTLIN-PROBE|";
-    const body = probes
-      .map(([, statement]) => `${statement}\nprint("${delimiter}")`)
-      .join("\n");
-    const [oracle] = reference(dir, [["stdlib", "stdlib", body]]);
-    const outputs = oracle.expected.split(delimiter);
+    // Keep JVM main methods below the class-file method size limit.
+    const batches: string[][] = [];
+    for (let i = 0; i < probes.length; i += 100) {
+      const body = probes
+        .slice(i, i + 100)
+        .map(([, statement]) => `${statement}\nprint("${delimiter}")`)
+        .join("\n");
+      batches.push([`stdlib${i}`, "stdlib", body]);
+    }
+    const outputs = reference(dir, batches)
+      .map((o) => o.expected)
+      .join("")
+      .split(delimiter);
     if (
       outputs.pop() !== "" ||
       outputs.length !== probes.length ||

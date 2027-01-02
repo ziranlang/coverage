@@ -1,8 +1,11 @@
+import { library } from "./library.ts";
 // Each program targets one exact overload. Keep infrastructure calls uncredited.
 export const probes: [string, string][] = [];
+
 function probe(signature: string, expression: string) {
   probes.push(["fun kotlin." + signature, `println(${expression})`]);
 }
+
 const numbers: Record<string, string> = {
   Int: "17",
   Long: "17L",
@@ -36,15 +39,17 @@ for (const [left, a] of Object.entries(numbers)) {
     "toShort",
     "toString"
   ]) {
-    if (["Double", "Float"].includes(left) && ["toByte", "toShort"].includes(method))
+    if (["Double", "Float"].includes(left) && ["toByte", "toShort"].includes(method)) {
       continue;
+    }
     probe(`${left}.${method}()`, `${a}.${method}()`);
   }
   for (const [method, op] of [
     ["unaryMinus", "-"],
     ["unaryPlus", "+"]
-  ])
+  ]) {
     probe(`${left}.${method}()`, op + a);
+  }
 }
 for (const type of ["Int", "Long"]) {
   const suffix = type === "Int" ? "" : "L";
@@ -60,11 +65,12 @@ for (const type of ["Int", "Long"]) {
 for (const type of ["Double", "Float", "Int", "Long"]) {
   const value = numbers[type];
   probe(`math.abs(kotlin.${type})`, `kotlin.math.abs(-${value})`);
-  for (const method of ["min", "max"])
+  for (const method of ["min", "max"]) {
     probe(
       `math.${method}(kotlin.${type},kotlin.${type})`,
       `kotlin.math.${method}(-${value},${value})`
     );
+  }
 }
 for (const method of [
   "sqrt",
@@ -81,8 +87,9 @@ for (const method of [
   "log10",
   "log2"
 ]) {
-  for (const type of ["Double", "Float"])
+  for (const type of ["Double", "Float"]) {
     probe(`math.${method}(kotlin.${type})`, `kotlin.math.${method}(${numbers[type]})`);
+  }
 }
 for (const method of [
   "trim",
@@ -91,10 +98,12 @@ for (const method of [
   "uppercase",
   "lowercase",
   "reversed"
-])
+]) {
   probe(`text.[kotlin.String].${method}()`, `" Abc ".${method}()`);
-for (const method of ["take", "drop", "takeLast", "dropLast", "substring"])
+}
+for (const method of ["take", "drop", "takeLast", "dropLast", "substring"]) {
   probe(`text.[kotlin.String].${method}(kotlin.Int)`, `"abcdef".${method}(2)`);
+}
 for (const method of [
   "toInt",
   "toLong",
@@ -104,8 +113,9 @@ for (const method of [
   "toByte",
   "toIntOrNull",
   "toDoubleOrNull"
-])
+]) {
   probe(`text.[kotlin.String].${method}()`, `"-42".${method}()`);
+}
 for (const method of [
   "isBlank",
   "isNotBlank",
@@ -116,8 +126,9 @@ for (const method of [
   "firstOrNull",
   "lastOrNull",
   "count"
-])
+]) {
   probe(`text.[kotlin.CharSequence].${method}()`, `" Z ".${method}()`);
+}
 probe("String.get(kotlin.Int)", '"abc"[1]');
 probe("String.plus(kotlin.Any?)", '"item" + 4');
 probe(
@@ -130,8 +141,9 @@ for (const [type, value] of Object.entries({
   Boolean: "true",
   Char: "'Z'"
 })) {
-  for (const method of ["print", "println"])
+  for (const method of ["print", "println"]) {
     probes.push([`fun kotlin.io.${method}(kotlin.${type})`, `${method}(${value})`]);
+  }
   const array = `${type.toLowerCase()}ArrayOf(${value},${value})`;
   probe(`${type}Array.get(kotlin.Int)`, `${array}[1]`);
   probes.push([`property kotlin.${type}Array.size`, `println(${array}.size)`]);
@@ -144,6 +156,8 @@ for (const [type, value] of Object.entries({
     "firstOrNull",
     "lastOrNull",
     ...(type in numbers ? ["average", "sum", "minOrNull", "maxOrNull"] : [])
-  ])
+  ]) {
     probe(`collections.[kotlin.${type}Array].${method}()`, `${array}.${method}()`);
+  }
 }
+probes.push(...library);
