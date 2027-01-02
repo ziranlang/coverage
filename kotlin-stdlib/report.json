@@ -16,8 +16,8 @@
         "tested_features": 1395,
         "untested_features": 5804,
         "cases": 1395,
-        "passed": 1382,
-        "failed": 13,
+        "passed": 1395,
+        "failed": 0,
         "inventory_complete": false
       },
       "features": [
@@ -29731,7 +29731,7 @@
           "id": "fun kotlin.io.print(kotlin.CharArray)",
           "name": "fun kotlin.io.print(kotlin.CharArray)",
           "category": "kotlin.io",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.io.print(kotlin.Double)",
@@ -29797,7 +29797,7 @@
           "id": "fun kotlin.io.println(kotlin.CharArray)",
           "name": "fun kotlin.io.println(kotlin.CharArray)",
           "category": "kotlin.io",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.io.println(kotlin.Double)",
@@ -38761,7 +38761,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int,kotlin.Function1<kotlin.CharSequence,T0>)",
@@ -39217,7 +39217,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "name": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].mapIndexedNotNull(kotlin.Function2<kotlin.Int,kotlin.Char,T0?>)",
@@ -40681,7 +40681,7 @@
           "id": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
           "name": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].subSequence(kotlin.Int,kotlin.Int)",
@@ -40849,7 +40849,7 @@
           "id": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toByteArray(java.nio.charset.Charset)",
@@ -40867,7 +40867,7 @@
           "id": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toCharArray()",
@@ -40921,7 +40921,7 @@
           "id": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toIntOrNull()",
@@ -40933,7 +40933,7 @@
           "id": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLong()",
@@ -40945,7 +40945,7 @@
           "id": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLongOrNull()",
@@ -40957,7 +40957,7 @@
           "id": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLowerCase()",
@@ -41005,7 +41005,7 @@
           "id": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toShortOrNull()",
@@ -41017,7 +41017,7 @@
           "id": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toUByte()",
@@ -61081,14 +61081,13 @@
         },
         {
           "id": "probe1374/1374",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
-            "zx": "fail",
-            "portable": "fail",
-            "native": "fail"
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "zx: Error: Command failed: <scratch>/ziran-run <scratch>/probe1374.zx\nziran: TypeError: unsupported method\nstack traceback:\n\tprobe1374: in <lambda> (ZX function 54)\n\tprobe1374: in main (ZX function 47)\n\nportable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1374.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nTypeError: Function.prototype.apply was called on undefined, which is a undefined and not a function\nstack traceback:\n    at <lambda> (probe1374, ZX function 54)\n    at main (probe1374, ZX functi\nnative: Error: Command failed: <scratch>/program\nziran: TypeError: unsupported method\nstack traceback:\n\tprobe1374: in <lambda> (ZX function 54)\n\tprobe1374: in main (ZX function 47)\n",
           "feature": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "statement": "println(\"abca\".mapIndexed { i, c -> if (c == 'a') i else -1 }.joinToString(\"|\"))",
           "expected": "0|-1|-1|3\n"
@@ -61134,11 +61133,13 @@
         },
         {
           "id": "probe1378/1378",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1378.kt -o <scratch>/probe1378.zx\n<scratch>/probe1378.kt:13:230: TS2345: argument is not assignable to the parameter\n",
           "feature": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
           "statement": "println(\"abcdefg\".chunked(3).joinToString(\"|\"))",
           "expected": "abc|def|g\n"
@@ -61171,99 +61172,117 @@
         },
         {
           "id": "probe1381/1381",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1381.kt -o <scratch>/probe1381.zx\n<scratch>/probe1381.kt:4:34: TS2554: invalid argument count for startsWith\n",
           "feature": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
           "statement": "println(\"abCde\".startsWith(\"cd\",2,true))",
           "expected": "true\n"
         },
         {
           "id": "probe1382/1382",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1382.kt -o <scratch>/probe1382.zx\n<scratch>/probe1382.kt:4:39: TS2339: property toInt does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
           "statement": "println(\"2a\".toInt(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1383/1383",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1383.kt -o <scratch>/probe1383.zx\n<scratch>/probe1383.kt:4:39: TS2339: property toIntOrNull does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
           "statement": "println(\"2a\".toIntOrNull(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1384/1384",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1384.kt -o <scratch>/probe1384.zx\n<scratch>/probe1384.kt:4:39: TS2339: property toLong does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
           "statement": "println(\"2a\".toLong(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1385/1385",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1385.kt -o <scratch>/probe1385.zx\n<scratch>/probe1385.kt:4:39: TS2339: property toLongOrNull does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
           "statement": "println(\"2a\".toLongOrNull(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1386/1386",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1386.kt -o <scratch>/probe1386.zx\n<scratch>/probe1386.kt:4:39: TS2339: property toShort does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
           "statement": "println(\"2a\".toShort(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1387/1387",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1387.kt -o <scratch>/probe1387.zx\n<scratch>/probe1387.kt:4:39: TS2339: property toShortOrNull does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
           "statement": "println(\"2a\".toShortOrNull(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1388/1388",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1388.kt -o <scratch>/probe1388.zx\n<scratch>/probe1388.kt:4:39: TS2339: property toByte does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
           "statement": "println(\"2a\".toByte(16))",
           "expected": "42\n"
         },
         {
           "id": "probe1389/1389",
-          "status": "fail",
+          "status": "pass",
           "backends": {
-            "compile": "fail"
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1389.kt -o <scratch>/probe1389.zx\n<scratch>/probe1389.kt:4:39: TS2339: property toByteOrNull does not exist on this type\n",
           "feature": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
           "statement": "println(\"2a\".toByteOrNull(16))",
           "expected": "42\n"
@@ -61283,14 +61302,13 @@
         },
         {
           "id": "probe1391/1391",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
-            "zx": "fail",
-            "portable": "fail",
-            "native": "fail"
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "zx: Error: expected \"ZX\", received \"Z,X\"\nportable: Error: expected \"ZX\", received \"Z,X\"\nnative: Error: expected \"ZX\", received \"Z,X\"",
           "feature": "fun kotlin.io.print(kotlin.CharArray)",
           "statement": "print(charArrayOf('Z','X'))",
           "expected": "ZX"
@@ -61310,14 +61328,13 @@
         },
         {
           "id": "probe1393/1393",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
-            "zx": "fail",
-            "portable": "fail",
-            "native": "fail"
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
           },
-          "detail": "zx: Error: expected \"ZX\\n\", received \"Z,X\\n\"\nportable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1393.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: conversion to string requires a primitive value\nstack traceback:\n    at $kPrintln (probe1393, ZX function 40)\n    at main (probe1393, ZX function 41)\n\nNode.js v22.24.0\n\nnative: Error: expected \"ZX\\n\", received \"Z,X\\n\"",
           "feature": "fun kotlin.io.println(kotlin.CharArray)",
           "statement": "println(charArrayOf('Z','X'))",
           "expected": "ZX\n"
@@ -61338,11 +61355,11 @@
       ],
       "measurement": {
         "frozen_imports_sha256": "b20672b8e5aa467dc8f0fd5a324674a3f8c48b8f30b7227bdf42475ef12a5978",
-        "capture_sha256": "b74db7daa0b838487723d464e7176b60f0941a083c46d5e3d6edfe30accc3654",
+        "capture_sha256": "585d9577fe1fae579c34c68f009d5b57b258fc8e56bccf30d35eab150a4c5b80",
         "artifacts": {
-          "compiler": "b197c08422a3bed2e0d40782f21cd7696abe76135f4f34bc1dae79c0540bb3d3",
+          "compiler": "5dcf61d2315acc7ae033db49152e7fdf3538d9881be9f9bf054eaaa96fe01ad7",
           "runner": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f",
-          "worker": "584a58d6954d211ebfd631c56a26a4bbde1394cff78f325ae97baba8a30a954b",
+          "worker": "73ce4b63429039ac7cc77bef9de56a3be856866828d59da2b5ddf7d115b9dea6",
           "native_runtime": "bace017770f59159eda43f080d1c02610f5c221d7dec71c1dbb518f6ff7eee2b",
           "native_headers": "f53695f4c64310b1eb462070c90382adc0da5a6040a1fdca0a366d5b23b0623a",
           "reference": "123e1ca008cfeb56a63ed23d31e63783900aef3898be45a2b19aab3fe97d07eb"
@@ -61350,7 +61367,7 @@
         "validated_before_and_after_freeze": true,
         "artifacts_stable": true,
         "imports_stable": true,
-        "measured_at": "2027-01-02T04:42:36.896Z",
+        "measured_at": "2027-01-02T05:09:52.696Z",
         "probes_sha256": "d77938f5a697043a38712b2b62c4cb696935910c45d9b66a2c61b95bd9284a1a"
       }
     }
