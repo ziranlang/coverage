@@ -784,13 +784,25 @@ end.`,
     "again"
   ],
   [
-    "exception-location",
-    "stdlib-exceptionproc stdlib-exceptionpos",
-    `begin
-  try RaiseException(erCustomError, 'oops')
-  except WriteLn(Ord(ExceptionProc >= 0), Ord(ExceptionPos > 0)) end;
+    "exception-procedure",
+    "stdlib-exceptionproc",
+    `var first: Cardinal;
+procedure Fail; begin RaiseException(erCustomError, 'nested') end;
+begin
+  try RaiseException(erCustomError, 'main') except first := ExceptionProc end;
+  try Fail except WriteLn(Ord(ExceptionProc <> first)) end;
 end.`,
-    "11"
+    "1"
+  ],
+  [
+    "exception-position",
+    "stdlib-exceptionpos",
+    `var first: Cardinal;
+begin
+  try RaiseException(erCustomError, 'first') except first := ExceptionPos end;
+  try RaiseException(erCustomError, 'next') except WriteLn(Ord(ExceptionPos > first)) end;
+end.`,
+    "1"
   ],
   [
     "interfaces",
