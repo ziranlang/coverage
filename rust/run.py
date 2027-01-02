@@ -1,11 +1,13 @@
 """Measure assigned Rust programs on rustc, generated host C and ZX."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import runpy
 from numbers_probes import probes
+from library_probes import library_probes
 import subprocess
 import sys
 import tempfile
@@ -56,14 +58,18 @@ def programs():
         ids = ['grammar/' + name for name in GRAMMAR.get(stem, '').split()]
         ids += ['api/core::' + name for name in LIBRARY.get(stem, '').split()]
         yield frontend['PROGRAMS'] / (stem + '.rs'), ids, None
-    for name, keys, body in probes():
+    for name, keys, body in (*probes(), *library_probes()):
         yield Path(name), keys, body
 
 
 def compare(source, folder):
     flags = ['--edition', '2021']
     args = []
-    if source.stem.endswith('-core'):
+    env = None
+    if source.stem.endswith('-std'):
+        flags = ['--edition', '2024']
+        args, env = frontend['standard_library'](libc=True)
+    elif source.stem.endswith('-core'):
         flags = ['--edition', '2024']
         args = ['--extern', 'core=build/library/core/src/lib.rs', *frontend['target_cfg']()]
     reference, generated, host = [folder / name for name in ('reference', 'out.c', 'host')]
@@ -74,7 +80,7 @@ def compare(source, folder):
     stages = {'rustc': 'pass'}
     errors = []
     try:
-        run(ROOT / 'build/rust', source, *flags, *args, '-o', generated, timeout=90)
+        run(ROOT / 'build/rust', source, *flags, *args, '-o', generated, timeout=90, env=env)
         stages['compile'] = 'pass'
     except (RuntimeError, subprocess.TimeoutExpired) as error:
         stages['compile'] = 'fail'
@@ -101,6 +107,7 @@ def compare(source, folder):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=1)
     args = parser.parse_args()
     if run(RUSTC, '--version').split()[1] != b'1.95.0':
         raise ValueError('Rust 1.95.0 required')
@@ -110,14 +117,17 @@ def main():
     if missing:
         raise ValueError(missing)
     baseline = capture('rust')
-    rows = []
-    for source, keys, body in programs():
+    def measure(assignment):
+        source, keys, body = assignment
         with tempfile.TemporaryDirectory() as tmp:
             if body:
                 source = Path(tmp) / source
                 source.write_text(body)
             outcome = compare(source, Path(tmp))
-        rows.extend(dict(id=source.name + '/' + key, feature=key, **outcome) for key in keys)
+        return [dict(id=source.name + '/' + key, feature=key, **outcome) for key in keys]
+
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        rows = [row for group in pool.map(measure, programs()) for row in group]
     counts = Counter(r['status'] for r in rows)
     summary = dict(cases=len(rows), passed=counts['pass'], failed=counts['fail'], unresolved=0,
                    case_pass_percent=round(100 * counts['pass'] / len(rows), 2))
