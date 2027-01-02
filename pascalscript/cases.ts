@@ -340,5 +340,474 @@ end.`,
     "try finally",
     `begin try WriteLn(1); finally WriteLn(2); end; end.`,
     "1\n2"
+  ],
+  [
+    "scalar-small",
+    "stdlib-byte stdlib-shortint stdlib-word stdlib-smallint stdlib-longint",
+    `var x0: Byte; x1: ShortInt; x2: Word; x3: SmallInt; x4: LongInt;
+begin
+  x0 := 250; x1 := -110; x2 := 65000; x3 := -32000; x4 := -345678;
+  WriteLn(x0, '/', x1, '/', x2, '/', x3, '/', x4);
+end.`,
+    "250/-110/65000/-32000/-345678"
+  ],
+  [
+    "scalar-unsigned",
+    "stdlib-longword stdlib-cardinal",
+    `var x0: LongWord; x1: Cardinal;
+begin
+  x0 := 4000000000; x1 := 3000000000;
+  WriteLn(x0, '/', x1);
+end.`,
+    "4000000000/3000000000"
+  ],
+  [
+    "scalar-wide",
+    "stdlib-int64 stdlib-uint64 stdlib-nativeint stdlib-nativeuint",
+    `var x0: Int64; x1: UInt64; x2: NativeInt; x3: NativeUInt;
+begin
+  x0 := -5000000000; x1 := 6000000000; x2 := -40000; x3 := 70000;
+  WriteLn(x0, '/', x1, '/', x2, '/', x3);
+end.`,
+    "-5000000000/6000000000/-40000/70000"
+  ],
+  [
+    "scalar-real",
+    "stdlib-single stdlib-double stdlib-extended",
+    `var x0: Single; x1: Double; x2: Extended;
+begin
+  x0 := 1.25; x1 := -2.5; x2 := 3.75;
+  WriteLn(x0, '/', x1, '/', x2);
+end.`,
+    "1.25/-2.5/3.75"
+  ],
+  [
+    "scalar-currency",
+    "stdlib-currency",
+    `var x0: Currency;
+begin
+  x0 := 12.125;
+  WriteLn(x0);
+end.`,
+    "12.125"
+  ],
+  [
+    "scalar-chars",
+    "stdlib-ansichar stdlib-char stdlib-widechar",
+    `var x0: AnsiChar; x1: Char; x2: WideChar;
+begin
+  x0 := 'A'; x1 := 'B'; x2 := 'C';
+  WriteLn(x0, '/', x1, '/', x2);
+end.`,
+    "A/B/C"
+  ],
+  [
+    "scalar-strings",
+    "stdlib-widestring stdlib-unicodestring stdlib-ansistring stdlib-nativestring stdlib-anystring stdlib-tbtstring",
+    `var x0: WideString; x1: UnicodeString; x2: AnsiString; x3: NativeString; x4: AnyString; x5: tbtString;
+begin
+  x0 := 'wide'; x1 := 'unicode'; x2 := 'ansi'; x3 := 'native'; x4 := 'any'; x5 := 'bytes';
+  WriteLn(x0, '/', x1, '/', x2, '/', x3, '/', x4, '/', x5);
+end.`,
+    "wide/unicode/ansi/native/any/bytes"
+  ],
+  [
+    "pchar-text",
+    "stdlib-pchar",
+    `var p: PChar;
+begin p := 'text'; WriteLn(p); end.`,
+    "text"
+  ],
+  [
+    "pansichar-text",
+    "stdlib-pansichar",
+    `var p: PAnsiChar;
+begin p := 'bytes'; WriteLn(p); end.`,
+    "bytes"
+  ],
+  [
+    "truth",
+    "stdlib-boolean stdlib-true stdlib-false",
+    `var a,b: Boolean;
+begin
+  a := True; b := False; WriteLn(Ord(a), Ord(b));
+end.`,
+    "10"
+  ],
+  [
+    "bool-widths",
+    "stdlib-longbool stdlib-wordbool stdlib-bytebool",
+    `var a: LongBool; b: WordBool; c: ByteBool;
+begin
+  a := True; b := False; c := not b; WriteLn(Ord(a), Ord(b), Ord(c));
+end.`,
+    "101"
+  ],
+  [
+    "method",
+    "stdlib-anymethod",
+    `procedure Hello; begin WriteLn('called') end;
+var f: AnyMethod;
+begin
+  f := @Hello; f;
+end.`,
+    "called"
+  ],
+  [
+    "assigned",
+    "stdlib-assigned",
+    `var p: ^Integer; n: Integer;
+begin
+  WriteLn(Ord(Assigned(p))); p := @n; WriteLn(Ord(Assigned(p)));
+end.`,
+    "0\n1"
+  ],
+  [
+    "resize-alias",
+    "stdlib-setarraylength stdlib-getarraylength",
+    `var a: array of Integer;
+begin
+  SetArrayLength(a, 3); a[1] := 7; SetArrayLength(a, 2); WriteLn(GetArrayLength(a), a[1]);
+end.`,
+    "27"
+  ],
+  [
+    "lower-bound",
+    "stdlib-low stdlib-dec",
+    `var a: array[4..6] of Integer; n: Integer;
+begin
+  n := Low(a); Dec(n); WriteLn(n);
+end.`,
+    "3"
+  ],
+  [
+    "set-update",
+    "stdlib-include stdlib-exclude",
+    `type Flags = set of Byte; var a: Flags;
+begin
+  a := [2]; Include(a, 5); Exclude(a, 2); WriteLn(Ord(5 in a), Ord(2 in a));
+end.`,
+    "10"
+  ],
+  [
+    "edit-narrow",
+    "stdlib-strget stdlib-strset",
+    `var s: String;
+begin
+  s := 'cat'; WriteLn(StrGet(s, 2)); StrSet('u', 2, s); WriteLn(s);
+end.`,
+    "a\ncut"
+  ],
+  [
+    "edit-wide",
+    "stdlib-wstrget stdlib-wstrset",
+    `var s: WideString;
+begin
+  s := 'cat'; WriteLn(WStrGet(s, 2)); WStrSet('u', 2, s); WriteLn(s);
+end.`,
+    "a\ncut"
+  ],
+  [
+    "read-expression",
+    "stdlib-strget2",
+    `begin
+  WriteLn(StrGet2('abcd', 3));
+end.`,
+    "c"
+  ],
+  [
+    "fold",
+    "stdlib-lowercase stdlib-ansiuppercase stdlib-ansilowercase",
+    `begin
+  WriteLn(LowerCase('Ab'), AnsiUpperCase('cD'), AnsiLowerCase('EF'));
+end.`,
+    "abCDef"
+  ],
+  [
+    "trig",
+    "stdlib-sin stdlib-cos stdlib-pi",
+    `begin
+  WriteLn(Round(100 * Sin(Pi / 6)), Round(100 * Cos(Pi)));
+end.`,
+    "50-100"
+  ],
+  [
+    "roots",
+    "stdlib-sqrt stdlib-abs",
+    `begin
+  WriteLn(Sqrt(Abs(-81)));
+end.`,
+    "9"
+  ],
+  [
+    "integral",
+    "stdlib-int",
+    `begin
+  WriteLn(Int(-3.75));
+end.`,
+    "-3"
+  ],
+  [
+    "float-text",
+    "stdlib-floattostr stdlib-strtofloat",
+    `begin
+  WriteLn(FloatToStr(StrToFloat('2.75') + 1));
+end.`,
+    "3.75"
+  ],
+  [
+    "padding",
+    "stdlib-padl stdlib-padr stdlib-padz",
+    `begin
+  WriteLn('[', PadL('ab', 4), PadR('c', 3), PadZ('7', 3), ']');
+end.`,
+    "[  abc  007]"
+  ],
+  [
+    "repeat-char",
+    "stdlib-replicate stdlib-stringofchar",
+    `begin
+  WriteLn(Replicate('a', 3), StringOfChar('-', 2));
+end.`,
+    "aaa--"
+  ],
+  [
+    "unsigned-text",
+    "stdlib-uinttostr",
+    `begin
+  WriteLn(UIntToStr(4000000000));
+end.`,
+    "4000000000"
+  ],
+  [
+    "int64-text",
+    "stdlib-strtoint64 stdlib-int64tostr stdlib-strtoint64def",
+    `begin
+  WriteLn(Int64ToStr(StrToInt64('-5000000000') + 1), '/', StrToInt64Def('bad', 9));
+end.`,
+    "-4999999999/9"
+  ],
+  [
+    "uint64-text",
+    "stdlib-strtouint64 stdlib-uint64tostr stdlib-strtouint64def",
+    `begin
+  WriteLn(UInt64ToStr(StrToUInt64('6000000000') + 1), '/', StrToUInt64Def('bad', 9));
+end.`,
+    "6000000001/9"
+  ],
+  [
+    "size",
+    "stdlib-sizeof",
+    `var n: Integer;
+begin
+  WriteLn(SizeOf(n));
+end.`,
+    "4"
+  ],
+  [
+    "variant-codes-0",
+    "stdlib-varempty stdlib-varnull stdlib-varsmallint stdlib-varinteger stdlib-varsingle stdlib-vardouble stdlib-varcurrency stdlib-vardate stdlib-tvartype",
+    `var v: TVarType;
+begin
+  v := varEmpty; WriteLn(Ord(v));
+  v := varNull; WriteLn(Ord(v));
+  v := varSmallInt; WriteLn(Ord(v));
+  v := varInteger; WriteLn(Ord(v));
+  v := varSingle; WriteLn(Ord(v));
+  v := varDouble; WriteLn(Ord(v));
+  v := varCurrency; WriteLn(Ord(v));
+  v := varDate; WriteLn(Ord(v));
+end.`,
+    "0\n1\n2\n3\n4\n5\n6\n7"
+  ],
+  [
+    "variant-codes-8",
+    "stdlib-varolestr stdlib-vardispatch stdlib-varerror stdlib-varboolean stdlib-varvariant stdlib-varunknown stdlib-varshortint stdlib-varbyte",
+    `var v: TVarType;
+begin
+  v := varOleStr; WriteLn(Ord(v));
+  v := varDispatch; WriteLn(Ord(v));
+  v := varError; WriteLn(Ord(v));
+  v := varBoolean; WriteLn(Ord(v));
+  v := varVariant; WriteLn(Ord(v));
+  v := varUnknown; WriteLn(Ord(v));
+  v := varShortInt; WriteLn(Ord(v));
+  v := varByte; WriteLn(Ord(v));
+end.`,
+    "8\n9\n10\n11\n12\n13\n16\n17"
+  ],
+  [
+    "variant-codes-16",
+    "stdlib-varword stdlib-varlongword stdlib-varint64 stdlib-varstrarg stdlib-varany stdlib-varstring stdlib-vartypemask stdlib-vararray",
+    `var v: TVarType;
+begin
+  v := varWord; WriteLn(Ord(v));
+  v := varLongWord; WriteLn(Ord(v));
+  v := varInt64; WriteLn(Ord(v));
+  v := varStrArg; WriteLn(Ord(v));
+  v := varAny; WriteLn(Ord(v));
+  v := varString; WriteLn(Ord(v));
+  v := varTypeMask; WriteLn(Ord(v));
+  v := varArray; WriteLn(Ord(v));
+end.`,
+    "18\n19\n20\n72\n257\n256\n4095\n8192"
+  ],
+  [
+    "variant-codes-24",
+    "stdlib-varbyref stdlib-varustring",
+    `var v: TVarType;
+begin
+  v := varByRef; WriteLn(Ord(v));
+  v := varUString; WriteLn(Ord(v));
+end.`,
+    "16384\n258"
+  ],
+  [
+    "error-codes-0",
+    "stdlib-ernoerror stdlib-ercannotimport stdlib-erinvalidtype stdlib-erinternalerror stdlib-erinvalidheader stdlib-erinvalidopcode stdlib-erinvalidopcodeparameter stdlib-ernomainproc stdlib-tifexception",
+    `var v: TIFException;
+begin
+  v := ErNoError; WriteLn(Ord(v));
+  v := erCannotImport; WriteLn(Ord(v));
+  v := erInvalidType; WriteLn(Ord(v));
+  v := ErInternalError; WriteLn(Ord(v));
+  v := erInvalidHeader; WriteLn(Ord(v));
+  v := erInvalidOpcode; WriteLn(Ord(v));
+  v := erInvalidOpcodeParameter; WriteLn(Ord(v));
+  v := erNoMainProc; WriteLn(Ord(v));
+end.`,
+    "0\n1\n2\n3\n4\n5\n6\n7"
+  ],
+  [
+    "error-codes-8",
+    "stdlib-eroutofglobalvarsrange stdlib-eroutofprocrange stdlib-eroutofrange stdlib-eroutofstackrange stdlib-ertypemismatch stdlib-erunexpectedeof stdlib-erversionerror stdlib-erdividebyzero",
+    `var v: TIFException;
+begin
+  v := erOutOfGlobalVarsRange; WriteLn(Ord(v));
+  v := erOutOfProcRange; WriteLn(Ord(v));
+  v := ErOutOfRange; WriteLn(Ord(v));
+  v := erOutOfStackRange; WriteLn(Ord(v));
+  v := ErTypeMismatch; WriteLn(Ord(v));
+  v := erUnexpectedEof; WriteLn(Ord(v));
+  v := erVersionError; WriteLn(Ord(v));
+  v := ErDivideByZero; WriteLn(Ord(v));
+end.`,
+    "8\n9\n10\n11\n12\n13\n14\n15"
+  ],
+  [
+    "error-codes-16",
+    "stdlib-ermatherror stdlib-ercouldnotcallproc stdlib-eroutofrecordrange stdlib-eroutofmemory stdlib-erexception stdlib-ernullpointerexception stdlib-ernullvarianterror stdlib-erinterfacenotsupported",
+    `var v: TIFException;
+begin
+  v := ErMathError; WriteLn(Ord(v));
+  v := erCouldNotCallProc; WriteLn(Ord(v));
+  v := erOutofRecordRange; WriteLn(Ord(v));
+  v := erOutOfMemory; WriteLn(Ord(v));
+  v := erException; WriteLn(Ord(v));
+  v := erNullPointerException; WriteLn(Ord(v));
+  v := erNullVariantError; WriteLn(Ord(v));
+  v := erInterfaceNotSupported; WriteLn(Ord(v));
+end.`,
+    "16\n17\n18\n19\n20\n21\n22\n23"
+  ],
+  [
+    "error-codes-24",
+    "stdlib-ercustomerror",
+    `var v: TIFException;
+begin
+  v := erCustomError; WriteLn(Ord(v));
+end.`,
+    "24"
+  ],
+  [
+    "variant-state",
+    "stdlib-variant stdlib-unassigned stdlib-varisempty stdlib-varisclear stdlib-null stdlib-varisnull stdlib-vartype",
+    `var v: Variant;
+begin
+  v := Unassigned; WriteLn(Ord(VarIsEmpty(v)), Ord(VarIsClear(v)), VarType(v));
+  v := Null; WriteLn(Ord(VarIsNull(v)), Ord(VarIsEmpty(v)), VarType(v));
+end.`,
+    "110\n101"
+  ],
+  [
+    "variant-array",
+    "stdlib-tvariantarray",
+    `var a: TVariantArray;
+begin
+  SetLength(a, 2); a[1] := 42; WriteLn(a[1]);
+end.`,
+    "42"
+  ],
+  [
+    "non-array-get",
+    "stdlib-vararrayget",
+    `var v: Variant;
+begin
+  v := 42; try WriteLn(VarArrayGet(v, 0)) except WriteLn('not array') end;
+end.`,
+    "not array"
+  ],
+  [
+    "non-array-set",
+    "stdlib-vararrayset",
+    `var v: Variant;
+begin
+  v := 42; try VarArraySet(7, 0, v) except WriteLn('not array') end;
+end.`,
+    "not array"
+  ],
+  [
+    "error-message",
+    "stdlib-exceptiontostring",
+    `begin
+  WriteLn(ExceptionToString(erCustomError, 'bad value'));
+  WriteLn(ExceptionToString(erDivideByZero, ''));
+end.`,
+    "bad value\ndivide by Zero"
+  ],
+  [
+    "throw",
+    "stdlib-raiseexception stdlib-exceptiontype stdlib-exceptionparam",
+    `begin
+  try RaiseException(erCustomError, 'oops') except WriteLn(Ord(ExceptionType), '/', ExceptionParam) end;
+end.`,
+    "24/oops"
+  ],
+  [
+    "rethrow",
+    "stdlib-raiselastexception",
+    `begin
+  try
+    try RaiseException(erCustomError, 'again') except RaiseLastException end
+  except WriteLn(ExceptionParam) end;
+end.`,
+    "again"
+  ],
+  [
+    "exception-location",
+    "stdlib-exceptionproc stdlib-exceptionpos",
+    `begin
+  try RaiseException(erCustomError, 'oops')
+  except WriteLn(Ord(ExceptionProc >= 0), Ord(ExceptionPos > 0)) end;
+end.`,
+    "11"
+  ],
+  [
+    "interfaces",
+    "stdlib-iunknown stdlib-iinterface stdlib-idispatch",
+    `var a: IUnknown; b: IInterface; c: IDispatch;
+begin
+  a := nil; b := nil; c := nil; WriteLn(Ord(a = nil), Ord(b = nil), Ord(c = nil));
+end.`,
+    "111"
+  ],
+  [
+    "null-dispatch",
+    "stdlib-idispatchinvoke",
+    `var d: IDispatch; v: Variant;
+begin
+  d := nil; try v := IDispatchInvoke(d, False, 'Name', []) except WriteLn('null dispatch') end;
+end.`,
+    "null dispatch"
   ]
 ];
