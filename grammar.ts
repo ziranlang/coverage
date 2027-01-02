@@ -21,11 +21,12 @@ export function grammar(
   reference: (dir: string) => Program[]
 ) {
   const dir = path.join(scratch, suite);
+  let sdk = root;
   fs.mkdirSync(dir, { recursive: true });
   function run(file: string, args: string[], stdin?: string) {
     return execFileSync(file, args, {
       cwd: root,
-      env: { ...env, ZIRAN_ROOT: root },
+      env: { ...env, ZIRAN_ROOT: sdk },
       encoding: "utf8",
       timeout: file === "make" || file === "cc" || file === "sh" ? 300000 : 60000,
       input: stdin,
@@ -33,7 +34,13 @@ export function grammar(
     });
   }
   const programs = reference(dir);
-  const { compiler, runner, worker, native, finish } = freeze(suite, root, dir, run);
+  const { compiler, runner, worker, native, finish, sourceRoot } = freeze(
+    suite,
+    root,
+    dir,
+    run
+  );
+  sdk = sourceRoot;
   const results = programs.flatMap(
     ({ id, rules, input, expected, script, stdin, exitCode = 0 }) => {
       const source = path.join(

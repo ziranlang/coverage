@@ -811,7 +811,7 @@ export function freeze(
       ? freezePythonImports(root, dir, staged)
       : suite === "typescript"
         ? freezeSdkImports(root, dir, staged, "TypeScript")
-        : suite === "java"
+        : suite === "java" || suite === "kotlin"
           ? freezeSdkImports(root, dir, staged, "Java")
           : undefined;
   freezeWorker(
