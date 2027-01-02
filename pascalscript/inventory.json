@@ -8,6 +8,20 @@
       "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSUtils.pas",
       "sha256": "f334450e2336302d514ec78bae5498fc9a7f17c7c664d13edf81660d38a9ee92",
       "license": "RemObjects Pascal Script, token identifiers only"
+    },
+    {
+      "name": "uPSCompiler",
+      "version": "20c4c18f8b73f9b27cd912751ee3e01070158101",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas",
+      "sha256": "9f5e753c5941806b19969c78dcd8fffd1966f4d002b173337d7e95bd3af9df9e",
+      "license": "RemObjects Pascal Script, registration names only"
+    },
+    {
+      "name": "uPSRuntime",
+      "version": "20c4c18f8b73f9b27cd912751ee3e01070158101",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas",
+      "sha256": "96434bdccd83a6035d7c55b4383c28cee3ee9ae4091f6e7eb7f80f871c834cf0",
+      "license": "RemObjects Pascal Script, registration names only"
     }
   ],
   "features": [
@@ -580,6 +594,966 @@
       "name": "nil",
       "category": "Keywords",
       "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSUtils.pas#L578"
+    },
+    {
+      "id": "stdlib-byte",
+      "name": "Byte",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13079"
+    },
+    {
+      "id": "stdlib-boolean",
+      "name": "Boolean",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13080"
+    },
+    {
+      "id": "stdlib-false",
+      "name": "False",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13080"
+    },
+    {
+      "id": "stdlib-true",
+      "name": "True",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13080"
+    },
+    {
+      "id": "stdlib-longbool",
+      "name": "LongBool",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13082"
+    },
+    {
+      "id": "stdlib-wordbool",
+      "name": "WordBool",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13086"
+    },
+    {
+      "id": "stdlib-bytebool",
+      "name": "ByteBool",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13090"
+    },
+    {
+      "id": "stdlib-ansichar",
+      "name": "AnsiChar",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13095"
+    },
+    {
+      "id": "stdlib-char",
+      "name": "Char",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13095"
+    },
+    {
+      "id": "stdlib-widechar",
+      "name": "WideChar",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13100"
+    },
+    {
+      "id": "stdlib-widestring",
+      "name": "WideString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13101"
+    },
+    {
+      "id": "stdlib-unicodestring",
+      "name": "UnicodeString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13102"
+    },
+    {
+      "id": "stdlib-ansistring",
+      "name": "AnsiString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13104"
+    },
+    {
+      "id": "stdlib-string",
+      "name": "string",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13107"
+    },
+    {
+      "id": "stdlib-nativestring",
+      "name": "NativeString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13108"
+    },
+    {
+      "id": "stdlib-anystring",
+      "name": "AnyString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13117"
+    },
+    {
+      "id": "stdlib-anymethod",
+      "name": "AnyMethod",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13118"
+    },
+    {
+      "id": "stdlib-shortint",
+      "name": "ShortInt",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13119"
+    },
+    {
+      "id": "stdlib-word",
+      "name": "Word",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13120"
+    },
+    {
+      "id": "stdlib-smallint",
+      "name": "SmallInt",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13121"
+    },
+    {
+      "id": "stdlib-longint",
+      "name": "LongInt",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13122"
+    },
+    {
+      "id": "stdlib-longword",
+      "name": "LongWord",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13124"
+    },
+    {
+      "id": "stdlib-integer",
+      "name": "Integer",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13125"
+    },
+    {
+      "id": "stdlib-cardinal",
+      "name": "Cardinal",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13126"
+    },
+    {
+      "id": "stdlib-tbtstring",
+      "name": "tbtString",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13127"
+    },
+    {
+      "id": "stdlib-int64",
+      "name": "Int64",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13129"
+    },
+    {
+      "id": "stdlib-uint64",
+      "name": "UInt64",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13130"
+    },
+    {
+      "id": "stdlib-nativeint",
+      "name": "NativeInt",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13132"
+    },
+    {
+      "id": "stdlib-nativeuint",
+      "name": "NativeUInt",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13133"
+    },
+    {
+      "id": "stdlib-single",
+      "name": "Single",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13139"
+    },
+    {
+      "id": "stdlib-double",
+      "name": "Double",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13140"
+    },
+    {
+      "id": "stdlib-extended",
+      "name": "Extended",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13141"
+    },
+    {
+      "id": "stdlib-currency",
+      "name": "Currency",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13142"
+    },
+    {
+      "id": "stdlib-pansichar",
+      "name": "PAnsiChar",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13143"
+    },
+    {
+      "id": "stdlib-pchar",
+      "name": "PChar",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13143"
+    },
+    {
+      "id": "stdlib-variant",
+      "name": "Variant",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13144"
+    },
+    {
+      "id": "stdlib-tvariantarray",
+      "name": "TVariantArray",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13147"
+    },
+    {
+      "id": "stdlib-assigned",
+      "name": "Assigned",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10190"
+    },
+    {
+      "id": "stdlib-inttostr",
+      "name": "IntToStr",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10151"
+    },
+    {
+      "id": "stdlib-uinttostr",
+      "name": "UIntToStr",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10152"
+    },
+    {
+      "id": "stdlib-strtoint",
+      "name": "StrToInt",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10153"
+    },
+    {
+      "id": "stdlib-strtointdef",
+      "name": "StrToIntDef",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10154"
+    },
+    {
+      "id": "stdlib-copy",
+      "name": "Copy",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10156"
+    },
+    {
+      "id": "stdlib-pos",
+      "name": "Pos",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10155"
+    },
+    {
+      "id": "stdlib-delete",
+      "name": "Delete",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10157"
+    },
+    {
+      "id": "stdlib-insert",
+      "name": "Insert",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10158"
+    },
+    {
+      "id": "stdlib-getarraylength",
+      "name": "GetArrayLength",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10205"
+    },
+    {
+      "id": "stdlib-setarraylength",
+      "name": "SetArrayLength",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10206"
+    },
+    {
+      "id": "stdlib-strget",
+      "name": "StrGet",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10160"
+    },
+    {
+      "id": "stdlib-strget2",
+      "name": "StrGet2",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13825"
+    },
+    {
+      "id": "stdlib-strset",
+      "name": "StrSet",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10161"
+    },
+    {
+      "id": "stdlib-wstrget",
+      "name": "WStrGet",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10229"
+    },
+    {
+      "id": "stdlib-wstrset",
+      "name": "WStrSet",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10230"
+    },
+    {
+      "id": "stdlib-vararrayget",
+      "name": "VarArrayGet",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10234"
+    },
+    {
+      "id": "stdlib-vararrayset",
+      "name": "VarArraySet",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10235"
+    },
+    {
+      "id": "stdlib-ansiuppercase",
+      "name": "AnsiUpperCase",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10215"
+    },
+    {
+      "id": "stdlib-ansilowercase",
+      "name": "AnsiLowerCase",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10216"
+    },
+    {
+      "id": "stdlib-uppercase",
+      "name": "UpperCase",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10162"
+    },
+    {
+      "id": "stdlib-lowercase",
+      "name": "LowerCase",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10163"
+    },
+    {
+      "id": "stdlib-trim",
+      "name": "Trim",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10164"
+    },
+    {
+      "id": "stdlib-length",
+      "name": "Length",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10166"
+    },
+    {
+      "id": "stdlib-setlength",
+      "name": "SetLength",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10167"
+    },
+    {
+      "id": "stdlib-low",
+      "name": "Low",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10168"
+    },
+    {
+      "id": "stdlib-high",
+      "name": "High",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10169"
+    },
+    {
+      "id": "stdlib-dec",
+      "name": "Dec",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10170"
+    },
+    {
+      "id": "stdlib-inc",
+      "name": "Inc",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10171"
+    },
+    {
+      "id": "stdlib-include",
+      "name": "Include",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10172"
+    },
+    {
+      "id": "stdlib-exclude",
+      "name": "Exclude",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10173"
+    },
+    {
+      "id": "stdlib-sin",
+      "name": "Sin",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10175"
+    },
+    {
+      "id": "stdlib-cos",
+      "name": "Cos",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10176"
+    },
+    {
+      "id": "stdlib-sqrt",
+      "name": "Sqrt",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10177"
+    },
+    {
+      "id": "stdlib-round",
+      "name": "Round",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10178"
+    },
+    {
+      "id": "stdlib-trunc",
+      "name": "Trunc",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10179"
+    },
+    {
+      "id": "stdlib-int",
+      "name": "Int",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10180"
+    },
+    {
+      "id": "stdlib-pi",
+      "name": "Pi",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10181"
+    },
+    {
+      "id": "stdlib-abs",
+      "name": "Abs",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10182"
+    },
+    {
+      "id": "stdlib-strtofloat",
+      "name": "StrToFloat",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10183"
+    },
+    {
+      "id": "stdlib-floattostr",
+      "name": "FloatToStr",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10184"
+    },
+    {
+      "id": "stdlib-padl",
+      "name": "PadL",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10185"
+    },
+    {
+      "id": "stdlib-padr",
+      "name": "PadR",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10186"
+    },
+    {
+      "id": "stdlib-padz",
+      "name": "PadZ",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10187"
+    },
+    {
+      "id": "stdlib-replicate",
+      "name": "Replicate",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10188"
+    },
+    {
+      "id": "stdlib-stringofchar",
+      "name": "StringOfChar",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10189"
+    },
+    {
+      "id": "stdlib-tvartype",
+      "name": "TVarType",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13912"
+    },
+    {
+      "id": "stdlib-varempty",
+      "name": "varEmpty",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13913"
+    },
+    {
+      "id": "stdlib-varnull",
+      "name": "varNull",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13914"
+    },
+    {
+      "id": "stdlib-varsmallint",
+      "name": "varSmallInt",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13915"
+    },
+    {
+      "id": "stdlib-varinteger",
+      "name": "varInteger",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13916"
+    },
+    {
+      "id": "stdlib-varsingle",
+      "name": "varSingle",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13917"
+    },
+    {
+      "id": "stdlib-vardouble",
+      "name": "varDouble",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13918"
+    },
+    {
+      "id": "stdlib-varcurrency",
+      "name": "varCurrency",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13919"
+    },
+    {
+      "id": "stdlib-vardate",
+      "name": "varDate",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13920"
+    },
+    {
+      "id": "stdlib-varolestr",
+      "name": "varOleStr",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13921"
+    },
+    {
+      "id": "stdlib-vardispatch",
+      "name": "varDispatch",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13922"
+    },
+    {
+      "id": "stdlib-varerror",
+      "name": "varError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13923"
+    },
+    {
+      "id": "stdlib-varboolean",
+      "name": "varBoolean",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13924"
+    },
+    {
+      "id": "stdlib-varvariant",
+      "name": "varVariant",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13925"
+    },
+    {
+      "id": "stdlib-varunknown",
+      "name": "varUnknown",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13926"
+    },
+    {
+      "id": "stdlib-varshortint",
+      "name": "varShortInt",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13928"
+    },
+    {
+      "id": "stdlib-varbyte",
+      "name": "varByte",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13929"
+    },
+    {
+      "id": "stdlib-varword",
+      "name": "varWord",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13930"
+    },
+    {
+      "id": "stdlib-varlongword",
+      "name": "varLongWord",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13931"
+    },
+    {
+      "id": "stdlib-varint64",
+      "name": "varInt64",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13932"
+    },
+    {
+      "id": "stdlib-varstrarg",
+      "name": "varStrArg",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13935"
+    },
+    {
+      "id": "stdlib-varany",
+      "name": "varAny",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13936"
+    },
+    {
+      "id": "stdlib-varstring",
+      "name": "varString",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13938"
+    },
+    {
+      "id": "stdlib-vartypemask",
+      "name": "varTypeMask",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13939"
+    },
+    {
+      "id": "stdlib-vararray",
+      "name": "varArray",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13940"
+    },
+    {
+      "id": "stdlib-varbyref",
+      "name": "varByRef",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13941"
+    },
+    {
+      "id": "stdlib-varustring",
+      "name": "varUString",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13943"
+    },
+    {
+      "id": "stdlib-unassigned",
+      "name": "Unassigned",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10192"
+    },
+    {
+      "id": "stdlib-varisempty",
+      "name": "VarIsEmpty",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10193"
+    },
+    {
+      "id": "stdlib-varisclear",
+      "name": "VarIsClear",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10195"
+    },
+    {
+      "id": "stdlib-null",
+      "name": "Null",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10197"
+    },
+    {
+      "id": "stdlib-varisnull",
+      "name": "VarIsNull",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10198"
+    },
+    {
+      "id": "stdlib-vartype",
+      "name": "VarType",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10199"
+    },
+    {
+      "id": "stdlib-tifexception",
+      "name": "TIFException",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13953"
+    },
+    {
+      "id": "stdlib-ernoerror",
+      "name": "ErNoError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13953"
+    },
+    {
+      "id": "stdlib-ercannotimport",
+      "name": "erCannotImport",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13953"
+    },
+    {
+      "id": "stdlib-erinvalidtype",
+      "name": "erInvalidType",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13953"
+    },
+    {
+      "id": "stdlib-erinternalerror",
+      "name": "ErInternalError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13953"
+    },
+    {
+      "id": "stdlib-erinvalidheader",
+      "name": "erInvalidHeader",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13954"
+    },
+    {
+      "id": "stdlib-erinvalidopcode",
+      "name": "erInvalidOpcode",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13954"
+    },
+    {
+      "id": "stdlib-erinvalidopcodeparameter",
+      "name": "erInvalidOpcodeParameter",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13954"
+    },
+    {
+      "id": "stdlib-ernomainproc",
+      "name": "erNoMainProc",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13954"
+    },
+    {
+      "id": "stdlib-eroutofglobalvarsrange",
+      "name": "erOutOfGlobalVarsRange",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13954"
+    },
+    {
+      "id": "stdlib-eroutofprocrange",
+      "name": "erOutOfProcRange",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13955"
+    },
+    {
+      "id": "stdlib-eroutofrange",
+      "name": "ErOutOfRange",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13955"
+    },
+    {
+      "id": "stdlib-eroutofstackrange",
+      "name": "erOutOfStackRange",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13955"
+    },
+    {
+      "id": "stdlib-ertypemismatch",
+      "name": "ErTypeMismatch",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13955"
+    },
+    {
+      "id": "stdlib-erunexpectedeof",
+      "name": "erUnexpectedEof",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13955"
+    },
+    {
+      "id": "stdlib-erversionerror",
+      "name": "erVersionError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13956"
+    },
+    {
+      "id": "stdlib-erdividebyzero",
+      "name": "ErDivideByZero",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13956"
+    },
+    {
+      "id": "stdlib-ermatherror",
+      "name": "ErMathError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13956"
+    },
+    {
+      "id": "stdlib-ercouldnotcallproc",
+      "name": "erCouldNotCallProc",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13956"
+    },
+    {
+      "id": "stdlib-eroutofrecordrange",
+      "name": "erOutofRecordRange",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13956"
+    },
+    {
+      "id": "stdlib-eroutofmemory",
+      "name": "erOutOfMemory",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-erexception",
+      "name": "erException",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-ernullpointerexception",
+      "name": "erNullPointerException",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-ernullvarianterror",
+      "name": "erNullVariantError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-erinterfacenotsupported",
+      "name": "erInterfaceNotSupported",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-ercustomerror",
+      "name": "erCustomError",
+      "category": "Constants",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13957"
+    },
+    {
+      "id": "stdlib-raiselastexception",
+      "name": "RaiseLastException",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10208"
+    },
+    {
+      "id": "stdlib-raiseexception",
+      "name": "RaiseException",
+      "category": "Procedures",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10209"
+    },
+    {
+      "id": "stdlib-exceptiontype",
+      "name": "ExceptionType",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10210"
+    },
+    {
+      "id": "stdlib-exceptionparam",
+      "name": "ExceptionParam",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10211"
+    },
+    {
+      "id": "stdlib-exceptionproc",
+      "name": "ExceptionProc",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10212"
+    },
+    {
+      "id": "stdlib-exceptionpos",
+      "name": "ExceptionPos",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10213"
+    },
+    {
+      "id": "stdlib-exceptiontostring",
+      "name": "ExceptionToString",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10214"
+    },
+    {
+      "id": "stdlib-strtoint64",
+      "name": "StrToInt64",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10219"
+    },
+    {
+      "id": "stdlib-int64tostr",
+      "name": "Int64ToStr",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10220"
+    },
+    {
+      "id": "stdlib-strtoint64def",
+      "name": "StrToInt64Def",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10221"
+    },
+    {
+      "id": "stdlib-strtouint64",
+      "name": "StrToUInt64",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10222"
+    },
+    {
+      "id": "stdlib-uint64tostr",
+      "name": "UInt64ToStr",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10223"
+    },
+    {
+      "id": "stdlib-strtouint64def",
+      "name": "StrToUInt64Def",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10224"
+    },
+    {
+      "id": "stdlib-sizeof",
+      "name": "SizeOf",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10226"
+    },
+    {
+      "id": "stdlib-iunknown",
+      "name": "IUnknown",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13979"
+    },
+    {
+      "id": "stdlib-iinterface",
+      "name": "IInterface",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13985"
+    },
+    {
+      "id": "stdlib-idispatch",
+      "name": "IDispatch",
+      "category": "Types",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSCompiler.pas#L13993"
+    },
+    {
+      "id": "stdlib-idispatchinvoke",
+      "name": "IdispatchInvoke",
+      "category": "Functions",
+      "url": "https://github.com/remobjects/pascalscript/blob/20c4c18f8b73f9b27cd912751ee3e01070158101/Source/uPSRuntime.pas#L10201"
     }
   ],
   "excluded": []

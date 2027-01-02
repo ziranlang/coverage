@@ -2,7 +2,7 @@
 export const fixtures = [
   [
     "pointers",
-    "dereference nil",
+    "dereference nil stdlib-inc stdlib-integer",
     `var p: ^Integer; n: Integer;
 begin
   if p = nil then WriteLn('empty');
@@ -268,7 +268,7 @@ end.`,
   ],
   [
     "resize",
-    "array",
+    "array stdlib-setlength stdlib-length stdlib-high",
     `var data: array of Integer;
 begin
   SetLength(data, 2); data[0] := 17; data[1] := 23;
@@ -281,19 +281,19 @@ end.`,
   ["character", "chr", `begin WriteLn(Chr(90)); end.`, "Z"],
   [
     "rounding",
-    "real",
+    "real stdlib-round stdlib-trunc",
     `begin WriteLn(Round(4.5), '/', Round(5.5), '/', Trunc(-3.75)); end.`,
     "4/6/-3"
   ],
   [
     "conversion",
-    "integer string",
+    "integer string stdlib-inttostr stdlib-strtoint stdlib-strtointdef",
     `begin WriteLn(IntToStr(StrToInt('37') + StrToIntDef('bad', 5))); end.`,
     "42"
   ],
   [
     "substring",
-    "string",
+    "string stdlib-string stdlib-trim stdlib-uppercase stdlib-copy stdlib-pos stdlib-delete stdlib-insert",
     `var s: String;
 begin
   s := Trim('  blue sky  ');
