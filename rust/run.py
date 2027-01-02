@@ -97,7 +97,10 @@ def compare(source, folder, tools=None):
                     run('cc', '-std=c99', generated, '-lm', '-o', host)
                     actual = run(host, program=True)
                 else:
-                    actual = run(tools['zx'], 'run', generated, cwd=SDK, program=True)
+                    image = folder / 'program.zx'
+                    sdk_env = dict(os.environ, ZIRAN_ROOT=str(SDK))
+                    run(tools['zx'], 'build', generated, '-o', image, cwd=SDK, env=sdk_env)
+                    actual = run(tools['runner'], image, cwd=SDK, env=sdk_env, program=True)
                 if actual != expected:
                     raise RuntimeError(f'{target} returned {actual!r}')
                 stages[target] = 'pass'
