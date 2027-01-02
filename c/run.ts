@@ -70,8 +70,10 @@ export function c() {
       runner,
       worker,
       native: build,
+      sourceRoot,
       finish
     } = freeze("c", root, directory, run);
+    env.ZIRAN_ROOT = sourceRoot;
     function compileImage(source: string) {
       const image = source + ".zx";
       run(imageCompiler, ["source", source, "-o", image]);

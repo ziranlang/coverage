@@ -7,6 +7,7 @@ import test from "node:test";
 import {
   compilerOnly,
   freezeCompiler,
+  freezeSdkImports,
   freezeTools,
   typeScriptDrivers,
   sealTypeScriptInputs
@@ -271,4 +272,23 @@ test("TypeScript seals prepared profiles and keeps late imports live", (t) => {
   reference = "expected";
   fs.unlinkSync(path.join(root, "cases/hardware/gpu.ts"));
   assert.throws(inputs.verify, /ENOENT/);
+});
+
+test("C99 freezes standard headers together with their module includes", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "freeze-c99-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const inputs = [
+    "src/compiler/frontends/c99/include/math.h",
+    "modules/math/ziran_precise.h"
+  ].map((file) => {
+    const target = path.join(root, file);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, file);
+    return { path: file, sha256: createHash("sha256").update(file).digest("hex") };
+  });
+  const frozen = freezeSdkImports(root, root, inputs, "C99");
+  fs.writeFileSync(path.join(root, inputs[0].path), "later edit");
+  frozen.verify();
+  fs.writeFileSync(path.join(frozen.sdk, inputs[1].path), "changed import");
+  assert.throws(frozen.verify, /C99 SDK import changed/);
 });

@@ -214,7 +214,7 @@ export function freezeSdkImports(
   root: string,
   directory: string,
   inputs: { path: string; sha256: string }[],
-  profile: "Android" | "Java" | "Python" | "TypeScript" | "JavaScript",
+  profile: "C99" | "Android" | "Java" | "Python" | "TypeScript" | "JavaScript",
   archives = false
 ) {
   const sdk = path.join(directory, `${profile.toLowerCase()}-sdk`);
@@ -813,7 +813,9 @@ export function freeze(
         ? freezeSdkImports(root, dir, staged, "TypeScript")
         : suite === "java" || suite === "kotlin"
           ? freezeSdkImports(root, dir, staged, "Java")
-          : undefined;
+          : suite === "c"
+            ? freezeSdkImports(root, dir, staged, "C99")
+            : undefined;
   freezeWorker(
     root,
     path.join(root, "tests/coverage/portable.ts"),
