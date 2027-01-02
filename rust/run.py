@@ -13,6 +13,7 @@ import runpy
 from numbers_probes import probes
 from library_probes import library_probes
 from public_paths import probes as path_probes
+from collections_probes import probes as collection_probes
 import subprocess
 import sys
 import tempfile
@@ -63,7 +64,7 @@ def programs():
         ids = ['grammar/' + name for name in GRAMMAR.get(stem, '').split()]
         ids += ['api/core::' + name for name in LIBRARY.get(stem, '').split()]
         yield frontend['PROGRAMS'] / (stem + '.rs'), ids, None
-    for name, keys, body in (*probes(), *library_probes(), *path_probes()):
+    for name, keys, body in (*probes(), *library_probes(), *path_probes(), *collection_probes()):
         yield Path(name), keys, body
 
 
