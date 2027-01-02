@@ -26,7 +26,7 @@ function operations(
   receiver: string,
   item: string,
   key: string,
-  sequence = false
+  genericReceiver = false
 ) {
   const probe = (signature: string, call: string) =>
     test(`${prefix}.${signature}`, `${receiver}.${call}`);
@@ -74,7 +74,7 @@ function operations(
     `joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<${item},kotlin.CharSequence>?)`,
     join.slice(1)
   );
-  const result = sequence ? "T1" : "T0";
+  const result = genericReceiver ? "T1" : "T0";
   probe(`map(kotlin.Function1<${item},${result}>)`, `map { it == ${key} }${join}`);
   for (const method of ["fold", "runningFold"]) {
     probe(
@@ -312,3 +312,105 @@ property(`${chars}.indices`, `"abc".indices${join}`);
 test(`${chars}.repeat(kotlin.Int)`, '"ab".repeat(3)');
 test(`${str}.toCharArray()`, `"xyz".toCharArray()${join}`);
 test(`${str}.substring(kotlin.ranges.IntRange)`, '"abcdef".substring(2..4)');
+
+// asIterable fixes the static receiver so List overloads cannot take precedence.
+for (const [receiverType, suffix] of [
+  ["kotlin.Array<OUT T0>", ""],
+  ["kotlin.collections.Iterable<T0>", ".asIterable()"]
+]) {
+  const prefix = `collections.[${receiverType}]`;
+  const receiver = `arrayOf(3,2,1,3,1)${suffix}`;
+  operations(prefix, receiver, "T0", "2", true);
+  test(`${prefix}.single()`, `arrayOf(7)${suffix}.single()`);
+  for (const method of [
+    "count",
+    "first",
+    "last",
+    "firstOrNull",
+    "lastOrNull",
+    "minOrNull",
+    "maxOrNull"
+  ]) {
+    test(`${prefix}.${method}()`, `${receiver}.${method}()`);
+  }
+  test(`${prefix}.reversed()`, `${receiver}.reversed()${join}`);
+}
+
+for (const [type, value] of Object.entries(literals)) {
+  const receiver = `${type.toLowerCase()}ArrayOf(${[3, 1, 2, 1].map(value).join(",")})`;
+  const prefix = `collections.[kotlin.${type}Array]`;
+  test(
+    `${prefix}.mapIndexed(kotlin.Function2<kotlin.Int,kotlin.${type},T0>)`,
+    `${receiver}.mapIndexed { i, x -> if (x == ${value(1)}) i else -1 }${join}`
+  );
+  test(
+    `${prefix}.sortedBy(kotlin.Function1<kotlin.${type},T0?>)`,
+    `${receiver}.sortedBy { if (it == ${value(2)}) 0 else 1 }${join}`
+  );
+  for (const method of ["slice", "sliceArray"]) {
+    const indices = method === "slice" ? "Iterable" : "Collection";
+    test(
+      `${prefix}.${method}(kotlin.collections.${indices}<kotlin.Int>)`,
+      `${receiver}.${method}(listOf(2,0,2))${join}`
+    );
+  }
+}
+
+for (const type of ["Int", "Long", "Char"]) {
+  const literal = literals[type];
+  const range = `(${literal(1)}..${literal(3)})`;
+  const empty = `(${literal(3)}..${literal(1)})`;
+  const progression = `ranges.[kotlin.ranges.${type}Progression]`;
+  for (const method of ["first", "last", "firstOrNull", "lastOrNull"]) {
+    test(
+      `${progression}.${method}()`,
+      `${method.endsWith("OrNull") ? empty : range}.${method}()`
+    );
+  }
+  test(`${progression}.reversed()`, `${range}.reversed()${join}`);
+  test(
+    `ranges.${type}Range.contains(kotlin.${type})`,
+    `${range}.contains(${literal(2)})`
+  );
+  test(`ranges.${type}Range.isEmpty()`, `${empty}.isEmpty()`);
+}
+
+for (const method of ["map", "mapIndexed"]) {
+  const indexed = method === "mapIndexed";
+  const fn = indexed
+    ? "Function2<kotlin.Int,kotlin.Char,T0>"
+    : "Function1<kotlin.Char,T0>";
+  const body = indexed ? "i, c -> if (c == 'a') i else -1" : "it == 'a'";
+  test(`${chars}.${method}(kotlin.${fn})`, `"abca".${method} { ${body} }${join}`);
+}
+for (const method of ["fold", "runningFold"]) {
+  test(
+    `${chars}.${method}(T0,kotlin.Function2<T0,kotlin.Char,T0>)`,
+    `"abca".${method}(0) { n, c -> n + if (c == 'a') 2 else 1 }${method === "fold" ? "" : join}`
+  );
+}
+test(`${chars}.lines()`, `"one\\r\\ntwo\\nthree".lines()${join}`);
+test(`${chars}.chunked(kotlin.Int)`, `"abcdefg".chunked(3)${join}`);
+test(`${str}.slice(kotlin.ranges.IntRange)`, '"abcdef".slice(1..3)');
+test(
+  `${str}.slice(kotlin.collections.Iterable<kotlin.Int>)`,
+  '"abcdef".slice(listOf(4,0,4))'
+);
+test(
+  `${str}.startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)`,
+  '"abCde".startsWith("cd",2,true)'
+);
+for (const type of ["Int", "Long", "Short", "Byte"]) {
+  for (const suffix of ["", "OrNull"]) {
+    const method = `to${type}${suffix}`;
+    test(`${str}.${method}(kotlin.Int)`, `"2a".${method}(16)`);
+  }
+}
+for (const method of ["print", "println"]) {
+  library.push([`fun kotlin.io.${method}(kotlin.Any?)`, `${method}("hello")`]);
+  library.push([
+    `fun kotlin.io.${method}(kotlin.CharArray)`,
+    `${method}(charArrayOf('Z','X'))`
+  ]);
+}
+library.push(["fun kotlin.io.println()", "println()"]);

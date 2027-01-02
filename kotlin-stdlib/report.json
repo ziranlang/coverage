@@ -13,11 +13,11 @@
       ],
       "summary": {
         "features": 7199,
-        "tested_features": 1220,
-        "untested_features": 5979,
-        "cases": 1220,
-        "passed": 1220,
-        "failed": 0,
+        "tested_features": 1395,
+        "untested_features": 5804,
+        "cases": 1395,
+        "passed": 1382,
+        "failed": 13,
         "inventory_complete": false
       },
       "features": [
@@ -9007,25 +9007,25 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].any()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].any()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].asIterable()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].asIterable()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].asList()",
@@ -9037,7 +9037,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].asSequence()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].asSequence()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].associate(kotlin.Function1<T0,kotlin.Pair<T1,T2>>)",
@@ -9133,7 +9133,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].contains(T0)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].contains(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].contentDeepEquals(kotlin.Array<OUT T0>)",
@@ -9163,19 +9163,19 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].count()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].count()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].distinct()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].distinct()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].distinctBy(kotlin.Function1<T0,T1>)",
@@ -9187,7 +9187,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].drop(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].drop(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].dropLast(kotlin.Int)",
@@ -9205,13 +9205,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAt(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAt(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAtOrElse(kotlin.Int,kotlin.Function1<kotlin.Int,T0>)",
@@ -9223,13 +9223,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAtOrNull(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAtOrNull(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].filterIndexed(kotlin.Function2<kotlin.Int,T0,kotlin.Boolean>)",
@@ -9247,7 +9247,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].filterNotTo(T1,kotlin.Function1<T0,kotlin.Boolean>)",
@@ -9265,25 +9265,25 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].first()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].first()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstNotNullOf(kotlin.Function1<T0,T1?>)",
@@ -9301,13 +9301,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].flatMap(kotlin.Function1<T0,kotlin.collections.Iterable<T1>>)",
@@ -9361,7 +9361,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].foldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -9439,19 +9439,19 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOf(T0)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOf(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].intersect(kotlin.collections.Iterable<T0>)",
@@ -9481,43 +9481,43 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].last()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].last()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastIndexOf(T0)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastIndexOf(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].map(kotlin.Function1<T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].map(kotlin.Function1<T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].mapIndexed(kotlin.Function2<kotlin.Int,T0,T1>)",
@@ -9565,7 +9565,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].max()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].max()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].maxBy(kotlin.Function1<T0,T1>)",
@@ -9631,7 +9631,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].maxOrNull()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].maxOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].maxWith(java.util.Comparator<IN T0>)",
@@ -9649,7 +9649,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].min()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].min()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].minBy(kotlin.Function1<T0,T1>)",
@@ -9715,7 +9715,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].minOrNull()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].minOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].minWith(java.util.Comparator<IN T0>)",
@@ -9733,13 +9733,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].none()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].none()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].onEach(kotlin.Function1<T0,kotlin.Unit>)",
@@ -9787,13 +9787,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].reversed()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].reversed()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].runningFoldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -9817,25 +9817,25 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].single()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].single()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].slice(kotlin.collections.Iterable<kotlin.Int>)",
@@ -9901,7 +9901,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].sorted()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].sorted()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].sortedArrayWith(java.util.Comparator<IN T0>)",
@@ -9925,7 +9925,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].sortedDescending()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].sortedDescending()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].sortedWith(java.util.Comparator<IN T0>)",
@@ -9997,7 +9997,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].take(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].take(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].takeLast(kotlin.Int)",
@@ -10015,7 +10015,7 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].toCollection(T1)",
@@ -10033,13 +10033,13 @@
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].toList()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].toList()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].toMutableList()",
           "name": "fun kotlin.collections.[kotlin.Array<OUT T0>].toMutableList()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.Array<OUT T0>].toMutableSet()",
@@ -11011,7 +11011,7 @@
           "id": "fun kotlin.collections.[kotlin.BooleanArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Boolean,T0>)",
           "name": "fun kotlin.collections.[kotlin.BooleanArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Boolean,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.BooleanArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Boolean,T0>)",
@@ -11389,7 +11389,7 @@
           "id": "fun kotlin.collections.[kotlin.BooleanArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.BooleanArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.BooleanArray].slice(kotlin.ranges.IntRange)",
@@ -11401,7 +11401,7 @@
           "id": "fun kotlin.collections.[kotlin.BooleanArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.BooleanArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.BooleanArray].sliceArray(kotlin.ranges.IntRange)",
@@ -11413,7 +11413,7 @@
           "id": "fun kotlin.collections.[kotlin.BooleanArray].sortedBy(kotlin.Function1<kotlin.Boolean,T0?>)",
           "name": "fun kotlin.collections.[kotlin.BooleanArray].sortedBy(kotlin.Function1<kotlin.Boolean,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.BooleanArray].sortedByDescending(kotlin.Function1<kotlin.Boolean,T0?>)",
@@ -12115,7 +12115,7 @@
           "id": "fun kotlin.collections.[kotlin.ByteArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Byte,T0>)",
           "name": "fun kotlin.collections.[kotlin.ByteArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Byte,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ByteArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Byte,T0>)",
@@ -12517,7 +12517,7 @@
           "id": "fun kotlin.collections.[kotlin.ByteArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.ByteArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ByteArray].slice(kotlin.ranges.IntRange)",
@@ -12529,7 +12529,7 @@
           "id": "fun kotlin.collections.[kotlin.ByteArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.ByteArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ByteArray].sliceArray(kotlin.ranges.IntRange)",
@@ -12583,7 +12583,7 @@
           "id": "fun kotlin.collections.[kotlin.ByteArray].sortedBy(kotlin.Function1<kotlin.Byte,T0?>)",
           "name": "fun kotlin.collections.[kotlin.ByteArray].sortedBy(kotlin.Function1<kotlin.Byte,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ByteArray].sortedByDescending(kotlin.Function1<kotlin.Byte,T0?>)",
@@ -13297,7 +13297,7 @@
           "id": "fun kotlin.collections.[kotlin.CharArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "name": "fun kotlin.collections.[kotlin.CharArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.CharArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
@@ -13699,7 +13699,7 @@
           "id": "fun kotlin.collections.[kotlin.CharArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.CharArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.CharArray].slice(kotlin.ranges.IntRange)",
@@ -13711,7 +13711,7 @@
           "id": "fun kotlin.collections.[kotlin.CharArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.CharArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.CharArray].sliceArray(kotlin.ranges.IntRange)",
@@ -13765,7 +13765,7 @@
           "id": "fun kotlin.collections.[kotlin.CharArray].sortedBy(kotlin.Function1<kotlin.Char,T0?>)",
           "name": "fun kotlin.collections.[kotlin.CharArray].sortedBy(kotlin.Function1<kotlin.Char,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.CharArray].sortedByDescending(kotlin.Function1<kotlin.Char,T0?>)",
@@ -14467,7 +14467,7 @@
           "id": "fun kotlin.collections.[kotlin.DoubleArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Double,T0>)",
           "name": "fun kotlin.collections.[kotlin.DoubleArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Double,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.DoubleArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Double,T0>)",
@@ -14869,7 +14869,7 @@
           "id": "fun kotlin.collections.[kotlin.DoubleArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.DoubleArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.DoubleArray].slice(kotlin.ranges.IntRange)",
@@ -14881,7 +14881,7 @@
           "id": "fun kotlin.collections.[kotlin.DoubleArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.DoubleArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.DoubleArray].sliceArray(kotlin.ranges.IntRange)",
@@ -14935,7 +14935,7 @@
           "id": "fun kotlin.collections.[kotlin.DoubleArray].sortedBy(kotlin.Function1<kotlin.Double,T0?>)",
           "name": "fun kotlin.collections.[kotlin.DoubleArray].sortedBy(kotlin.Function1<kotlin.Double,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.DoubleArray].sortedByDescending(kotlin.Function1<kotlin.Double,T0?>)",
@@ -15643,7 +15643,7 @@
           "id": "fun kotlin.collections.[kotlin.FloatArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Float,T0>)",
           "name": "fun kotlin.collections.[kotlin.FloatArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Float,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.FloatArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Float,T0>)",
@@ -16045,7 +16045,7 @@
           "id": "fun kotlin.collections.[kotlin.FloatArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.FloatArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.FloatArray].slice(kotlin.ranges.IntRange)",
@@ -16057,7 +16057,7 @@
           "id": "fun kotlin.collections.[kotlin.FloatArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.FloatArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.FloatArray].sliceArray(kotlin.ranges.IntRange)",
@@ -16111,7 +16111,7 @@
           "id": "fun kotlin.collections.[kotlin.FloatArray].sortedBy(kotlin.Function1<kotlin.Float,T0?>)",
           "name": "fun kotlin.collections.[kotlin.FloatArray].sortedBy(kotlin.Function1<kotlin.Float,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.FloatArray].sortedByDescending(kotlin.Function1<kotlin.Float,T0?>)",
@@ -16825,7 +16825,7 @@
           "id": "fun kotlin.collections.[kotlin.IntArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Int,T0>)",
           "name": "fun kotlin.collections.[kotlin.IntArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Int,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.IntArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Int,T0>)",
@@ -17227,7 +17227,7 @@
           "id": "fun kotlin.collections.[kotlin.IntArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.IntArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.IntArray].slice(kotlin.ranges.IntRange)",
@@ -17239,7 +17239,7 @@
           "id": "fun kotlin.collections.[kotlin.IntArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.IntArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.IntArray].sliceArray(kotlin.ranges.IntRange)",
@@ -17293,7 +17293,7 @@
           "id": "fun kotlin.collections.[kotlin.IntArray].sortedBy(kotlin.Function1<kotlin.Int,T0?>)",
           "name": "fun kotlin.collections.[kotlin.IntArray].sortedBy(kotlin.Function1<kotlin.Int,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.IntArray].sortedByDescending(kotlin.Function1<kotlin.Int,T0?>)",
@@ -18013,7 +18013,7 @@
           "id": "fun kotlin.collections.[kotlin.LongArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Long,T0>)",
           "name": "fun kotlin.collections.[kotlin.LongArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Long,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.LongArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Long,T0>)",
@@ -18415,7 +18415,7 @@
           "id": "fun kotlin.collections.[kotlin.LongArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.LongArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.LongArray].slice(kotlin.ranges.IntRange)",
@@ -18427,7 +18427,7 @@
           "id": "fun kotlin.collections.[kotlin.LongArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.LongArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.LongArray].sliceArray(kotlin.ranges.IntRange)",
@@ -18481,7 +18481,7 @@
           "id": "fun kotlin.collections.[kotlin.LongArray].sortedBy(kotlin.Function1<kotlin.Long,T0?>)",
           "name": "fun kotlin.collections.[kotlin.LongArray].sortedBy(kotlin.Function1<kotlin.Long,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.LongArray].sortedByDescending(kotlin.Function1<kotlin.Long,T0?>)",
@@ -19201,7 +19201,7 @@
           "id": "fun kotlin.collections.[kotlin.ShortArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Short,T0>)",
           "name": "fun kotlin.collections.[kotlin.ShortArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Short,T0>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ShortArray].mapIndexedTo(T1,kotlin.Function2<kotlin.Int,kotlin.Short,T0>)",
@@ -19603,7 +19603,7 @@
           "id": "fun kotlin.collections.[kotlin.ShortArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.ShortArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ShortArray].slice(kotlin.ranges.IntRange)",
@@ -19615,7 +19615,7 @@
           "id": "fun kotlin.collections.[kotlin.ShortArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "name": "fun kotlin.collections.[kotlin.ShortArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ShortArray].sliceArray(kotlin.ranges.IntRange)",
@@ -19669,7 +19669,7 @@
           "id": "fun kotlin.collections.[kotlin.ShortArray].sortedBy(kotlin.Function1<kotlin.Short,T0?>)",
           "name": "fun kotlin.collections.[kotlin.ShortArray].sortedBy(kotlin.Function1<kotlin.Short,T0?>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ShortArray].sortedByDescending(kotlin.Function1<kotlin.Short,T0?>)",
@@ -24145,31 +24145,31 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asIterable()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asIterable()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asSequence()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asSequence()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].associate(kotlin.Function1<T0,kotlin.Pair<T1,T2>>)",
@@ -24235,25 +24235,25 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].contains(T0)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].contains(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].distinct()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].distinct()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].distinctBy(kotlin.Function1<T0,T1>)",
@@ -24265,19 +24265,19 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].drop(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].drop(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAt(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAt(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAtOrElse(kotlin.Int,kotlin.Function1<kotlin.Int,T0>)",
@@ -24289,13 +24289,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAtOrNull(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAtOrNull(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filterIndexed(kotlin.Function2<kotlin.Int,T0,kotlin.Boolean>)",
@@ -24313,7 +24313,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filterNotTo(T1,kotlin.Function1<T0,kotlin.Boolean>)",
@@ -24331,25 +24331,25 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstNotNullOf(kotlin.Function1<T0,T1?>)",
@@ -24367,13 +24367,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].flatMap(kotlin.Function1<T0,kotlin.collections.Iterable<T1>>)",
@@ -24427,7 +24427,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].foldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -24481,19 +24481,19 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOf(T0)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOf(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].intersect(kotlin.collections.Iterable<T0>)",
@@ -24511,43 +24511,43 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastIndexOf(T0)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastIndexOf(T0)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].map(kotlin.Function1<T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].map(kotlin.Function1<T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].mapIndexed(kotlin.Function2<kotlin.Int,T0,T1>)",
@@ -24595,7 +24595,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].max()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].max()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].maxBy(kotlin.Function1<T0,T1>)",
@@ -24661,7 +24661,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].maxOrNull()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].maxOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].maxWith(java.util.Comparator<IN T0>)",
@@ -24679,7 +24679,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].min()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].min()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].minBy(kotlin.Function1<T0,T1>)",
@@ -24745,7 +24745,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].minOrNull()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].minOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].minWith(java.util.Comparator<IN T0>)",
@@ -24793,13 +24793,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].partition(kotlin.Function1<T0,kotlin.Boolean>)",
@@ -24841,13 +24841,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].reversed()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].reversed()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].runningFoldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -24889,31 +24889,31 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sorted()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sorted()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sortedBy(kotlin.Function1<T0,T1?>)",
@@ -24931,7 +24931,7 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sortedDescending()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sortedDescending()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sortedWith(java.util.Comparator<IN T0>)",
@@ -25003,13 +25003,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].take(kotlin.Int)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].take(kotlin.Int)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toCollection(T1)",
@@ -25027,13 +25027,13 @@
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toList()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toList()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toMutableList()",
           "name": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toMutableList()",
           "category": "kotlin.collections",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toMutableSet()",
@@ -29707,7 +29707,7 @@
           "id": "fun kotlin.io.print(kotlin.Any?)",
           "name": "fun kotlin.io.print(kotlin.Any?)",
           "category": "kotlin.io",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.io.print(kotlin.Boolean)",
@@ -29731,7 +29731,7 @@
           "id": "fun kotlin.io.print(kotlin.CharArray)",
           "name": "fun kotlin.io.print(kotlin.CharArray)",
           "category": "kotlin.io",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.io.print(kotlin.Double)",
@@ -29767,13 +29767,13 @@
           "id": "fun kotlin.io.println()",
           "name": "fun kotlin.io.println()",
           "category": "kotlin.io",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.io.println(kotlin.Any?)",
           "name": "fun kotlin.io.println(kotlin.Any?)",
           "category": "kotlin.io",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.io.println(kotlin.Boolean)",
@@ -29797,7 +29797,7 @@
           "id": "fun kotlin.io.println(kotlin.CharArray)",
           "name": "fun kotlin.io.println(kotlin.CharArray)",
           "category": "kotlin.io",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.io.println(kotlin.Double)",
@@ -33421,7 +33421,7 @@
           "id": "fun kotlin.ranges.CharRange.contains(kotlin.Char)",
           "name": "fun kotlin.ranges.CharRange.contains(kotlin.Char)",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.CharRange.equals(kotlin.Any?)",
@@ -33439,7 +33439,7 @@
           "id": "fun kotlin.ranges.CharRange.isEmpty()",
           "name": "fun kotlin.ranges.CharRange.isEmpty()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.CharRange.toString()",
@@ -33517,7 +33517,7 @@
           "id": "fun kotlin.ranges.IntRange.contains(kotlin.Int)",
           "name": "fun kotlin.ranges.IntRange.contains(kotlin.Int)",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.IntRange.equals(kotlin.Any?)",
@@ -33535,7 +33535,7 @@
           "id": "fun kotlin.ranges.IntRange.isEmpty()",
           "name": "fun kotlin.ranges.IntRange.isEmpty()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.IntRange.toString()",
@@ -33583,7 +33583,7 @@
           "id": "fun kotlin.ranges.LongRange.contains(kotlin.Long)",
           "name": "fun kotlin.ranges.LongRange.contains(kotlin.Long)",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.LongRange.equals(kotlin.Any?)",
@@ -33601,7 +33601,7 @@
           "id": "fun kotlin.ranges.LongRange.isEmpty()",
           "name": "fun kotlin.ranges.LongRange.isEmpty()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.LongRange.toString()",
@@ -34291,31 +34291,31 @@
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].first()",
           "name": "fun kotlin.ranges.[kotlin.ranges.CharProgression].first()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].firstOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.CharProgression].firstOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].last()",
           "name": "fun kotlin.ranges.[kotlin.ranges.CharProgression].last()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].lastOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.CharProgression].lastOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].reversed()",
           "name": "fun kotlin.ranges.[kotlin.ranges.CharProgression].reversed()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.CharProgression].step(kotlin.Int)",
@@ -34537,31 +34537,31 @@
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].first()",
           "name": "fun kotlin.ranges.[kotlin.ranges.IntProgression].first()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].firstOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.IntProgression].firstOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].last()",
           "name": "fun kotlin.ranges.[kotlin.ranges.IntProgression].last()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].lastOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.IntProgression].lastOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].reversed()",
           "name": "fun kotlin.ranges.[kotlin.ranges.IntProgression].reversed()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.IntProgression].step(kotlin.Int)",
@@ -34621,31 +34621,31 @@
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].first()",
           "name": "fun kotlin.ranges.[kotlin.ranges.LongProgression].first()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].firstOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.LongProgression].firstOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].last()",
           "name": "fun kotlin.ranges.[kotlin.ranges.LongProgression].last()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].lastOrNull()",
           "name": "fun kotlin.ranges.[kotlin.ranges.LongProgression].lastOrNull()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].reversed()",
           "name": "fun kotlin.ranges.[kotlin.ranges.LongProgression].reversed()",
           "category": "kotlin.ranges",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.ranges.[kotlin.ranges.LongProgression].step(kotlin.Long)",
@@ -38761,7 +38761,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int,kotlin.Function1<kotlin.CharSequence,T0>)",
@@ -39001,7 +39001,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].fold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
           "name": "fun kotlin.text.[kotlin.CharSequence].fold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].foldIndexed(T0,kotlin.Function3<kotlin.Int,T0,kotlin.Char,T0>)",
@@ -39205,19 +39205,19 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].lines()",
           "name": "fun kotlin.text.[kotlin.CharSequence].lines()",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].map(kotlin.Function1<kotlin.Char,T0>)",
           "name": "fun kotlin.text.[kotlin.CharSequence].map(kotlin.Function1<kotlin.Char,T0>)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "name": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].mapIndexedNotNull(kotlin.Function2<kotlin.Int,kotlin.Char,T0?>)",
@@ -39619,7 +39619,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].runningFold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
           "name": "fun kotlin.text.[kotlin.CharSequence].runningFold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].runningFoldIndexed(T0,kotlin.Function3<kotlin.Int,T0,kotlin.Char,T0>)",
@@ -40663,13 +40663,13 @@
           "id": "fun kotlin.text.[kotlin.String].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "name": "fun kotlin.text.[kotlin.String].slice(kotlin.collections.Iterable<kotlin.Int>)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].slice(kotlin.ranges.IntRange)",
           "name": "fun kotlin.text.[kotlin.String].slice(kotlin.ranges.IntRange)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Boolean)",
@@ -40681,7 +40681,7 @@
           "id": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
           "name": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].subSequence(kotlin.Int,kotlin.Int)",
@@ -40849,7 +40849,7 @@
           "id": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toByteArray(java.nio.charset.Charset)",
@@ -40867,7 +40867,7 @@
           "id": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toCharArray()",
@@ -40921,7 +40921,7 @@
           "id": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toIntOrNull()",
@@ -40933,7 +40933,7 @@
           "id": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLong()",
@@ -40945,7 +40945,7 @@
           "id": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLongOrNull()",
@@ -40957,7 +40957,7 @@
           "id": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toLowerCase()",
@@ -41005,7 +41005,7 @@
           "id": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toShortOrNull()",
@@ -41017,7 +41017,7 @@
           "id": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
           "name": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
           "category": "kotlin.text",
-          "status": "untested"
+          "status": "fail"
         },
         {
           "id": "fun kotlin.text.[kotlin.String].toUByte()",
@@ -59076,24 +59076,2282 @@
           "feature": "fun kotlin.text.[kotlin.String].substring(kotlin.ranges.IntRange)",
           "statement": "println(\"abcdef\".substring(2..4))",
           "expected": "cde\n"
+        },
+        {
+          "id": "probe1220/1220",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].any()",
+          "statement": "println(arrayOf(3,2,1,3,1).any())",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1221/1221",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].none()",
+          "statement": "println(arrayOf(3,2,1,3,1).none())",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1222/1222",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).singleOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1223/1223",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).all { it == 2 })",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1224/1224",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).any { it == 2 })",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1225/1225",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).none { it == 2 })",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1226/1226",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).count { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1227/1227",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).first { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1228/1228",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).firstOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1229/1229",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).last { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1230/1230",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).lastOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1231/1231",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).find { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1232/1232",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).findLast { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1233/1233",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).indexOfFirst { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1234/1234",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).indexOfLast { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1235/1235",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).single { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1236/1236",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).singleOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1237/1237",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).filter { it != 2 }.joinToString(\"|\"))",
+          "expected": "3|1|3|1\n"
+        },
+        {
+          "id": "probe1238/1238",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).filterNot { it != 2 }.joinToString(\"|\"))",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1239/1239",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).takeWhile { it != 2 }.joinToString(\"|\"))",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1240/1240",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).dropWhile { it != 2 }.joinToString(\"|\"))",
+          "expected": "2|1|3|1\n"
+        },
+        {
+          "id": "probe1241/1241",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].take(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).take(2).joinToString(\"|\"))",
+          "expected": "3|2\n"
+        },
+        {
+          "id": "probe1242/1242",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].drop(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).drop(2).joinToString(\"|\"))",
+          "expected": "1|3|1\n"
+        },
+        {
+          "id": "probe1243/1243",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAt(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).elementAt(1))",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1244/1244",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].elementAtOrNull(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).elementAtOrNull(9))",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1245/1245",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].distinct()",
+          "statement": "println(arrayOf(3,2,1,3,1).distinct().joinToString(\"|\"))",
+          "expected": "3|2|1\n"
+        },
+        {
+          "id": "probe1246/1246",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].toList()",
+          "statement": "println(arrayOf(3,2,1,3,1).toList().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1247/1247",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].toMutableList()",
+          "statement": "println(arrayOf(3,2,1,3,1).toMutableList().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1248/1248",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].asIterable()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1249/1249",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].asSequence()",
+          "statement": "println(arrayOf(3,2,1,3,1).asSequence().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1250/1250",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
+          "statement": "println(arrayOf(3,2,1,3,1).joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1251/1251",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].map(kotlin.Function1<T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).map { it == 2 }.joinToString(\"|\"))",
+          "expected": "false|true|false|false|false\n"
+        },
+        {
+          "id": "probe1252/1252",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).fold(0) { acc, v -> acc + if (v == 2) 3 else 1 })",
+          "expected": "7\n"
+        },
+        {
+          "id": "probe1253/1253",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).runningFold(0) { acc, v -> acc + if (v == 2) 3 else 1 }.joinToString(\"|\"))",
+          "expected": "0|1|4|5|6|7\n"
+        },
+        {
+          "id": "probe1254/1254",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].contains(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).contains(2))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1255/1255",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].indexOf(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).indexOf(2))",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1256/1256",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastIndexOf(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).lastIndexOf(2))",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1257/1257",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].max()",
+          "statement": "println(arrayOf(3,2,1,3,1).max())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1258/1258",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].min()",
+          "statement": "println(arrayOf(3,2,1,3,1).min())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1259/1259",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].sorted()",
+          "statement": "println(arrayOf(3,2,1,3,1).sorted().joinToString(\"|\"))",
+          "expected": "1|1|2|3|3\n"
+        },
+        {
+          "id": "probe1260/1260",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].sortedDescending()",
+          "statement": "println(arrayOf(3,2,1,3,1).sortedDescending().joinToString(\"|\"))",
+          "expected": "3|3|2|1|1\n"
+        },
+        {
+          "id": "probe1261/1261",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].single()",
+          "statement": "println(arrayOf(7).single())",
+          "expected": "7\n"
+        },
+        {
+          "id": "probe1262/1262",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].count()",
+          "statement": "println(arrayOf(3,2,1,3,1).count())",
+          "expected": "5\n"
+        },
+        {
+          "id": "probe1263/1263",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].first()",
+          "statement": "println(arrayOf(3,2,1,3,1).first())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1264/1264",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].last()",
+          "statement": "println(arrayOf(3,2,1,3,1).last())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1265/1265",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].firstOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).firstOrNull())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1266/1266",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].lastOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).lastOrNull())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1267/1267",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].minOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).minOrNull())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1268/1268",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].maxOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).maxOrNull())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1269/1269",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.Array<OUT T0>].reversed()",
+          "statement": "println(arrayOf(3,2,1,3,1).reversed().joinToString(\"|\"))",
+          "expected": "1|3|1|2|3\n"
+        },
+        {
+          "id": "probe1270/1270",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().any())",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1271/1271",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().none())",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1272/1272",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().singleOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1273/1273",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().all { it == 2 })",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1274/1274",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().any { it == 2 })",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1275/1275",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().none { it == 2 })",
+          "expected": "false\n"
+        },
+        {
+          "id": "probe1276/1276",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().count { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1277/1277",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().first { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1278/1278",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().firstOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1279/1279",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().last { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1280/1280",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().lastOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1281/1281",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().find { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1282/1282",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().findLast { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1283/1283",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().indexOfFirst { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1284/1284",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().indexOfLast { it == 2 })",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1285/1285",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().single { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1286/1286",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().singleOrNull { it == 2 })",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1287/1287",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().filter { it != 2 }.joinToString(\"|\"))",
+          "expected": "3|1|3|1\n"
+        },
+        {
+          "id": "probe1288/1288",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().filterNot { it != 2 }.joinToString(\"|\"))",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1289/1289",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().takeWhile { it != 2 }.joinToString(\"|\"))",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1290/1290",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().dropWhile { it != 2 }.joinToString(\"|\"))",
+          "expected": "2|1|3|1\n"
+        },
+        {
+          "id": "probe1291/1291",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].take(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().take(2).joinToString(\"|\"))",
+          "expected": "3|2\n"
+        },
+        {
+          "id": "probe1292/1292",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].drop(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().drop(2).joinToString(\"|\"))",
+          "expected": "1|3|1\n"
+        },
+        {
+          "id": "probe1293/1293",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAt(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().elementAt(1))",
+          "expected": "2\n"
+        },
+        {
+          "id": "probe1294/1294",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].elementAtOrNull(kotlin.Int)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().elementAtOrNull(9))",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1295/1295",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].distinct()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().distinct().joinToString(\"|\"))",
+          "expected": "3|2|1\n"
+        },
+        {
+          "id": "probe1296/1296",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toList()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().toList().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1297/1297",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].toMutableList()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().toMutableList().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1298/1298",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asIterable()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().asIterable().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1299/1299",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].asSequence()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().asSequence().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1300/1300",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().joinToString(\"|\"))",
+          "expected": "3|2|1|3|1\n"
+        },
+        {
+          "id": "probe1301/1301",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].map(kotlin.Function1<T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().map { it == 2 }.joinToString(\"|\"))",
+          "expected": "false|true|false|false|false\n"
+        },
+        {
+          "id": "probe1302/1302",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().fold(0) { acc, v -> acc + if (v == 2) 3 else 1 })",
+          "expected": "7\n"
+        },
+        {
+          "id": "probe1303/1303",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().runningFold(0) { acc, v -> acc + if (v == 2) 3 else 1 }.joinToString(\"|\"))",
+          "expected": "0|1|4|5|6|7\n"
+        },
+        {
+          "id": "probe1304/1304",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].contains(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().contains(2))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1305/1305",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].indexOf(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().indexOf(2))",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1306/1306",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastIndexOf(T0)",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().lastIndexOf(2))",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1307/1307",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].max()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().max())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1308/1308",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].min()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().min())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1309/1309",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sorted()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().sorted().joinToString(\"|\"))",
+          "expected": "1|1|2|3|3\n"
+        },
+        {
+          "id": "probe1310/1310",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].sortedDescending()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().sortedDescending().joinToString(\"|\"))",
+          "expected": "3|3|2|1|1\n"
+        },
+        {
+          "id": "probe1311/1311",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].single()",
+          "statement": "println(arrayOf(7).asIterable().single())",
+          "expected": "7\n"
+        },
+        {
+          "id": "probe1312/1312",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].count()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().count())",
+          "expected": "5\n"
+        },
+        {
+          "id": "probe1313/1313",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].first()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().first())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1314/1314",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].last()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().last())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1315/1315",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].firstOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().firstOrNull())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1316/1316",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].lastOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().lastOrNull())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1317/1317",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].minOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().minOrNull())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1318/1318",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].maxOrNull()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().maxOrNull())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1319/1319",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.collections.Iterable<T0>].reversed()",
+          "statement": "println(arrayOf(3,2,1,3,1).asIterable().reversed().joinToString(\"|\"))",
+          "expected": "1|3|1|2|3\n"
+        },
+        {
+          "id": "probe1320/1320",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.IntArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Int,T0>)",
+          "statement": "println(intArrayOf(3,1,2,1).mapIndexed { i, x -> if (x == 1) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1321/1321",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.IntArray].sortedBy(kotlin.Function1<kotlin.Int,T0?>)",
+          "statement": "println(intArrayOf(3,1,2,1).sortedBy { if (it == 2) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2|3|1|1\n"
+        },
+        {
+          "id": "probe1322/1322",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.IntArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(intArrayOf(3,1,2,1).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1323/1323",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.IntArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(intArrayOf(3,1,2,1).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1324/1324",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.LongArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Long,T0>)",
+          "statement": "println(longArrayOf(3L,1L,2L,1L).mapIndexed { i, x -> if (x == 1L) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1325/1325",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.LongArray].sortedBy(kotlin.Function1<kotlin.Long,T0?>)",
+          "statement": "println(longArrayOf(3L,1L,2L,1L).sortedBy { if (it == 2L) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2|3|1|1\n"
+        },
+        {
+          "id": "probe1326/1326",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.LongArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(longArrayOf(3L,1L,2L,1L).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1327/1327",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.LongArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(longArrayOf(3L,1L,2L,1L).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1328/1328",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ByteArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Byte,T0>)",
+          "statement": "println(byteArrayOf(3.toByte(),1.toByte(),2.toByte(),1.toByte()).mapIndexed { i, x -> if (x == 1.toByte()) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1329/1329",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ByteArray].sortedBy(kotlin.Function1<kotlin.Byte,T0?>)",
+          "statement": "println(byteArrayOf(3.toByte(),1.toByte(),2.toByte(),1.toByte()).sortedBy { if (it == 2.toByte()) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2|3|1|1\n"
+        },
+        {
+          "id": "probe1330/1330",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ByteArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(byteArrayOf(3.toByte(),1.toByte(),2.toByte(),1.toByte()).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1331/1331",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ByteArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(byteArrayOf(3.toByte(),1.toByte(),2.toByte(),1.toByte()).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1332/1332",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ShortArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Short,T0>)",
+          "statement": "println(shortArrayOf(3.toShort(),1.toShort(),2.toShort(),1.toShort()).mapIndexed { i, x -> if (x == 1.toShort()) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1333/1333",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ShortArray].sortedBy(kotlin.Function1<kotlin.Short,T0?>)",
+          "statement": "println(shortArrayOf(3.toShort(),1.toShort(),2.toShort(),1.toShort()).sortedBy { if (it == 2.toShort()) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2|3|1|1\n"
+        },
+        {
+          "id": "probe1334/1334",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ShortArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(shortArrayOf(3.toShort(),1.toShort(),2.toShort(),1.toShort()).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1335/1335",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.ShortArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(shortArrayOf(3.toShort(),1.toShort(),2.toShort(),1.toShort()).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2|3|2\n"
+        },
+        {
+          "id": "probe1336/1336",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.FloatArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Float,T0>)",
+          "statement": "println(floatArrayOf(3.5f,1.5f,2.5f,1.5f).mapIndexed { i, x -> if (x == 1.5f) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1337/1337",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.FloatArray].sortedBy(kotlin.Function1<kotlin.Float,T0?>)",
+          "statement": "println(floatArrayOf(3.5f,1.5f,2.5f,1.5f).sortedBy { if (it == 2.5f) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2.5|3.5|1.5|1.5\n"
+        },
+        {
+          "id": "probe1338/1338",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.FloatArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(floatArrayOf(3.5f,1.5f,2.5f,1.5f).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2.5|3.5|2.5\n"
+        },
+        {
+          "id": "probe1339/1339",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.FloatArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(floatArrayOf(3.5f,1.5f,2.5f,1.5f).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2.5|3.5|2.5\n"
+        },
+        {
+          "id": "probe1340/1340",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.DoubleArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Double,T0>)",
+          "statement": "println(doubleArrayOf(3.5,1.5,2.5,1.5).mapIndexed { i, x -> if (x == 1.5) i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1341/1341",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.DoubleArray].sortedBy(kotlin.Function1<kotlin.Double,T0?>)",
+          "statement": "println(doubleArrayOf(3.5,1.5,2.5,1.5).sortedBy { if (it == 2.5) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "2.5|3.5|1.5|1.5\n"
+        },
+        {
+          "id": "probe1342/1342",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.DoubleArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(doubleArrayOf(3.5,1.5,2.5,1.5).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2.5|3.5|2.5\n"
+        },
+        {
+          "id": "probe1343/1343",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.DoubleArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(doubleArrayOf(3.5,1.5,2.5,1.5).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "2.5|3.5|2.5\n"
+        },
+        {
+          "id": "probe1344/1344",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.BooleanArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Boolean,T0>)",
+          "statement": "println(booleanArrayOf(false,false,true,false).mapIndexed { i, x -> if (x == false) i else -1 }.joinToString(\"|\"))",
+          "expected": "0|1|-1|3\n"
+        },
+        {
+          "id": "probe1345/1345",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.BooleanArray].sortedBy(kotlin.Function1<kotlin.Boolean,T0?>)",
+          "statement": "println(booleanArrayOf(false,false,true,false).sortedBy { if (it == true) 0 else 1 }.joinToString(\"|\"))",
+          "expected": "true|false|false|false\n"
+        },
+        {
+          "id": "probe1346/1346",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.BooleanArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(booleanArrayOf(false,false,true,false).slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "true|false|true\n"
+        },
+        {
+          "id": "probe1347/1347",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.BooleanArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(booleanArrayOf(false,false,true,false).sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "true|false|true\n"
+        },
+        {
+          "id": "probe1348/1348",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.CharArray].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
+          "statement": "println(charArrayOf('d','b','c','b').mapIndexed { i, x -> if (x == 'b') i else -1 }.joinToString(\"|\"))",
+          "expected": "-1|1|-1|3\n"
+        },
+        {
+          "id": "probe1349/1349",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.CharArray].sortedBy(kotlin.Function1<kotlin.Char,T0?>)",
+          "statement": "println(charArrayOf('d','b','c','b').sortedBy { if (it == 'c') 0 else 1 }.joinToString(\"|\"))",
+          "expected": "c|d|b|b\n"
+        },
+        {
+          "id": "probe1350/1350",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.CharArray].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(charArrayOf('d','b','c','b').slice(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "c|d|c\n"
+        },
+        {
+          "id": "probe1351/1351",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.collections.[kotlin.CharArray].sliceArray(kotlin.collections.Collection<kotlin.Int>)",
+          "statement": "println(charArrayOf('d','b','c','b').sliceArray(listOf(2,0,2)).joinToString(\"|\"))",
+          "expected": "c|d|c\n"
+        },
+        {
+          "id": "probe1352/1352",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.IntProgression].first()",
+          "statement": "println((1..3).first())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1353/1353",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.IntProgression].last()",
+          "statement": "println((1..3).last())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1354/1354",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.IntProgression].firstOrNull()",
+          "statement": "println((3..1).firstOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1355/1355",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.IntProgression].lastOrNull()",
+          "statement": "println((3..1).lastOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1356/1356",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.IntProgression].reversed()",
+          "statement": "println((1..3).reversed().joinToString(\"|\"))",
+          "expected": "3|2|1\n"
+        },
+        {
+          "id": "probe1357/1357",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.IntRange.contains(kotlin.Int)",
+          "statement": "println((1..3).contains(2))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1358/1358",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.IntRange.isEmpty()",
+          "statement": "println((3..1).isEmpty())",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1359/1359",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.LongProgression].first()",
+          "statement": "println((1L..3L).first())",
+          "expected": "1\n"
+        },
+        {
+          "id": "probe1360/1360",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.LongProgression].last()",
+          "statement": "println((1L..3L).last())",
+          "expected": "3\n"
+        },
+        {
+          "id": "probe1361/1361",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.LongProgression].firstOrNull()",
+          "statement": "println((3L..1L).firstOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1362/1362",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.LongProgression].lastOrNull()",
+          "statement": "println((3L..1L).lastOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1363/1363",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.LongProgression].reversed()",
+          "statement": "println((1L..3L).reversed().joinToString(\"|\"))",
+          "expected": "3|2|1\n"
+        },
+        {
+          "id": "probe1364/1364",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.LongRange.contains(kotlin.Long)",
+          "statement": "println((1L..3L).contains(2L))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1365/1365",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.LongRange.isEmpty()",
+          "statement": "println((3L..1L).isEmpty())",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1366/1366",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.CharProgression].first()",
+          "statement": "println(('b'..'d').first())",
+          "expected": "b\n"
+        },
+        {
+          "id": "probe1367/1367",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.CharProgression].last()",
+          "statement": "println(('b'..'d').last())",
+          "expected": "d\n"
+        },
+        {
+          "id": "probe1368/1368",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.CharProgression].firstOrNull()",
+          "statement": "println(('d'..'b').firstOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1369/1369",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.CharProgression].lastOrNull()",
+          "statement": "println(('d'..'b').lastOrNull())",
+          "expected": "null\n"
+        },
+        {
+          "id": "probe1370/1370",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.[kotlin.ranges.CharProgression].reversed()",
+          "statement": "println(('b'..'d').reversed().joinToString(\"|\"))",
+          "expected": "d|c|b\n"
+        },
+        {
+          "id": "probe1371/1371",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.CharRange.contains(kotlin.Char)",
+          "statement": "println(('b'..'d').contains('c'))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1372/1372",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.ranges.CharRange.isEmpty()",
+          "statement": "println(('d'..'b').isEmpty())",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1373/1373",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.CharSequence].map(kotlin.Function1<kotlin.Char,T0>)",
+          "statement": "println(\"abca\".map { it == 'a' }.joinToString(\"|\"))",
+          "expected": "true|false|false|true\n"
+        },
+        {
+          "id": "probe1374/1374",
+          "status": "fail",
+          "backends": {
+            "compile": "pass",
+            "zx": "fail",
+            "portable": "fail",
+            "native": "fail"
+          },
+          "detail": "zx: Error: Command failed: <scratch>/ziran-run <scratch>/probe1374.zx\nziran: TypeError: unsupported method\nstack traceback:\n\tprobe1374: in <lambda> (ZX function 54)\n\tprobe1374: in main (ZX function 47)\n\nportable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1374.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nTypeError: Function.prototype.apply was called on undefined, which is a undefined and not a function\nstack traceback:\n    at <lambda> (probe1374, ZX function 54)\n    at main (probe1374, ZX functi\nnative: Error: Command failed: <scratch>/program\nziran: TypeError: unsupported method\nstack traceback:\n\tprobe1374: in <lambda> (ZX function 54)\n\tprobe1374: in main (ZX function 47)\n",
+          "feature": "fun kotlin.text.[kotlin.CharSequence].mapIndexed(kotlin.Function2<kotlin.Int,kotlin.Char,T0>)",
+          "statement": "println(\"abca\".mapIndexed { i, c -> if (c == 'a') i else -1 }.joinToString(\"|\"))",
+          "expected": "0|-1|-1|3\n"
+        },
+        {
+          "id": "probe1375/1375",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.CharSequence].fold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
+          "statement": "println(\"abca\".fold(0) { n, c -> n + if (c == 'a') 2 else 1 })",
+          "expected": "6\n"
+        },
+        {
+          "id": "probe1376/1376",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.CharSequence].runningFold(T0,kotlin.Function2<T0,kotlin.Char,T0>)",
+          "statement": "println(\"abca\".runningFold(0) { n, c -> n + if (c == 'a') 2 else 1 }.joinToString(\"|\"))",
+          "expected": "0|2|3|4|6\n"
+        },
+        {
+          "id": "probe1377/1377",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.CharSequence].lines()",
+          "statement": "println(\"one\\r\\ntwo\\nthree\".lines().joinToString(\"|\"))",
+          "expected": "one|two|three\n"
+        },
+        {
+          "id": "probe1378/1378",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1378.kt -o <scratch>/probe1378.zx\n<scratch>/probe1378.kt:13:230: TS2345: argument is not assignable to the parameter\n",
+          "feature": "fun kotlin.text.[kotlin.CharSequence].chunked(kotlin.Int)",
+          "statement": "println(\"abcdefg\".chunked(3).joinToString(\"|\"))",
+          "expected": "abc|def|g\n"
+        },
+        {
+          "id": "probe1379/1379",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.String].slice(kotlin.ranges.IntRange)",
+          "statement": "println(\"abcdef\".slice(1..3))",
+          "expected": "bcd\n"
+        },
+        {
+          "id": "probe1380/1380",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.text.[kotlin.String].slice(kotlin.collections.Iterable<kotlin.Int>)",
+          "statement": "println(\"abcdef\".slice(listOf(4,0,4)))",
+          "expected": "eae\n"
+        },
+        {
+          "id": "probe1381/1381",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1381.kt -o <scratch>/probe1381.zx\n<scratch>/probe1381.kt:4:34: TS2554: invalid argument count for startsWith\n",
+          "feature": "fun kotlin.text.[kotlin.String].startsWith(kotlin.String,kotlin.Int,kotlin.Boolean)",
+          "statement": "println(\"abCde\".startsWith(\"cd\",2,true))",
+          "expected": "true\n"
+        },
+        {
+          "id": "probe1382/1382",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1382.kt -o <scratch>/probe1382.zx\n<scratch>/probe1382.kt:4:39: TS2339: property toInt does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toInt(kotlin.Int)",
+          "statement": "println(\"2a\".toInt(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1383/1383",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1383.kt -o <scratch>/probe1383.zx\n<scratch>/probe1383.kt:4:39: TS2339: property toIntOrNull does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toIntOrNull(kotlin.Int)",
+          "statement": "println(\"2a\".toIntOrNull(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1384/1384",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1384.kt -o <scratch>/probe1384.zx\n<scratch>/probe1384.kt:4:39: TS2339: property toLong does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toLong(kotlin.Int)",
+          "statement": "println(\"2a\".toLong(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1385/1385",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1385.kt -o <scratch>/probe1385.zx\n<scratch>/probe1385.kt:4:39: TS2339: property toLongOrNull does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toLongOrNull(kotlin.Int)",
+          "statement": "println(\"2a\".toLongOrNull(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1386/1386",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1386.kt -o <scratch>/probe1386.zx\n<scratch>/probe1386.kt:4:39: TS2339: property toShort does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toShort(kotlin.Int)",
+          "statement": "println(\"2a\".toShort(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1387/1387",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1387.kt -o <scratch>/probe1387.zx\n<scratch>/probe1387.kt:4:39: TS2339: property toShortOrNull does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toShortOrNull(kotlin.Int)",
+          "statement": "println(\"2a\".toShortOrNull(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1388/1388",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1388.kt -o <scratch>/probe1388.zx\n<scratch>/probe1388.kt:4:39: TS2339: property toByte does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toByte(kotlin.Int)",
+          "statement": "println(\"2a\".toByte(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1389/1389",
+          "status": "fail",
+          "backends": {
+            "compile": "fail"
+          },
+          "detail": "compile: Error: Command failed: <scratch>/ziran-compile source <scratch>/probe1389.kt -o <scratch>/probe1389.zx\n<scratch>/probe1389.kt:4:39: TS2339: property toByteOrNull does not exist on this type\n",
+          "feature": "fun kotlin.text.[kotlin.String].toByteOrNull(kotlin.Int)",
+          "statement": "println(\"2a\".toByteOrNull(16))",
+          "expected": "42\n"
+        },
+        {
+          "id": "probe1390/1390",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.io.print(kotlin.Any?)",
+          "statement": "print(\"hello\")",
+          "expected": "hello"
+        },
+        {
+          "id": "probe1391/1391",
+          "status": "fail",
+          "backends": {
+            "compile": "pass",
+            "zx": "fail",
+            "portable": "fail",
+            "native": "fail"
+          },
+          "detail": "zx: Error: expected \"ZX\", received \"Z,X\"\nportable: Error: expected \"ZX\", received \"Z,X\"\nnative: Error: expected \"ZX\", received \"Z,X\"",
+          "feature": "fun kotlin.io.print(kotlin.CharArray)",
+          "statement": "print(charArrayOf('Z','X'))",
+          "expected": "ZX"
+        },
+        {
+          "id": "probe1392/1392",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.io.println(kotlin.Any?)",
+          "statement": "println(\"hello\")",
+          "expected": "hello\n"
+        },
+        {
+          "id": "probe1393/1393",
+          "status": "fail",
+          "backends": {
+            "compile": "pass",
+            "zx": "fail",
+            "portable": "fail",
+            "native": "fail"
+          },
+          "detail": "zx: Error: expected \"ZX\\n\", received \"Z,X\\n\"\nportable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1393.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: conversion to string requires a primitive value\nstack traceback:\n    at $kPrintln (probe1393, ZX function 40)\n    at main (probe1393, ZX function 41)\n\nNode.js v22.24.0\n\nnative: Error: expected \"ZX\\n\", received \"Z,X\\n\"",
+          "feature": "fun kotlin.io.println(kotlin.CharArray)",
+          "statement": "println(charArrayOf('Z','X'))",
+          "expected": "ZX\n"
+        },
+        {
+          "id": "probe1394/1394",
+          "status": "pass",
+          "backends": {
+            "compile": "pass",
+            "zx": "pass",
+            "portable": "pass",
+            "native": "pass"
+          },
+          "feature": "fun kotlin.io.println()",
+          "statement": "println()",
+          "expected": "\n"
         }
       ],
       "measurement": {
-        "frozen_imports_sha256": "2a4bb3c3517da5d705f1ecaf6267c4206733e13ca037ecf8cab8e7a0a6107708",
-        "capture_sha256": "6de443db439414d8865d4b460fa6d7e1249757b5eb5d06b6fa68c8d2587ce845",
+        "frozen_imports_sha256": "b20672b8e5aa467dc8f0fd5a324674a3f8c48b8f30b7227bdf42475ef12a5978",
+        "capture_sha256": "b74db7daa0b838487723d464e7176b60f0941a083c46d5e3d6edfe30accc3654",
         "artifacts": {
-          "compiler": "93d2d3ed738487dd8a28ed6d8ffe0cc26194f3b25241d63107445ee50793495f",
-          "runner": "6d0923f19e78450e8dcdab9b8e4182d9efe6be99f49cf13fba8fa14e1d937fd3",
+          "compiler": "b197c08422a3bed2e0d40782f21cd7696abe76135f4f34bc1dae79c0540bb3d3",
+          "runner": "7563603367326fef53c83c5130834b8dd357823362365b234d72a4bff15b602f",
           "worker": "584a58d6954d211ebfd631c56a26a4bbde1394cff78f325ae97baba8a30a954b",
-          "native_runtime": "029ccc1b2b28453f168078a90939d354139639cd4f67cd33badbb93d977542ec",
-          "native_headers": "fcf4496397389802adf6a928c73264ab1e2081b301af465b4517d99e3258535c",
-          "reference": "c8b02f9f3014c1d864ffa320a2e01fdd47b079428e681e23d12eae265aa09e04"
+          "native_runtime": "bace017770f59159eda43f080d1c02610f5c221d7dec71c1dbb518f6ff7eee2b",
+          "native_headers": "f53695f4c64310b1eb462070c90382adc0da5a6040a1fdca0a366d5b23b0623a",
+          "reference": "123e1ca008cfeb56a63ed23d31e63783900aef3898be45a2b19aab3fe97d07eb"
         },
         "validated_before_and_after_freeze": true,
         "artifacts_stable": true,
         "imports_stable": true,
-        "measured_at": "2027-01-02T03:45:02.080Z",
-        "probes_sha256": "7fd35375a48ca93333aaf2acc70934e9c7b6968117765af2e242ffaa6c8e2c2d"
+        "measured_at": "2027-01-02T04:42:36.896Z",
+        "probes_sha256": "d77938f5a697043a38712b2b62c4cb696935910c45d9b66a2c61b95bd9284a1a"
       }
     }
   ]
