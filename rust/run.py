@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import runpy
+from numbers_probes import probes
 import subprocess
 import sys
 import tempfile
@@ -54,9 +55,9 @@ def programs():
     for stem in sorted(GRAMMAR.keys() | LIBRARY.keys()):
         ids = ['grammar/' + name for name in GRAMMAR.get(stem, '').split()]
         ids += ['api/core::' + name for name in LIBRARY.get(stem, '').split()]
-        yield frontend['PROGRAMS'] / (stem + '.rs'), ids
-    for source in sorted((HERE / 'programs').glob('*.rs')):
-        yield source, ['api/core::' + name for name in source.read_text().splitlines()[0].removeprefix('// ').split()]
+        yield frontend['PROGRAMS'] / (stem + '.rs'), ids, None
+    for name, keys, body in probes():
+        yield Path(name), keys, body
 
 
 def compare(source, folder):
@@ -105,13 +106,16 @@ def main():
         raise ValueError('Rust 1.95.0 required')
     inventory = validation.score_inventory('rust')
     known = {f['id'] for f in inventory['features']}
-    missing = {key for _, keys in programs() for key in keys} - known
+    missing = {key for _, keys, _ in programs() for key in keys} - known
     if missing:
         raise ValueError(missing)
     baseline = capture('rust')
     rows = []
-    for source, keys in programs():
+    for source, keys, body in programs():
         with tempfile.TemporaryDirectory() as tmp:
+            if body:
+                source = Path(tmp) / source
+                source.write_text(body)
             outcome = compare(source, Path(tmp))
         rows.extend(dict(id=source.name + '/' + key, feature=key, **outcome) for key in keys)
     counts = Counter(r['status'] for r in rows)
