@@ -20,19 +20,24 @@ test("page builds use the measured runtime and reject later damage to it", (t) =
   const provider = "tools/apps/service/apps/web.ts";
   fs.mkdirSync(path.join(root, path.dirname(provider)), { recursive: true });
   fs.writeFileSync(path.join(root, provider), "apps");
+  const cache = "tools/compiler-cache.py";
+  fs.writeFileSync(path.join(root, cache), "builder");
   const hash = (s: string) => createHash("sha256").update(s).digest("hex");
   const { pageRoot, pageInputs } = freezePageInputs(root, root, sdk, [
     { path: provider, sha256: hash("apps") },
+    { path: cache, sha256: hash("builder") },
     { path: "src/zx/value.c", sha256: hash("runtime") },
     { path: "modules/host/native.c", sha256: hash("library") }
   ]);
-  assert.equal(pageInputs.length, 3);
+  assert.equal(pageInputs.length, 4);
   const native = path.join(pageRoot, "modules/host/native.c");
   assert.equal(
     fs.realpathSync(native),
     path.join(fs.realpathSync(pageRoot), "modules/host/native.c")
   );
   fs.unlinkSync(path.join(root, provider));
+  fs.unlinkSync(path.join(root, cache));
+  assert.equal(fs.readFileSync(path.join(pageRoot, cache), "utf8"), "builder");
   fs.writeFileSync(source, "another build");
   verifyPageInputs(pageRoot, pageInputs);
   fs.writeFileSync(path.join(pageRoot, "src/zx/value.c"), "changed");

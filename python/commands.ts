@@ -35,6 +35,7 @@ export function freezePageInputs(
         "src/platform/image_file.h",
         "src/platform/posix/image.h",
         "tools/apps/service/apps/web.ts",
+        "tools/compiler-cache.py",
         "tests/coverage/python/providers.c",
         "tests/coverage/web-engine.ts",
         "tests/zx-image/web_browser.mjs"
