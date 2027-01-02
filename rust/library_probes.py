@@ -97,9 +97,10 @@ def floats(crate, ty):
                   'min(0.25) midpoint(1.25) next_down() next_up() recip() signum() to_degrees() to_radians()', '.to_bits()'))
     if crate == 'std':
         yield program(crate, ty, 'cube-root', setup, methods('cbrt()', '.to_bits()'))
+        yield program(crate, ty, 'decimal-log', setup, methods('log10()', '.to_bits()'))
         yield program(crate, ty, 'transcendental', setup, methods('acos() asin() atan() atan2(0.25) '
                       'ceil() cos() cosh() exp() exp2() exp_m1() floor() fract() hypot(0.5) '
-                      'ln() ln_1p() log10() log2() round() round_ties_even() sin() sinh() sqrt() '
+                      'ln() ln_1p() log2() round() round_ties_even() sin() sinh() sqrt() '
                       'tan() tanh() trunc()', '.to_bits()'))
 
 
@@ -176,14 +177,14 @@ def iterators(crate):
         ('adapters', 'count() map(|v|v+1).sum::<u32>() filter(|v|*v>3).count() '
          'filter_map(|v|Some(v+1)).count() enumerate().last().unwrap().0 '
          'skip(2).sum::<u32>() take(3).sum::<u32>() step_by(2).sum::<u32>() '
-         'chain(7..10).sum::<u32>() zip(3..9).last().unwrap().1 '
+         'chain(7u32..10).sum::<u32>() zip(3u32..9).last().unwrap().1 '
          'cycle().take(9).sum::<u32>() rev().next().unwrap() fuse().count() '
          'skip_while(|v|*v<3).count() take_while(|v|*v<4).count() '
          'map_while(|v|Some(v+1)).count() inspect(|_|{}).count() peekable().count()'),
         ('reductions', 'sum::<u32>() product::<u32>() fold(0,|a,b|a+b) reduce(|a,b|a+b).unwrap() '
          'last().unwrap() max().unwrap() min().unwrap() min_by_key(|x|7-*x).unwrap() '
          'max_by_key(|x|7-*x).unwrap() is_sorted() is_sorted_by_key(|x|x) '
-         'eq(1..7) ne(2..8) lt(2..8) le(2..8) gt(2..8) ge(2..8) size_hint().0'),
+         'eq(1u32..7) ne(2u32..8) lt(2u32..8) le(2u32..8) gt(2u32..8) ge(2u32..8) size_hint().0'),
         ('search', 'next().unwrap() nth(3).unwrap() find(|v|*v>3).unwrap() '
          'find_map(|v|Some(v*3)).unwrap() position(|v|v==4).unwrap() '
          'rposition(|v|v<5).unwrap() all(|v|v<9) any(|v|v==3)')]:
