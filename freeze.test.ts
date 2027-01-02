@@ -66,7 +66,7 @@ test("unstable inputs stop, and driver edits and build failures stop immediately
   assert.equal(builds, 1);
   assert.equal(compilerOnly("src/compiler/frontends/c99/include/math.h"), false);
   assert.equal(compilerOnly("src/compiler/shared/jvm/tables.bin"), false);
-  assert.equal(compilerOnly("src/compiler/frontends/java/archives.c"), false);
+  assert.equal(compilerOnly("src/compiler/frontends/java/zip.c"), false);
 });
 
 test("compiler-only measurements return the capture they verified", (t) => {

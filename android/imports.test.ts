@@ -54,7 +54,7 @@ test("Android streams freeze the Java archive helper and ZIP sources", (t) => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "android-archives-"));
   t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
   const files = [
-    "src/compiler/frontends/java/archives.c",
+    "src/compiler/frontends/java/zip.c",
     ...["archive.h", "codecs.c", "codecs.h", "deflate.c", "deflate.h"].map(
       (name) => `modules/zip/${name}`
     )
@@ -72,5 +72,5 @@ test("Android streams freeze the Java archive helper and ZIP sources", (t) => {
     );
   }
   fs.appendFileSync(path.join(frozen.sdk, files[0]), "\n");
-  assert.throws(frozen.verify, /import changed.*archives\.c/);
+  assert.throws(frozen.verify, /import changed.*zip\.c/);
 });

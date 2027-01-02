@@ -36,10 +36,12 @@ function verifyHashes(before: InputHashes, after: InputHashes, message: string) 
   throw Error(`${message}: ${detail}. Rerun measurement.`);
 }
 
-// A Java program reads these when it is compiled: helpers in C and java.util in Java.
+// Use the Java and shared JVM sources in the captured SDK import list.
 const javaSupport = (file: string) =>
   file.startsWith("src/compiler/frontends/java/library/") ||
-  ["console.c", "numeric.c", "pause.c"].some(
+  file.startsWith("src/compiler/frontends/java/runtime/") ||
+  /^src\/compiler\/(frontends\/java|shared\/jvm)\/[^/]+\.ts$/.test(file) ||
+  ["console.c", "numeric.c", "host.c", "files.c"].some(
     (name) => file === `src/compiler/frontends/java/${name}`
   );
 
@@ -50,7 +52,7 @@ export function compilerOnly(file: string) {
     file.startsWith("src/compiler/") &&
     !file.startsWith("src/compiler/frontends/c99/include/") &&
     !file.startsWith("src/compiler/shared/jvm/") &&
-    file !== "src/compiler/frontends/java/archives.c" &&
+    file !== "src/compiler/frontends/java/zip.c" &&
     !javaSupport(file)
   );
 }
@@ -222,7 +224,7 @@ export function freezeSdkImports(
     (profile === "Python" && name === "src/compiler/shared/jvm/tables.bin") ||
     ((profile === "Android" || profile === "Java") &&
       (((archives || profile === "Java") &&
-        name === "src/compiler/frontends/java/archives.c") ||
+        name === "src/compiler/frontends/java/zip.c") ||
         name === "src/compiler/shared/jvm/calendar.c" ||
         name === "src/compiler/shared/jvm/tables.bin" ||
         javaSupport(name))) ||

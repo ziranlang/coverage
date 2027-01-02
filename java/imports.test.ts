@@ -18,7 +18,14 @@ test("Java workers read the verified SDK and retain the project working director
     "src/compiler/frontends/java/console.c",
     "src/compiler/frontends/java/library/java/util/ArrayList.java",
     "src/compiler/frontends/java/numeric.c",
-    "src/compiler/frontends/java/archives.c"
+    "src/compiler/frontends/java/boxes.ts",
+    "src/compiler/frontends/java/natives.ts",
+    "src/compiler/frontends/java/texts.ts",
+    "src/compiler/frontends/java/runtime/arrays.ts",
+    "src/compiler/shared/jvm/builders.ts",
+    "src/compiler/frontends/java/files.c",
+    "src/compiler/frontends/java/host.c",
+    "src/compiler/frontends/java/zip.c"
   ];
   const inputs = [...sources, "tests/coverage/java/run.ts"].map((file) => ({
     path: file,
