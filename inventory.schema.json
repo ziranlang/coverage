@@ -45,6 +45,7 @@
         "go",
         "go-stdlib",
         "kotlin",
+        "rust",
         "pascalscript",
         "python",
         "love",

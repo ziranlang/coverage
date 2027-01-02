@@ -1,0 +1,131 @@
+"""Measure assigned Rust programs on rustc, generated host C and ZX."""
+import argparse
+from collections import Counter
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+SDK = HERE.parents[2]
+sys.path.insert(0, str(SDK / 'scripts'))
+import coverage_validation as validation
+from site_coverage import capture
+
+frontend = runpy.run_path(str(SDK / 'src/compiler/frontends/rust/tests/programs.py'))
+run = frontend['run']
+RUSTC = frontend['RUSTC']
+ROOT = frontend['ROOT']
+
+# Assign only constructs whose behavior contributes to the observable result.
+GRAMMAR = {
+    '02-arithmetic': 'Crate Function BlockExpression LetStatement ArithmeticOrLogicalExpression '
+                     'LiteralExpression INTEGER_LITERAL DEC_LITERAL UnsafeBlockExpression CallExpression '
+                     'CallParams ExternBlock ExternalItem Abi ExpressionStatement',
+    '03-loop': 'FunctionParameters FunctionParam FunctionParamPattern FunctionReturnType '
+               'LoopExpression PredicateLoopExpression Conditions ComparisonExpression '
+               'CompoundAssignmentExpression IdentifierPattern Statements',
+    '04-const': 'ConstantItem FunctionQualifiers GroupedExpression TypeCastExpression SUFFIX',
+    '05-generic': 'GenericParams GenericParam TypeParam Struct StructStruct StructFields StructField '
+                  'StructExpression StructExprFields StructExprField FieldExpression GenericArgs',
+    '08-exit': 'NeverType',
+    '22-match': 'Enumeration EnumVariants EnumVariant EnumVariantTuple EnumVariantDiscriminant '
+                'MatchExpression MatchArms MatchArm MatchArmGuard RangeInclusivePattern '
+                'TupleStructPattern WildcardPattern PathExpression',
+    '23-slices': 'ReferenceType SliceType IndexExpression BorrowExpression ArrayExpression ArrayElements',
+    '28-layout-core': 'TupleStruct TupleFields TupleField LifetimeParam Lifetime OuterAttribute Attr',
+    '30-float': 'IfExpression NegationExpression FLOAT_LITERAL',
+    '31-bits-core': 'MethodCallExpression',
+}
+LIBRARY = {
+    '28-layout-core': 'mem::size_of mem::align_of',
+    '31-bits-core': 'u128::count_ones u128::leading_zeros u128::trailing_zeros',
+    '32-memory-core': 'ptr::read ptr::write',
+    '47-arithmetic-core': 'mem::swap ptr::read_volatile ptr::write_volatile u8::saturating_add '
+                          'i8::saturating_sub i8::saturating_add u128::saturating_sub',
+    '48-float-core': 'f64::abs f32::copysign',
+}
+
+
+def programs():
+    for stem in sorted(GRAMMAR.keys() | LIBRARY.keys()):
+        ids = ['grammar/' + name for name in GRAMMAR.get(stem, '').split()]
+        ids += ['api/core::' + name for name in LIBRARY.get(stem, '').split()]
+        yield frontend['PROGRAMS'] / (stem + '.rs'), ids
+    for source in sorted((HERE / 'programs').glob('*.rs')):
+        yield source, ['api/core::' + name for name in source.read_text().splitlines()[0].removeprefix('// ').split()]
+
+
+def compare(source, folder):
+    flags = ['--edition', '2021']
+    args = []
+    if source.stem.endswith('-core'):
+        flags = ['--edition', '2024']
+        args = ['--extern', 'core=build/library/core/src/lib.rs', *frontend['target_cfg']()]
+    reference, generated, host = [folder / name for name in ('reference', 'out.c', 'host')]
+    run(RUSTC, source, '--crate-name', 'probe', *flags, '-o', reference)
+    expected = run(reference, program=True)
+    if not expected[1]:
+        raise ValueError(f'{source.name}: missing reference output')
+    stages = {'rustc': 'pass'}
+    errors = []
+    try:
+        run(ROOT / 'build/rust', source, *flags, *args, '-o', generated, timeout=90)
+        stages['compile'] = 'pass'
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        stages['compile'] = 'fail'
+        errors.append(str(error))
+    if stages['compile'] == 'pass':
+        for target in ('host', 'zx'):
+            try:
+                if target == 'host':
+                    run('cc', '-std=c99', generated, '-lm', '-o', host)
+                    actual = run(host, program=True)
+                else:
+                    actual = run(SDK / 'build/ziran-compile', 'run', generated, cwd=SDK, program=True)
+                if actual != expected:
+                    raise RuntimeError(f'{target} returned {actual!r}')
+                stages[target] = 'pass'
+            except (RuntimeError, subprocess.TimeoutExpired) as error:
+                stages[target] = 'fail'
+                errors.append(str(error))
+    print(source.name, stages, *errors, flush=True)
+    return dict(status='fail' if errors else 'pass', expected=repr(expected), backends=stages,
+                detail='\n'.join(errors).replace(str(folder), '<scratch>'))
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if run(RUSTC, '--version').split()[1] != b'1.95.0':
+        raise ValueError('Rust 1.95.0 required')
+    inventory = validation.score_inventory('rust')
+    known = {f['id'] for f in inventory['features']}
+    missing = {key for _, keys in programs() for key in keys} - known
+    if missing:
+        raise ValueError(missing)
+    baseline = capture('rust')
+    rows = []
+    for source, keys in programs():
+        with tempfile.TemporaryDirectory() as tmp:
+            outcome = compare(source, Path(tmp))
+        rows.extend(dict(id=source.name + '/' + key, feature=key, **outcome) for key in keys)
+    counts = Counter(r['status'] for r in rows)
+    summary = dict(cases=len(rows), passed=counts['pass'], failed=counts['fail'], unresolved=0,
+                   case_pass_percent=round(100 * counts['pass'] / len(rows), 2))
+    suite = dict(name='rust', inventory_version='1.95.0', sources=inventory['sources'],
+                 results=rows, features=[], summary=summary)
+    validation.expand_inventory(suite)
+    validation.validate_scores(suite)
+    report = dict(format=1, commit=baseline['commit'], generated_at=datetime.now(timezone.utc).isoformat(), suites=[suite])
+    args.output.write_text(json.dumps(report) + '\n')
+    args.output.with_suffix('.inputs.json').write_text(json.dumps(baseline) + '\n')
+    print(summary)
+
+
+if __name__ == '__main__':
+    main()
