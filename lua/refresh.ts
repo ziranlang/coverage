@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { luaOracle } from "./oracle.ts";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -175,6 +176,40 @@ for (const name of jit.names) {
     features.push({ id, name, category: "LuaJIT", url: jit.source.url });
   }
 }
+// Keep LuaJIT probes independent, even where stock Lua also exports a name.
+const interpreterHash = sha256(await fetchBytes(interpreterUrl));
+const oracle = await luaOracle({
+  version,
+  url: interpreterUrl,
+  sha256: interpreterHash
+});
+const registered = execFileSync(
+  oracle,
+  [
+    "-e",
+    `
+  for name, t in pairs(_G) do
+    print(name)
+    if type(t) == "table" and t ~= _G then
+      for key in pairs(t) do print(name .. "." .. key) end
+    end
+  end`
+  ],
+  { encoding: "utf8" }
+)
+  .trim()
+  .split("\n")
+  .sort();
+for (const name of registered) {
+  if (!known.has(`library/${name}`)) {
+    features.push({
+      id: `registered/${name}`,
+      name,
+      category: "Lua 5.1 registrations",
+      url: interpreterUrl
+    });
+  }
+}
 const inventory = {
   $schema: "../inventory.schema.json",
   suite: "lua",
@@ -190,7 +225,7 @@ const inventory = {
       name: "Official Lua interpreter (oracle)",
       version,
       url: interpreterUrl,
-      sha256: sha256(await fetchBytes(interpreterUrl)),
+      sha256: interpreterHash,
       license
     },
     {

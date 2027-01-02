@@ -36,7 +36,24 @@ import { extensions } from "./extensions.ts";
 
 const lua = String.raw;
 
+const registrations = {
+  gcinfo: `print(type(gcinfo()), gcinfo() > 0)`,
+  "math.mod": `print(math.mod(-13,5), math.mod(13,5))`,
+  newproxy: `local p=newproxy(true); print(type(p), getmetatable(newproxy(p))==getmetatable(p))`,
+  "package.config": `print(package.config)`,
+  "string.gfind": `for word in string.gfind("red blue", "%a+") do print(word) end`,
+  "table.foreach": `local n=0; table.foreach({a=3,b=4}, function(k,v) n=n+v end); print(n)`,
+  "table.foreachi": `table.foreachi({4,5}, function(k,v) print(k,v) end)`,
+  "table.getn": `print(table.getn({1,2,3,other=5}))`,
+  "table.setn": `print(type(table.setn), (pcall(table.setn, {}, 4)))`
+};
+
 export const cases: Case[] = [
+  ...Object.entries(registrations).map(([name, source]) => ({
+    id: `registered-${name}`,
+    feature: `registered/${name}`,
+    source
+  })),
   ...extensions,
   // Language sections.
   {

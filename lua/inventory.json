@@ -2190,6 +2190,60 @@
       "name": "table.new",
       "category": "LuaJIT",
       "url": "https://luajit.org/extensions.html"
+    },
+    {
+      "id": "registered/gcinfo",
+      "name": "gcinfo",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/math.mod",
+      "name": "math.mod",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/newproxy",
+      "name": "newproxy",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/package.config",
+      "name": "package.config",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/string.gfind",
+      "name": "string.gfind",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/table.foreach",
+      "name": "table.foreach",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/table.foreachi",
+      "name": "table.foreachi",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/table.getn",
+      "name": "table.getn",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
+    },
+    {
+      "id": "registered/table.setn",
+      "name": "table.setn",
+      "category": "Lua 5.1 registrations",
+      "url": "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
     }
   ],
   "excluded": [
