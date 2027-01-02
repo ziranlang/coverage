@@ -1,5 +1,9 @@
 """Measure assigned Rust programs on rustc, generated host C and ZX."""
 import argparse
+from contextlib import ExitStack
+from hashlib import sha256
+import os
+import shutil
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -62,7 +66,8 @@ def programs():
         yield Path(name), keys, body
 
 
-def compare(source, folder):
+def compare(source, folder, tools=None):
+    tools = tools or {key: SDK / path for key, path in validation.RUST_TOOLS.items()}
     flags = ['--edition', '2021']
     args = []
     env = None
@@ -80,7 +85,7 @@ def compare(source, folder):
     stages = {'rustc': 'pass'}
     errors = []
     try:
-        run(ROOT / 'build/rust', source, *flags, *args, '-o', generated, timeout=90, env=env)
+        run(tools['compiler'], source, *flags, *args, '-o', generated, timeout=90, env=env)
         stages['compile'] = 'pass'
     except (RuntimeError, subprocess.TimeoutExpired) as error:
         stages['compile'] = 'fail'
@@ -92,7 +97,7 @@ def compare(source, folder):
                     run('cc', '-std=c99', generated, '-lm', '-o', host)
                     actual = run(host, program=True)
                 else:
-                    actual = run(SDK / 'build/ziran-compile', 'run', generated, cwd=SDK, program=True)
+                    actual = run(tools['zx'], 'run', generated, cwd=SDK, program=True)
                 if actual != expected:
                     raise RuntimeError(f'{target} returned {actual!r}')
                 stages[target] = 'pass'
@@ -102,6 +107,23 @@ def compare(source, folder):
     print(source.name, stages, *errors, flush=True)
     return dict(status='fail' if errors else 'pass', expected=repr(expected), backends=stages,
                 detail='\n'.join(errors).replace(str(folder), '<scratch>'))
+
+
+def digest(path):
+    result = sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            result.update(block)
+    return result.hexdigest()
+
+
+def artifacts(tools):
+    library = sha256()
+    root = frontend['LIBRARY']
+    for path in sorted(root.rglob('*.rs')):
+        library.update(str(path.relative_to(root)).encode() + b'\0' + digest(path).encode())
+    return dict(reference=digest(RUSTC), host=digest(Path(shutil.which('cc'))), library=library.hexdigest(),
+                **{key: digest(path) for key, path in tools.items()})
 
 
 def main():
@@ -117,22 +139,40 @@ def main():
     if missing:
         raise ValueError(missing)
     baseline = capture('rust')
+
     def measure(assignment):
         source, keys, body = assignment
         with tempfile.TemporaryDirectory() as tmp:
             if body:
                 source = Path(tmp) / source
                 source.write_text(body)
-            outcome = compare(source, Path(tmp))
+            outcome = compare(source, Path(tmp), tools)
         return [dict(id=source.name + '/' + key, feature=key, **outcome) for key in keys]
 
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        rows = [row for group in pool.map(measure, programs()) for row in group]
+    # Retain the measured executable inodes even when a concurrent build renames
+    # a new binary over the same path. Do not mix results across compiler builds.
+    with ExitStack() as stack:
+        tools = {}
+        inputs = {row['path']: row['sha256'] for row in baseline['inputs']}
+        for key, path in validation.RUST_TOOLS.items():
+            stream = stack.enter_context((SDK / path).open('rb'))
+            tools[key] = Path(f'/proc/{os.getpid()}/fd/{stream.fileno()}')
+        before = artifacts(tools)
+        if any(before[key] != inputs[path] for key, path in validation.RUST_TOOLS.items()):
+            raise ValueError('Rust build changed while opening tools')
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            rows = [row for group in pool.map(measure, programs()) for row in group]
+        if before != artifacts(tools):
+            raise ValueError('Rust library or executable changed during measurement')
+    capture_bytes = json.dumps(baseline, separators=(',', ':'), ensure_ascii=False).encode()
+    measurement = dict(capture=baseline, capture_sha256=sha256(capture_bytes).hexdigest(),
+                       artifacts=before, validated_before_and_after_freeze=True,
+                       artifacts_stable=True, imports_stable=True)
     counts = Counter(r['status'] for r in rows)
     summary = dict(cases=len(rows), passed=counts['pass'], failed=counts['fail'], unresolved=0,
                    case_pass_percent=round(100 * counts['pass'] / len(rows), 2))
     suite = dict(name='rust', inventory_version='1.95.0', sources=inventory['sources'],
-                 results=rows, features=[], summary=summary)
+                 results=rows, features=[], summary=summary, measurement=measurement)
     validation.expand_inventory(suite)
     validation.validate_scores(suite)
     report = dict(format=1, commit=baseline['commit'], generated_at=datetime.now(timezone.utc).isoformat(), suites=[suite])
