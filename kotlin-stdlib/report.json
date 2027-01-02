@@ -16,8 +16,8 @@
         "tested_features": 1220,
         "untested_features": 5979,
         "cases": 1220,
-        "passed": 1160,
-        "failed": 60,
+        "passed": 1220,
+        "failed": 0,
         "inventory_complete": false
       },
       "features": [
@@ -10573,7 +10573,7 @@
           "id": "fun kotlin.collections.[kotlin.BooleanArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.BooleanArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.BooleanArray].associate(kotlin.Function1<kotlin.Boolean,kotlin.Pair<T0,T1>>)",
@@ -11659,7 +11659,7 @@
           "id": "fun kotlin.collections.[kotlin.ByteArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.ByteArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ByteArray].asUByteArray()",
@@ -12853,7 +12853,7 @@
           "id": "fun kotlin.collections.[kotlin.CharArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.CharArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.CharArray].associate(kotlin.Function1<kotlin.Char,kotlin.Pair<T0,T1>>)",
@@ -14017,7 +14017,7 @@
           "id": "fun kotlin.collections.[kotlin.DoubleArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.DoubleArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.DoubleArray].associate(kotlin.Function1<kotlin.Double,kotlin.Pair<T0,T1>>)",
@@ -15193,7 +15193,7 @@
           "id": "fun kotlin.collections.[kotlin.FloatArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.FloatArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.FloatArray].associate(kotlin.Function1<kotlin.Float,kotlin.Pair<T0,T1>>)",
@@ -16369,7 +16369,7 @@
           "id": "fun kotlin.collections.[kotlin.IntArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.IntArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.IntArray].asUIntArray()",
@@ -17557,7 +17557,7 @@
           "id": "fun kotlin.collections.[kotlin.LongArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.LongArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.LongArray].asULongArray()",
@@ -18745,7 +18745,7 @@
           "id": "fun kotlin.collections.[kotlin.ShortArray].asSequence()",
           "name": "fun kotlin.collections.[kotlin.ShortArray].asSequence()",
           "category": "kotlin.collections",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.collections.[kotlin.ShortArray].asUShortArray()",
@@ -36217,31 +36217,31 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asIterable()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asIterable()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asSequence()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asSequence()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].associate(kotlin.Function1<T0,kotlin.Pair<T1,T2>>)",
@@ -36313,25 +36313,25 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].contains(T0)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].contains(T0)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].distinct()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].distinct()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].distinctBy(kotlin.Function1<T0,T1>)",
@@ -36343,19 +36343,19 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].drop(kotlin.Int)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].drop(kotlin.Int)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAt(kotlin.Int)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAt(kotlin.Int)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAtOrElse(kotlin.Int,kotlin.Function1<kotlin.Int,T0>)",
@@ -36367,13 +36367,13 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAtOrNull(kotlin.Int)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAtOrNull(kotlin.Int)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filterIndexed(kotlin.Function2<kotlin.Int,T0,kotlin.Boolean>)",
@@ -36391,7 +36391,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filterNotTo(T1,kotlin.Function1<T0,kotlin.Boolean>)",
@@ -36409,25 +36409,25 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstNotNullOf(kotlin.Function1<T0,T1?>)",
@@ -36445,13 +36445,13 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].flatMap(kotlin.Function1<T0,kotlin.collections.Iterable<T1>>)",
@@ -36505,7 +36505,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].foldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -36565,19 +36565,19 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOf(T0)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOf(T0)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].joinTo(T1,kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
@@ -36589,43 +36589,43 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastIndexOf(T0)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastIndexOf(T0)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].map(kotlin.Function1<T0,T1>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].map(kotlin.Function1<T0,T1>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].mapIndexed(kotlin.Function2<kotlin.Int,T0,T1>)",
@@ -36673,7 +36673,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].max()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].max()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].maxBy(kotlin.Function1<T0,T1>)",
@@ -36739,7 +36739,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].maxOrNull()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].maxOrNull()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].maxWith(java.util.Comparator<IN T0>)",
@@ -36757,7 +36757,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].min()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].min()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].minBy(kotlin.Function1<T0,T1>)",
@@ -36823,7 +36823,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].minOrNull()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].minOrNull()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].minWith(java.util.Comparator<IN T0>)",
@@ -36871,13 +36871,13 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].onEach(kotlin.Function1<T0,kotlin.Unit>)",
@@ -36931,7 +36931,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].runningFoldIndexed(T1,kotlin.Function3<kotlin.Int,T1,T0,T1>)",
@@ -36967,31 +36967,31 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sorted()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sorted()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sortedBy(kotlin.Function1<T0,T1?>)",
@@ -37009,7 +37009,7 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sortedDescending()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sortedDescending()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sortedWith(java.util.Comparator<IN T0>)",
@@ -37075,13 +37075,13 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].take(kotlin.Int)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].take(kotlin.Int)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toCollection(T1)",
@@ -37099,13 +37099,13 @@
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toList()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toList()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toMutableList()",
           "name": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toMutableList()",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toMutableSet()",
@@ -37435,13 +37435,13 @@
           "id": "fun kotlin.sequences.sequenceOf(T0)",
           "name": "fun kotlin.sequences.sequenceOf(T0)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.sequences.sequenceOf(kotlin.Array<OUT T0>)",
           "name": "fun kotlin.sequences.sequenceOf(kotlin.Array<OUT T0>)",
           "category": "kotlin.sequences",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "type kotlin.sequences.Sequence",
@@ -38707,7 +38707,7 @@
           "id": "fun kotlin.text.[kotlin.CharSequence].asSequence()",
           "name": "fun kotlin.text.[kotlin.CharSequence].asSequence()",
           "category": "kotlin.text",
-          "status": "fail"
+          "status": "pass"
         },
         {
           "id": "fun kotlin.text.[kotlin.CharSequence].associate(kotlin.Function1<kotlin.Char,kotlin.Pair<T0,T1>>)",
@@ -49758,14 +49758,13 @@
         },
         {
           "id": "probe503/503",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe503.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe503, ZX function 82)\n    at $asSequence (probe503, ZX function 54)\n    at main (probe503, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.IntArray].asSequence()",
           "statement": "println(intArrayOf(3,2,1,3,1).asSequence().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
@@ -50604,14 +50603,13 @@
         },
         {
           "id": "probe568/568",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe568.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe568, ZX function 82)\n    at $asSequence (probe568, ZX function 54)\n    at main (probe568, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.LongArray].asSequence()",
           "statement": "println(longArrayOf(3L,2L,1L,3L,1L).asSequence().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
@@ -51450,14 +51448,13 @@
         },
         {
           "id": "probe633/633",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe633.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe633, ZX function 82)\n    at $asSequence (probe633, ZX function 54)\n    at main (probe633, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.ByteArray].asSequence()",
           "statement": "println(byteArrayOf(3.toByte(),2.toByte(),1.toByte(),3.toByte(),1.toByte()).asSequence().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
@@ -52296,14 +52293,13 @@
         },
         {
           "id": "probe698/698",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe698.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe698, ZX function 82)\n    at $asSequence (probe698, ZX function 54)\n    at main (probe698, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.ShortArray].asSequence()",
           "statement": "println(shortArrayOf(3.toShort(),2.toShort(),1.toShort(),3.toShort(),1.toShort()).asSequence().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
@@ -53142,14 +53138,13 @@
         },
         {
           "id": "probe763/763",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe763.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe763, ZX function 82)\n    at $asSequence (probe763, ZX function 54)\n    at main (probe763, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.FloatArray].asSequence()",
           "statement": "println(floatArrayOf(3.5f,2.5f,1.5f,3.5f,1.5f).asSequence().joinToString(\"|\"))",
           "expected": "3.5|2.5|1.5|3.5|1.5\n"
@@ -53949,14 +53944,13 @@
         },
         {
           "id": "probe825/825",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe825.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe825, ZX function 82)\n    at $asSequence (probe825, ZX function 54)\n    at main (probe825, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.DoubleArray].asSequence()",
           "statement": "println(doubleArrayOf(3.5,2.5,1.5,3.5,1.5).asSequence().joinToString(\"|\"))",
           "expected": "3.5|2.5|1.5|3.5|1.5\n"
@@ -54756,14 +54750,13 @@
         },
         {
           "id": "probe887/887",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe887.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe887, ZX function 82)\n    at $asSequence (probe887, ZX function 54)\n    at main (probe887, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.BooleanArray].asSequence()",
           "statement": "println(booleanArrayOf(false,true,false,false,false).asSequence().joinToString(\"|\"))",
           "expected": "false|true|false|false|false\n"
@@ -55524,14 +55517,13 @@
         },
         {
           "id": "probe946/946",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe946.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe946, ZX function 82)\n    at $asSequence (probe946, ZX function 54)\n    at main (probe946, ZX function 55)\n\nNode.js v22.24.0\n",
           "feature": "fun kotlin.collections.[kotlin.CharArray].asSequence()",
           "statement": "println(charArrayOf('d','c','b','d','b').asSequence().joinToString(\"|\"))",
           "expected": "d|c|b|d|b\n"
@@ -55993,714 +55985,663 @@
         },
         {
           "id": "probe982/982",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe982.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe982, ZX function 101)\n    at <lambda>iterator (probe982, ZX function 103)\n    at <try> (probe982, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any()",
           "statement": "println(sequenceOf(3,2,1,3,1).any())",
           "expected": "true\n"
         },
         {
           "id": "probe983/983",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe983.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe983, ZX function 101)\n    at <lambda>iterator (probe983, ZX function 103)\n    at <try> (probe983, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none()",
           "statement": "println(sequenceOf(3,2,1,3,1).none())",
           "expected": "false\n"
         },
         {
           "id": "probe984/984",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe984.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe984, ZX function 101)\n    at <lambda>iterator (probe984, ZX function 103)\n    at <try> (probe984, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull()",
           "statement": "println(sequenceOf(3,2,1,3,1).singleOrNull())",
           "expected": "null\n"
         },
         {
           "id": "probe985/985",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe985.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe985, ZX function 101)\n    at <lambda>iterator (probe985, ZX function 103)\n    at <try> (probe985, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].all(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).all { it == 2 })",
           "expected": "false\n"
         },
         {
           "id": "probe986/986",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe986.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe986, ZX function 101)\n    at <lambda>iterator (probe986, ZX function 103)\n    at <try> (probe986, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].any(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).any { it == 2 })",
           "expected": "true\n"
         },
         {
           "id": "probe987/987",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe987.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe987, ZX function 101)\n    at <lambda>iterator (probe987, ZX function 103)\n    at <try> (probe987, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].none(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).none { it == 2 })",
           "expected": "false\n"
         },
         {
           "id": "probe988/988",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe988.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe988, ZX function 101)\n    at <lambda>iterator (probe988, ZX function 103)\n    at <try> (probe988, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).count { it == 2 })",
           "expected": "1\n"
         },
         {
           "id": "probe989/989",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe989.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe989, ZX function 101)\n    at <lambda>iterator (probe989, ZX function 103)\n    at <try> (probe989, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).first { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe990/990",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe990.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe990, ZX function 101)\n    at <lambda>iterator (probe990, ZX function 103)\n    at <try> (probe990, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).firstOrNull { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe991/991",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe991.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe991, ZX function 104)\n    at <lambda>iterator (probe991, ZX function 106)\n    at <try> (probe991, ZX function 109)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).last { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe992/992",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe992.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe992, ZX function 104)\n    at <lambda>iterator (probe992, ZX function 106)\n    at <try> (probe992, ZX function 109)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).lastOrNull { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe993/993",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe993.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe993, ZX function 101)\n    at <lambda>iterator (probe993, ZX function 103)\n    at <try> (probe993, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].find(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).find { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe994/994",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe994.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe994, ZX function 104)\n    at <lambda>iterator (probe994, ZX function 106)\n    at <try> (probe994, ZX function 109)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].findLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).findLast { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe995/995",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe995.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe995, ZX function 101)\n    at <lambda>iterator (probe995, ZX function 103)\n    at <try> (probe995, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfFirst(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).indexOfFirst { it == 2 })",
           "expected": "1\n"
         },
         {
           "id": "probe996/996",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe996.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe996, ZX function 104)\n    at <lambda>iterator (probe996, ZX function 106)\n    at <try> (probe996, ZX function 109)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOfLast(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).indexOfLast { it == 2 })",
           "expected": "1\n"
         },
         {
           "id": "probe997/997",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe997.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe997, ZX function 101)\n    at <lambda>iterator (probe997, ZX function 103)\n    at <try> (probe997, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).single { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe998/998",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe998.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe998, ZX function 101)\n    at <lambda>iterator (probe998, ZX function 103)\n    at <try> (probe998, ZX function 106)\n    at <catc",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].singleOrNull(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).singleOrNull { it == 2 })",
           "expected": "2\n"
         },
         {
           "id": "probe999/999",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe999.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe999, ZX function 98)\n    at <lambda>iterator (probe999, ZX function 100)\n    at <lambda> (probe999, ZX function 256)\n    at <la",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filter(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).filter { it != 2 }.joinToString(\"|\"))",
           "expected": "3|1|3|1\n"
         },
         {
           "id": "probe1000/1000",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1000.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1000, ZX function 101)\n    at <lambda>iterator (probe1000, ZX function 103)\n    at <lambda> (probe1000, ZX function 259)\n    a",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].filterNot(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).filterNot { it != 2 }.joinToString(\"|\"))",
           "expected": "2\n"
         },
         {
           "id": "probe1001/1001",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1001.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1001, ZX function 98)\n    at <lambda>iterator (probe1001, ZX function 100)\n    at <lambda>toList (probe1001, ZX function 114)\n",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].takeWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).takeWhile { it != 2 }.joinToString(\"|\"))",
           "expected": "3\n"
         },
         {
           "id": "probe1002/1002",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1002.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1002, ZX function 98)\n    at <lambda>iterator (probe1002, ZX function 100)\n    at <lambda>toList (probe1002, ZX function 114)\n",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].dropWhile(kotlin.Function1<T0,kotlin.Boolean>)",
           "statement": "println(sequenceOf(3,2,1,3,1).dropWhile { it != 2 }.joinToString(\"|\"))",
           "expected": "2|1|3|1\n"
         },
         {
           "id": "probe1003/1003",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1003.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1003, ZX function 97)\n    at <lambda>iterator (probe1003, ZX function 99)\n    at <lambda>toList (probe1003, ZX function 113)\n ",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].take(kotlin.Int)",
           "statement": "println(sequenceOf(3,2,1,3,1).take(2).joinToString(\"|\"))",
           "expected": "3|2\n"
         },
         {
           "id": "probe1004/1004",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1004.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1004, ZX function 97)\n    at <lambda>iterator (probe1004, ZX function 99)\n    at <lambda>toList (probe1004, ZX function 113)\n ",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].drop(kotlin.Int)",
           "statement": "println(sequenceOf(3,2,1,3,1).drop(2).joinToString(\"|\"))",
           "expected": "1|3|1\n"
         },
         {
           "id": "probe1005/1005",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1005.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1005, ZX function 100)\n    at <lambda>iterator (probe1005, ZX function 102)\n    at <try> (probe1005, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAt(kotlin.Int)",
           "statement": "println(sequenceOf(3,2,1,3,1).elementAt(1))",
           "expected": "2\n"
         },
         {
           "id": "probe1006/1006",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1006.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1006, ZX function 100)\n    at <lambda>iterator (probe1006, ZX function 102)\n    at <try> (probe1006, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].elementAtOrNull(kotlin.Int)",
           "statement": "println(sequenceOf(3,2,1,3,1).elementAtOrNull(9))",
           "expected": "null\n"
         },
         {
           "id": "probe1007/1007",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1007.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1007, ZX function 101)\n    at <lambda>iterator (probe1007, ZX function 103)\n    at <lambda>toList (probe1007, ZX function 117)",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].distinct()",
           "statement": "println(sequenceOf(3,2,1,3,1).distinct().joinToString(\"|\"))",
           "expected": "3|2|1\n"
         },
         {
           "id": "probe1008/1008",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1008.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1008, ZX function 97)\n    at <lambda>iterator (probe1008, ZX function 99)\n    at <try> (probe1008, ZX function 102)\n    at <ca",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toList()",
           "statement": "println(sequenceOf(3,2,1,3,1).toList().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1009/1009",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1009.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1009, ZX function 97)\n    at <lambda>iterator (probe1009, ZX function 99)\n    at <try> (probe1009, ZX function 102)\n    at <ca",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].toMutableList()",
           "statement": "println(sequenceOf(3,2,1,3,1).toMutableList().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1010/1010",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1010.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1010, ZX function 97)\n    at <lambda>iterator (probe1010, ZX function 99)\n    at <lambda>toList (probe1010, ZX function 113)\n ",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asIterable()",
           "statement": "println(sequenceOf(3,2,1,3,1).asIterable().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1011/1011",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1011.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1011, ZX function 98)\n    at $asSequence (probe1011, ZX function 54)\n    at main (probe1011, ZX function 55)\n\nNode.js v22.24.0",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].asSequence()",
           "statement": "println(sequenceOf(3,2,1,3,1).asSequence().joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1012/1012",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1012.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1012, ZX function 96)\n    at <lambda>iterator (probe1012, ZX function 98)\n    at <lambda>toList (probe1012, ZX function 112)\n ",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].joinToString(kotlin.CharSequence,kotlin.CharSequence,kotlin.CharSequence,kotlin.Int,kotlin.CharSequence,kotlin.Function1<T0,kotlin.CharSequence>?)",
           "statement": "println(sequenceOf(3,2,1,3,1).joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1013/1013",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1013.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1013, ZX function 99)\n    at <lambda>iterator (probe1013, ZX function 101)\n    at <lambda>toList (probe1013, ZX function 115)\n",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].map(kotlin.Function1<T0,T1>)",
           "statement": "println(sequenceOf(3,2,1,3,1).map { it == 2 }.joinToString(\"|\"))",
           "expected": "false|true|false|false|false\n"
         },
         {
           "id": "probe1014/1014",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1014.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1014, ZX function 105)\n    at <lambda>iterator (probe1014, ZX function 107)\n    at <try> (probe1014, ZX function 110)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].fold(T1,kotlin.Function2<T1,T0,T1>)",
           "statement": "println(sequenceOf(3,2,1,3,1).fold(0) { acc, v -> acc + if (v == 2) 3 else 1 })",
           "expected": "7\n"
         },
         {
           "id": "probe1015/1015",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1015.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1015, ZX function 105)\n    at <lambda>iterator (probe1015, ZX function 107)\n    at <lambda>toList (probe1015, ZX function 121)",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].runningFold(T1,kotlin.Function2<T1,T0,T1>)",
           "statement": "println(sequenceOf(3,2,1,3,1).runningFold(0) { acc, v -> acc + if (v == 2) 3 else 1 }.joinToString(\"|\"))",
           "expected": "0|1|4|5|6|7\n"
         },
         {
           "id": "probe1016/1016",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1016.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1016, ZX function 96)\n    at <lambda>iterator (probe1016, ZX function 98)\n    at <try> (probe1016, ZX function 101)\n    at <ca",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].contains(T0)",
           "statement": "println(sequenceOf(3,2,1,3,1).contains(2))",
           "expected": "true\n"
         },
         {
           "id": "probe1017/1017",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1017.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1017, ZX function 96)\n    at <lambda>iterator (probe1017, ZX function 98)\n    at <try> (probe1017, ZX function 101)\n    at <ca",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].indexOf(T0)",
           "statement": "println(sequenceOf(3,2,1,3,1).indexOf(2))",
           "expected": "1\n"
         },
         {
           "id": "probe1018/1018",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1018.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1018, ZX function 96)\n    at <lambda>iterator (probe1018, ZX function 98)\n    at <try> (probe1018, ZX function 101)\n    at <ca",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastIndexOf(T0)",
           "statement": "println(sequenceOf(3,2,1,3,1).lastIndexOf(2))",
           "expected": "1\n"
         },
         {
           "id": "probe1019/1019",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1019.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1019, ZX function 101)\n    at <lambda>iterator (probe1019, ZX function 103)\n    at <try> (probe1019, ZX function 106)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].max()",
           "statement": "println(sequenceOf(3,2,1,3,1).max())",
           "expected": "3\n"
         },
         {
           "id": "probe1020/1020",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1020.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1020, ZX function 100)\n    at <lambda>iterator (probe1020, ZX function 102)\n    at <try> (probe1020, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].min()",
           "statement": "println(sequenceOf(3,2,1,3,1).min())",
           "expected": "1\n"
         },
         {
           "id": "probe1021/1021",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1021.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1021, ZX function 99)\n    at <lambda>iterator (probe1021, ZX function 101)\n    at <lambda>toList (probe1021, ZX function 115)\n",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sorted()",
           "statement": "println(sequenceOf(3,2,1,3,1).sorted().joinToString(\"|\"))",
           "expected": "1|1|2|3|3\n"
         },
         {
           "id": "probe1022/1022",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1022.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1022, ZX function 99)\n    at <lambda>iterator (probe1022, ZX function 101)\n    at <lambda>toList (probe1022, ZX function 115)\n",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].sortedDescending()",
           "statement": "println(sequenceOf(3,2,1,3,1).sortedDescending().joinToString(\"|\"))",
           "expected": "3|3|2|1|1\n"
         },
         {
           "id": "probe1023/1023",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1023.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1023, ZX function 100)\n    at <lambda>iterator (probe1023, ZX function 102)\n    at <try> (probe1023, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].first()",
           "statement": "println(sequenceOf(3,2,1,3,1).first())",
           "expected": "3\n"
         },
         {
           "id": "probe1024/1024",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1024.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1024, ZX function 104)\n    at <lambda>iterator (probe1024, ZX function 106)\n    at <try> (probe1024, ZX function 109)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].last()",
           "statement": "println(sequenceOf(3,2,1,3,1).last())",
           "expected": "1\n"
         },
         {
           "id": "probe1025/1025",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1025.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1025, ZX function 100)\n    at <lambda>iterator (probe1025, ZX function 102)\n    at <try> (probe1025, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].firstOrNull()",
           "statement": "println(sequenceOf(3,2,1,3,1).firstOrNull())",
           "expected": "3\n"
         },
         {
           "id": "probe1026/1026",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1026.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1026, ZX function 104)\n    at <lambda>iterator (probe1026, ZX function 106)\n    at <try> (probe1026, ZX function 109)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].lastOrNull()",
           "statement": "println(sequenceOf(3,2,1,3,1).lastOrNull())",
           "expected": "1\n"
         },
         {
           "id": "probe1027/1027",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1027.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1027, ZX function 100)\n    at <lambda>iterator (probe1027, ZX function 102)\n    at <try> (probe1027, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].count()",
           "statement": "println(sequenceOf(3,2,1,3,1).count())",
           "expected": "5\n"
         },
         {
           "id": "probe1028/1028",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1028.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1028, ZX function 101)\n    at <lambda>iterator (probe1028, ZX function 103)\n    at <try> (probe1028, ZX function 106)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].maxOrNull()",
           "statement": "println(sequenceOf(3,2,1,3,1).maxOrNull())",
           "expected": "3\n"
         },
         {
           "id": "probe1029/1029",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1029.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1029, ZX function 100)\n    at <lambda>iterator (probe1029, ZX function 102)\n    at <try> (probe1029, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].minOrNull()",
           "statement": "println(sequenceOf(3,2,1,3,1).minOrNull())",
           "expected": "1\n"
         },
         {
           "id": "probe1030/1030",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1030.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1030, ZX function 101)\n    at <lambda>iterator (probe1030, ZX function 103)\n    at <try> (probe1030, ZX function 106)\n    at <",
           "feature": "fun kotlin.sequences.[kotlin.sequences.Sequence<T0>].single()",
           "statement": "println(sequenceOf(7).single())",
           "expected": "7\n"
         },
         {
           "id": "probe1031/1031",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1031.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1031, ZX function 96)\n    at <lambda>iterator (probe1031, ZX function 98)\n    at <lambda>toList (probe1031, ZX function 112)\n ",
           "feature": "fun kotlin.sequences.sequenceOf(kotlin.Array<OUT T0>)",
           "statement": "println(sequenceOf(3,2,1,3,1).joinToString(\"|\"))",
           "expected": "3|2|1|3|1\n"
         },
         {
           "id": "probe1032/1032",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1032.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1032, ZX function 100)\n    at <lambda>iterator (probe1032, ZX function 102)\n    at <try> (probe1032, ZX function 105)\n    at <",
           "feature": "fun kotlin.sequences.sequenceOf(T0)",
           "statement": "println(sequenceOf(8).first())",
           "expected": "8\n"
@@ -58995,14 +58936,13 @@
         },
         {
           "id": "probe1209/1209",
-          "status": "fail",
+          "status": "pass",
           "backends": {
             "compile": "pass",
             "zx": "pass",
-            "portable": "fail",
+            "portable": "pass",
             "native": "pass"
           },
-          "detail": "portable: Error: Command failed: /usr/bin/node <scratch>/portable.mjs <scratch>/probe1209.zx\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nError: unknown intrinsic\nstack traceback:\n    at <lambda>value (probe1209, ZX function 82)\n    at $asSequence (probe1209, ZX function 54)\n    at main (probe1209, ZX function 55)\n\nNode.js v22.24.0",
           "feature": "fun kotlin.text.[kotlin.CharSequence].asSequence()",
           "statement": "println(\"abc\".asSequence().joinToString(\"|\"))",
           "expected": "a|b|c\n"
@@ -59139,20 +59079,20 @@
         }
       ],
       "measurement": {
-        "frozen_imports_sha256": "3923a335cb08af7c8025f80ac48ff4b547945cc2b307534575205754e9042dc9",
-        "capture_sha256": "5116c6232b23f7c09ec527d654f6a852295ed8651e92f65d559e7bb27dfdacbb",
+        "frozen_imports_sha256": "2a4bb3c3517da5d705f1ecaf6267c4206733e13ca037ecf8cab8e7a0a6107708",
+        "capture_sha256": "6de443db439414d8865d4b460fa6d7e1249757b5eb5d06b6fa68c8d2587ce845",
         "artifacts": {
-          "compiler": "c57e42f561d5b5d2d2b159d0ee1ca195b12ded1a7504cd3c765c7db98911a67d",
-          "runner": "30b956ada070f94efd88e078fff0496cfcc8245b84febae743337ec5fee6e553",
-          "worker": "252afa36ec9f734b4000437b9b17b86d3b5fa94ed295a6f7ccbfd8c4d48c679b",
-          "native_runtime": "98202db86c57b1e71e05350ddb50be8b32345285b2ee9236de1e481c16373036",
-          "native_headers": "7527ff48985e48463c605cd902b731a7d3dbc1d099165ad824f5147ee166de96",
+          "compiler": "93d2d3ed738487dd8a28ed6d8ffe0cc26194f3b25241d63107445ee50793495f",
+          "runner": "6d0923f19e78450e8dcdab9b8e4182d9efe6be99f49cf13fba8fa14e1d937fd3",
+          "worker": "584a58d6954d211ebfd631c56a26a4bbde1394cff78f325ae97baba8a30a954b",
+          "native_runtime": "029ccc1b2b28453f168078a90939d354139639cd4f67cd33badbb93d977542ec",
+          "native_headers": "fcf4496397389802adf6a928c73264ab1e2081b301af465b4517d99e3258535c",
           "reference": "c8b02f9f3014c1d864ffa320a2e01fdd47b079428e681e23d12eae265aa09e04"
         },
         "validated_before_and_after_freeze": true,
         "artifacts_stable": true,
         "imports_stable": true,
-        "measured_at": "2027-01-02T03:27:52.685Z",
+        "measured_at": "2027-01-02T03:45:02.080Z",
         "probes_sha256": "7fd35375a48ca93333aaf2acc70934e9c7b6968117765af2e242ffaa6c8e2c2d"
       }
     }
