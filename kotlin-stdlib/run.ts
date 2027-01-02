@@ -10,10 +10,13 @@ import { inventory, report } from "./report.ts";
 const root = path.resolve(import.meta.dirname, "../../..");
 const ids = new Set(inventory.features.map((f: { id: string }) => f.id));
 const unknown = probes.filter(([id]) => !ids.has(id));
-if (unknown.length) throw Error(JSON.stringify(unknown));
+if (unknown.length) {
+  throw Error(JSON.stringify(unknown));
+}
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "kotlin-library-"));
 try {
   // Batch the independent expressions only on the JVM. Keep every ZX image isolated.
+  let expected: string[] = [];
   const results = grammar("kotlin", root, scratch, process.env, (dir) => {
     const delimiter = "|END-OF-KOTLIN-PROBE|";
     const body = probes
@@ -25,8 +28,10 @@ try {
       outputs.pop() !== "" ||
       outputs.length !== probes.length ||
       outputs.some((s) => !s)
-    )
+    ) {
       throw Error("Invalid JVM oracle output");
+    }
+    expected = outputs;
     return probes.map(([, statement], i) => ({
       id: `probe${i}`,
       rules: [String(i)],
@@ -37,11 +42,19 @@ try {
   const { capture, ...measurement } = results.measurement;
   report(
     results.map(({ feature, ...result }, i) => {
-      if (feature !== `grammar/${i}`) throw Error("Program order changed");
-      return { ...result, feature: probes[i][0], statement: probes[i][1] };
+      if (feature !== `grammar/${i}`) {
+        throw Error("Program order changed");
+      }
+      return {
+        ...result,
+        feature: probes[i][0],
+        statement: probes[i][1],
+        expected: expected[i]
+      };
     }),
     {
       ...measurement,
+      measured_at: new Date().toISOString(),
       probes_sha256: createHash("sha256").update(JSON.stringify(probes)).digest("hex")
     }
   );
